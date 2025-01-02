@@ -3,10 +3,17 @@ from typing import List
 
 # Internal imports
 from utils.orcaflex import OrcaflexModel, OrcFxAPIType
-from .shared_types import OrcaflexModel, BendingStiffnessData, LineType, LineSection
+from .shared_types import (
+    OrcaflexModel,
+    BendingStiffnessData,
+    LineType,
+    LineSection,
+)
 
 
-def get_bending_stiffness_data(model: OrcaflexModel, line_type: LineType, OrcFxAPI: OrcFxAPIType) -> List[BendingStiffnessData]:
+def get_bending_stiffness_data(
+    model: OrcaflexModel, line_type: LineType, OrcFxAPI: OrcFxAPIType
+) -> List[BendingStiffnessData]:
     # Examples
 
     # For PO/AN
@@ -25,16 +32,20 @@ def get_bending_stiffness_data(model: OrcaflexModel, line_type: LineType, OrcFxA
         if not obj.type == OrcFxAPI.ObjectType.BendingStiffness:
             continue
 
-        if not obj.Name.startswith(f'{line_type}_BS_') or obj.Name.startswith(f'{line_type}_Datasheet'):
+        if not obj.Name.startswith(f'{line_type}_BS_') or obj.Name.startswith(
+            f'{line_type}_Datasheet'
+        ):
             continue
 
         section: LineSection = 'Line'
         if '&BR' in obj.Name:
             section = 'BendingRestrictor'
 
-        bending_stiffness_data.append({
-            'bending_stiffness_obj': obj,
-            'section':  section,
-        })
+        bending_stiffness_data.append(
+            {
+                'bending_stiffness_obj': obj,
+                'section': section,
+            }
+        )
 
     return bending_stiffness_data

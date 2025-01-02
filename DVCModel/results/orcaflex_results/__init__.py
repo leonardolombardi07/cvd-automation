@@ -23,18 +23,18 @@ def extract_time_history_result(
     obj = model[result_to_extract['object_name']]
     var_name = result_to_extract['variable_name']
     object_extra = _object_extra_to_orcfx(
-        obj=obj,
-        obj_extra=result_to_extract.get('object_extra', None)
+        obj=obj, obj_extra=result_to_extract.get('object_extra', None)
     )
     period = _period_to_orcfx(
         period=result_to_extract.get('period', None),
         model=model,
     )
 
-    time: List[float] = list(model.general.TimeHistory(  # type: ignore
-        varNames="Time",
-        period=period
-    ))
+    time: List[float] = list(
+        model.general.TimeHistory(  # type: ignore
+            varNames='Time', period=period
+        )
+    )
 
     y = obj.TimeHistory(  # type: ignore
         varNames=var_name,
@@ -62,8 +62,7 @@ def extract_range_graph_result(
     obj = model[result_to_extract['object_name']]
     var_name = result_to_extract['variable_name']
     object_extra = _object_extra_to_orcfx(
-        obj=obj,
-        obj_extra=result_to_extract.get('object_extra', None)
+        obj=obj, obj_extra=result_to_extract.get('object_extra', None)
     )
     period = _period_to_orcfx(
         period=result_to_extract.get('period', None),
@@ -71,8 +70,7 @@ def extract_range_graph_result(
     )
 
     obj = cast(
-        Union[OrcFxAPI.OrcaFlexLineObject, OrcFxAPI.OrcaFlexTurbineObject],
-        obj
+        Union[OrcFxAPI.OrcaFlexLineObject, OrcFxAPI.OrcaFlexTurbineObject], obj
     )
 
     range_graph = obj.RangeGraph(
@@ -82,18 +80,13 @@ def extract_range_graph_result(
         arclengthRange=_arclength_to_orcfx(
             arclength=result_to_extract.get('arc_length_range', None)
         ),
-        stormDurationHours=result_to_extract.get(
-            'storm_duration_hours',
-            None
-        ),
+        stormDurationHours=result_to_extract.get('storm_duration_hours', None),
     )
     range_graph = cast(OrcFxAPIRangeGraph, range_graph)
 
     static_range_graph = obj.RangeGraph(  # type: ignore
         varName=var_name,
-        period=OrcFxAPI.Period(
-            OrcFxAPI.PeriodNum.StaticState
-        ),
+        period=OrcFxAPI.Period(OrcFxAPI.PeriodNum.StaticState),
         objectExtra=object_extra,
         arclengthRange=_arclength_to_orcfx(
             arclength=result_to_extract.get('arc_length_range', None)
@@ -159,17 +152,15 @@ def _period_to_orcfx(
         return OrcFxAPI.Period(
             OrcFxAPI.PeriodNum.SpecifiedPeriod,
             FromTime=period['from_time'],
-            ToTime=period['to_time']
+            ToTime=period['to_time'],
         )
 
     else:
-        raise ValueError(
-            f'Unsupported period type: "{period["type"]}"'
-        )
+        raise ValueError(f'Unsupported period type: "{period["type"]}"')
 
 
 def _arclength_to_orcfx(
-    arclength: Union[ArcLengthRange, None]
+    arclength: Union[ArcLengthRange, None],
 ) -> Union[OrcFxAPI.ArclengthRange, None]:
     if arclength is None:
         return None
@@ -187,14 +178,11 @@ def _arclength_to_orcfx(
         )
 
     else:
-        raise ValueError(
-            f'Unsupported arclength type: "{arclength["type"]}"'
-        )
+        raise ValueError(f'Unsupported arclength type: "{arclength["type"]}"')
 
 
 def _object_extra_to_orcfx(
-    obj: OrcFxAPI.OrcaFlexObject,
-    obj_extra: Union[ObjectExtra, None]
+    obj: OrcFxAPI.OrcaFlexObject, obj_extra: Union[ObjectExtra, None]
 ) -> Union[OrcFxAPI.ObjectExtra, None]:
     if obj_extra is None:
         return None
@@ -204,22 +192,16 @@ def _object_extra_to_orcfx(
     clearance_line_name = obj_extra.get('clearance_line_name', None)
 
     if obj_type == OrcFxAPI.ObjectType.Environment:
-        return OrcFxAPI.oeEnvironment(
-            *obj_extra.get('position', [])
-        )
+        return OrcFxAPI.oeEnvironment(*obj_extra.get('position', []))
 
     elif obj_type == OrcFxAPI.ObjectType.Vessel:
-        return OrcFxAPI.oeVessel(
-            *obj_extra.get('position', [])
-        )
+        return OrcFxAPI.oeVessel(*obj_extra.get('position', []))
 
     elif obj_type in [
         OrcFxAPI.ObjectType.Buoy3D,
         OrcFxAPI.ObjectType.Buoy6D,
     ]:
-        return OrcFxAPI.oeBuoy(
-            *obj_extra.get('position', [])
-        )
+        return OrcFxAPI.oeBuoy(*obj_extra.get('position', []))
 
     elif obj_type == OrcFxAPI.ObjectType.Winch:
         return OrcFxAPI.oeWinch(
@@ -250,9 +232,7 @@ def _object_extra_to_orcfx(
             line_point = OE_LINE_POINT_MAP[_node]
 
         else:
-            raise ValueError(
-                f'Unsupported node type: "{_node}"'
-            )
+            raise ValueError(f'Unsupported node type: "{_node}"')
 
         rad_pos = obj_extra.get('radial_position', None)
 
@@ -261,15 +241,15 @@ def _object_extra_to_orcfx(
             ArcLength=obj_extra.get('arc_length', 0),
             NodeNum=node_num,
             Theta=obj_extra.get('theta', 0),
-            RadialPos=OE_RADIAL_POS_MAP[rad_pos] if rad_pos is not None else OrcFxAPI.RadialPos.Inner,
+            RadialPos=OE_RADIAL_POS_MAP[rad_pos]
+            if rad_pos is not None
+            else OrcFxAPI.RadialPos.Inner,
             ClearanceLineName=clearance_line_name,
-            ExternalResultText=obj_extra.get('external_result_text', None)
+            ExternalResultText=obj_extra.get('external_result_text', None),
         )
 
     else:
-        raise ValueError(
-            f'Unsupported object type: "{obj_type}"'
-        )
+        raise ValueError(f'Unsupported object type: "{obj_type}"')
 
 
 OE_LINE_POINT_MAP: Dict[LinePointNode, OrcFxAPI.LinePoint] = {

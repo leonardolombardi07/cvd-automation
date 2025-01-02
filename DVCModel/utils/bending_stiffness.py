@@ -34,16 +34,20 @@ def get_bending_stiffness_data(
         if not obj.type == OrcFxAPI.ObjectType.BendingStiffness:
             continue
 
-        if not obj.Name.startswith(f'{line_type}_BS_') or obj.Name.startswith(f'{line_type}_Datasheet'):
+        if not obj.Name.startswith(f'{line_type}_BS_') or obj.Name.startswith(
+            f'{line_type}_Datasheet'
+        ):
             continue
 
         section: LineSection = 'Line'
         if '&BR' in obj.Name:
             section = 'BendingRestrictor'
 
-        bending_stiffness_data.append({
-            'bending_stiffness_obj': obj,
-            'section':  section,
-        })
+        bending_stiffness_data.append(
+            {
+                'bending_stiffness_obj': obj,
+                'section': section,
+            }
+        )
 
     return bending_stiffness_data

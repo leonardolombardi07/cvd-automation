@@ -53,13 +53,13 @@ ConstraintRangeGraphObjectExtra = Literal[None]
 
 class TurbineRangeGraphObjectExtra(TypedDict):
     blade_index: int
-    '''Index of the blade to extract results from.'''
+    """Index of the blade to extract results from."""
 
     clearance_line_name: NotRequired[str]
-    '''Name of the clearance line to extract results from.'''
+    """Name of the clearance line to extract results from."""
 
     arc_length: NotRequired[float]
-    '''Arc length to extract the result from.'''
+    """Arc length to extract the result from."""
 
 
 # Line
@@ -67,15 +67,17 @@ class TurbineRangeGraphObjectExtra(TypedDict):
 
 class LineThetaRangeGraphObjectExtra(TypedDict):
     theta: Number
-    '''Angle of the object to extract results from.'''
+    """Angle of the object to extract results from."""
 
 
 RadialPosition = Literal['Inner', 'Outer', 'Mid']
 
 
-class LineThetaAndRadialPositionRangeGraphObjectExtra(LineThetaRangeGraphObjectExtra):
+class LineThetaAndRadialPositionRangeGraphObjectExtra(
+    LineThetaRangeGraphObjectExtra
+):
     radial_position: RadialPosition
-    '''Radial position of the object to extract results from.'''
+    """Radial position of the object to extract results from."""
 
 
 LineRangeGraphObjectExtra = Union[

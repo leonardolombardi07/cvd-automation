@@ -11,19 +11,17 @@ logger = logging.getLogger(name=__name__)
 
 
 def adjust_seabed(
-    model: OrcFxAPI.Model,
-    seabed_profile_type: SeabedProfileType
+    model: OrcFxAPI.Model, seabed_profile_type: SeabedProfileType
 ):
     logger.info('Adjusting seabed...')
 
-    VCM_flange_x: float = get_VCM_flange_position(
-        model=model
-    )[0]
+    VCM_flange_x: float = get_VCM_flange_position(model=model)[0]
 
     if is_dredging(model=model):
         # TODO: adapt this function to handle dredging
         logger.warning(
-            'Model identified as being dredged. Dredging is not yet implemented. Seabed will not be adjusted.')
+            'Model identified as being dredged. Dredging is not yet implemented. Seabed will not be adjusted.'
+        )
         return
 
     if seabed_profile_type == '0, 4, 8, 12m from flange':
@@ -33,7 +31,7 @@ def adjust_seabed(
             VCM_flange_x - 8,
             VCM_flange_x - 4,
             VCM_flange_x,
-            VCM_flange_x + 5
+            VCM_flange_x + 5,
         ]
 
     else:
@@ -44,14 +42,16 @@ def adjust_seabed(
             VCM_flange_x - 10,
             VCM_flange_x - 5,
             VCM_flange_x,
-            VCM_flange_x + 5
+            VCM_flange_x + 5,
         ]
 
     old_seabed_profile = list(
-        model.environment.SeabedProfileDistanceFromSeabedOrigin)
+        model.environment.SeabedProfileDistanceFromSeabedOrigin
+    )
     model.environment.SeabedProfileDistanceFromSeabedOrigin = new_seabed_profile
     logger.debug(
-        f'''Seabed profile adjusted from 
+        f"""Seabed profile adjusted from 
                     {old_seabed_profile}
                     to
-                    {new_seabed_profile}''')
+                    {new_seabed_profile}"""
+    )

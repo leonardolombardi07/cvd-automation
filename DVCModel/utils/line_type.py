@@ -43,9 +43,11 @@ def get_line_types(
         elif '_Adapter' in obj.Name:
             section = 'Adapter'
 
-        line_types.append({
-            'line_type_object': obj,
-            'section':  section,
-        })
+        line_types.append(
+            {
+                'line_type_object': obj,
+                'section': section,
+            }
+        )
 
     return line_types

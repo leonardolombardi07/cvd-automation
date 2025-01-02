@@ -11,12 +11,9 @@ POSSIBLE_LINE_NAMES: List[LineType] = ['AN', 'PO', 'UEH']
 def get_line(model: OrcFxAPI.Model) -> OrcFxAPI.OrcaFlexLineObject:
     for line_name in POSSIBLE_LINE_NAMES:
         try:
-            return cast(
-                OrcFxAPI.OrcaFlexLineObject,
-                model[line_name]
-            )
+            return cast(OrcFxAPI.OrcaFlexLineObject, model[line_name])
 
-        except:
+        except Exception:
             continue
 
     raise ValueError(
@@ -28,7 +25,9 @@ def get_line_type(line: OrcFxAPI.OrcaFlexLineObject) -> LineType:
     return cast(LineType, line.Name)
 
 
-def adjust_line_length(line: OrcFxAPI.OrcaFlexLineObject, new_length: float) -> None:
+def adjust_line_length(
+    line: OrcFxAPI.OrcaFlexLineObject, new_length: float
+) -> None:
     current_line_length = line.CumulativeLength[-1]
 
     biggest_length_section_index = _get_section_with_biggest_length_index(
@@ -52,14 +51,16 @@ def adjust_line_length(line: OrcFxAPI.OrcaFlexLineObject, new_length: float) -> 
         # of the line. So, to implement it, we need to be able to delete/create/recreate
         # sections with the proper meshing.
         raise ValueError(
-            f'''New length would make the biggest section length negative. 
-            Current biggest section length: {current_biggest_section_length}. Payout: {payout}.'''
+            f"""New length would make the biggest section length negative. 
+            Current biggest section length: {current_biggest_section_length}. Payout: {payout}."""
         )
 
-    line.Length[biggest_length_section_index] = current_biggest_section_length + payout
-
-
-def _get_section_with_biggest_length_index(line: OrcFxAPI.OrcaFlexLineObject) -> int:
-    return list(line.Length).index(
-        max(line.Length)
+    line.Length[biggest_length_section_index] = (
+        current_biggest_section_length + payout
     )
+
+
+def _get_section_with_biggest_length_index(
+    line: OrcFxAPI.OrcaFlexLineObject,
+) -> int:
+    return list(line.Length).index(max(line.Length))

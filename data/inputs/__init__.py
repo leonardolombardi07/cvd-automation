@@ -36,15 +36,13 @@ AnalysisId = Literal[
 ]
 
 
-def get_inputs(
-    id: AnalysisId
-) -> Inputs:
+def get_inputs(id: AnalysisId) -> Inputs:
     # Search .json that containts the id
     for filename in os.listdir(DIR_PATH_OF_THIS_FILE):
         if not filename.endswith('.json'):
             continue
 
-        if not id in filename:
+        if id not in filename:
             continue
 
         filepath = os.path.join(DIR_PATH_OF_THIS_FILE, filename)
@@ -55,7 +53,5 @@ def get_inputs(
     raise ValueError(f'Inputs for analysis id "{id}" not found')
 
 
-def _get_validated_inputs(
-    inputs: Inputs
-) -> Inputs:
+def _get_validated_inputs(inputs: Inputs) -> Inputs:
     return TypeAdapter(Inputs).validate_python(inputs)

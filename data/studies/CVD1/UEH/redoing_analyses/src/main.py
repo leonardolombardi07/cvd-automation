@@ -57,7 +57,9 @@ Data = Any
 BSData = Any
 
 
-def create_base_model(data: Data, bs_data: BSData, workbook_path: str) -> OrcFxAPI.Model:
+def create_base_model(
+    data: Data, bs_data: BSData, workbook_path: str
+) -> OrcFxAPI.Model:
     model = OrcFxAPI.Model()
 
     _general_cvd(model, bs_data)
@@ -87,14 +89,14 @@ def create_base_model(data: Data, bs_data: BSData, workbook_path: str) -> OrcFxA
 
 
 def _general_cvd(model: OrcFxAPI.Model, bs_data: BSData):
-    'Setting General.....'
+    "Setting General....."
 
     # statics configuration
 
     model.general.WholeSystemStaticsEnabled = 'Yes'
     model.general.BuoysIncludedInStatics = 'Individually Specified'
     model.general.WholeSystemStaticsMaxIterations = 5000
-    model.general.WholeSystemStaticsTolerance = 25E-6
+    model.general.WholeSystemStaticsTolerance = 25e-6
     model.general.WholeSystemStaticsMinDamping = 10
     model.general.WholeSystemStaticsMaxDamping = 100
 
@@ -109,25 +111,27 @@ def _general_cvd(model: OrcFxAPI.Model, bs_data: BSData):
     model.general.ImplicitUseVariableTimeStep = 'Yes'
     model.general.ImplicitVariableMaxTimeStep = 0.01
 
-    line_type = bs_data["Line Type"]
+    line_type = bs_data['Line Type']
 
     if line_type == 'Umbilical (UEH)':
         model.general.ImplicitVariableMaxTimeStep = 0.005
 
     model.general.ImplicitVariableMaxNumOfIterations = 100
-    model.general.ImplicitTolerance = 1E-6
+    model.general.ImplicitTolerance = 1e-6
 
 
 def _environment_cvd(model: OrcFxAPI.Model, data: Data):
-    'Setting environment...'
+    "Setting environment..."
 
     model.environment.WaterSurfaceZ = 0
-    model.environment.KinematicViscosity = 1.2E-6
+    model.environment.KinematicViscosity = 1.2e-6
     model.environment.SeaTemperature = 4
     model.environment.ReynoldsNumberCalculation = 'Cross Flow'
 
     # orcfxapidefaultreal replaces '~'
-    model.environment.HorizontalWaterDensityFactor = OrcFxAPI.OrcinaDefaultReal()
+    model.environment.HorizontalWaterDensityFactor = (
+        OrcFxAPI.OrcinaDefaultReal()
+    )
     model.environment.VerticalDensityVariation = 'Constant'
 
     # user input
@@ -166,7 +170,7 @@ def _environment_cvd(model: OrcFxAPI.Model, data: Data):
 
     model.environment.SeabedModel = 'Linear'
     model.environment.SeabedNormalStiffness = 100
-    model.environment.SeabedShearStiffness = 10E3
+    model.environment.SeabedShearStiffness = 10e3
 
     # waves
 
@@ -187,15 +191,12 @@ def _environment_cvd(model: OrcFxAPI.Model, data: Data):
 
 
 def _variable_data_cvd(model: OrcFxAPI.Model, bs_data: BSData, data: Data):
-
     # create variable data
 
-    line_type = bs_data["Line Type"]
+    line_type = bs_data['Line Type']
 
     if line_type == 'Umbilical (UEH)':
-
-        variable_data = model.CreateObject(
-            OrcFxAPI.ObjectType.BendingStiffness)
+        variable_data = model.CreateObject(OrcFxAPI.ObjectType.BendingStiffness)
 
         variable_data.Name = 'UEH_Datasheet&BR'
 
@@ -203,122 +204,180 @@ def _variable_data_cvd(model: OrcFxAPI.Model, bs_data: BSData, data: Data):
         variable_data.DependentValue = bs_data['Bending Moment [kN.m]']
 
     if line_type == 'Annulus Line (AN)':
-
-        if data[0]['Wellstream?'] == False:
+        if data[0]['Wellstream?'] is False:
             variable_data1 = model.CreateObject(
-                OrcFxAPI.ObjectType.BendingStiffness)
+                OrcFxAPI.ObjectType.BendingStiffness
+            )
 
             variable_data1.Name = 'AN_BS_DryAnnulus'
 
-            variable_data1.IndependentValue = bs_data['AN_BS_Dry_Annulus_Curvature [rad/m]']
-            variable_data1.DependentValue = bs_data['AN_BS_Dry_Annulus_Bend Moment [kN.m]']
+            variable_data1.IndependentValue = bs_data[
+                'AN_BS_Dry_Annulus_Curvature [rad/m]'
+            ]
+            variable_data1.DependentValue = bs_data[
+                'AN_BS_Dry_Annulus_Bend Moment [kN.m]'
+            ]
 
-            if data[0]['BR_Presence'] == True:
+            if data[0]['BR_Presence'] is True:
                 variable_data2 = model.CreateObject(
-                    OrcFxAPI.ObjectType.BendingStiffness)
+                    OrcFxAPI.ObjectType.BendingStiffness
+                )
 
                 variable_data2.Name = 'AN_BS_DryAnnulus&BR'
 
-                variable_data2.IndependentValue = bs_data['AN_BS_Dry_Annulus&BR_Curvature [rad/m]']
-                variable_data2.DependentValue = bs_data['AN_BS_Dry_Annulus&BR_Bend Moment [kN.m]']
+                variable_data2.IndependentValue = bs_data[
+                    'AN_BS_Dry_Annulus&BR_Curvature [rad/m]'
+                ]
+                variable_data2.DependentValue = bs_data[
+                    'AN_BS_Dry_Annulus&BR_Bend Moment [kN.m]'
+                ]
 
             variable_data3 = model.CreateObject(
-                OrcFxAPI.ObjectType.BendingStiffness)
+                OrcFxAPI.ObjectType.BendingStiffness
+            )
 
             variable_data3.Name = 'AN_BS_FloAnnulus'
 
-            variable_data3.IndependentValue = bs_data['AN_BS_Flo_Annulus_Curvature [rad/m]']
-            variable_data3.DependentValue = bs_data['AN_BS_Flo_Annulus_Bend Moment [kN.m]']
+            variable_data3.IndependentValue = bs_data[
+                'AN_BS_Flo_Annulus_Curvature [rad/m]'
+            ]
+            variable_data3.DependentValue = bs_data[
+                'AN_BS_Flo_Annulus_Bend Moment [kN.m]'
+            ]
 
-            if data[0]['BR_Presence'] == True:
+            if data[0]['BR_Presence'] is True:
                 variable_data4 = model.CreateObject(
-                    OrcFxAPI.ObjectType.BendingStiffness)
+                    OrcFxAPI.ObjectType.BendingStiffness
+                )
 
                 variable_data4.Name = 'AN_BS_FloAnnulus&BR'
 
-                variable_data4.IndependentValue = bs_data['AN_BS_Flo_Annulus&BR_Curvature [rad/m]']
-                variable_data4.DependentValue = bs_data['AN_BS_Flo_Annulus&BR_Bend Moment [kN.m]']
+                variable_data4.IndependentValue = bs_data[
+                    'AN_BS_Flo_Annulus&BR_Curvature [rad/m]'
+                ]
+                variable_data4.DependentValue = bs_data[
+                    'AN_BS_Flo_Annulus&BR_Bend Moment [kN.m]'
+                ]
         else:
             variable_data1 = model.CreateObject(
-                OrcFxAPI.ObjectType.BendingStiffness)
+                OrcFxAPI.ObjectType.BendingStiffness
+            )
 
             variable_data1.Name = 'AN_BS_FloAnnulus'
 
-            variable_data1.IndependentValue = bs_data['AN_BS_Flo_Annulus_Curvature [rad/m]']
-            variable_data1.DependentValue = bs_data['AN_BS_Flo_Annulus_Bend Moment [kN.m]']
-            if data[0]['BR_Presence'] == True:
+            variable_data1.IndependentValue = bs_data[
+                'AN_BS_Flo_Annulus_Curvature [rad/m]'
+            ]
+            variable_data1.DependentValue = bs_data[
+                'AN_BS_Flo_Annulus_Bend Moment [kN.m]'
+            ]
+            if data[0]['BR_Presence'] is True:
                 variable_data2 = model.CreateObject(
-                    OrcFxAPI.ObjectType.BendingStiffness)
+                    OrcFxAPI.ObjectType.BendingStiffness
+                )
 
                 variable_data2.Name = 'AN_BS_FloAnnulus&BR'
 
-                variable_data2.IndependentValue = bs_data['AN_BS_Flo_Annulus&BR_Curvature [rad/m]']
-                variable_data2.DependentValue = bs_data['AN_BS_Flo_Annulus&BR_Bend Moment [kN.m]']
+                variable_data2.IndependentValue = bs_data[
+                    'AN_BS_Flo_Annulus&BR_Curvature [rad/m]'
+                ]
+                variable_data2.DependentValue = bs_data[
+                    'AN_BS_Flo_Annulus&BR_Bend Moment [kN.m]'
+                ]
 
     if line_type == 'Production Line (PO)':
-
-        if data[0]['Wellstream?'] == False:
+        if data[0]['Wellstream?'] is False:
             variable_data1 = model.CreateObject(
-                OrcFxAPI.ObjectType.BendingStiffness)
+                OrcFxAPI.ObjectType.BendingStiffness
+            )
 
             variable_data1.Name = 'PO_BS_DryAnnulus'
 
-            variable_data1.IndependentValue = bs_data['PO_BS_Dry_Annulus_Curvature [rad/m]']
-            variable_data1.DependentValue = bs_data['PO_BS_Dry_Annulus_Bend Moment [kN.m]']
+            variable_data1.IndependentValue = bs_data[
+                'PO_BS_Dry_Annulus_Curvature [rad/m]'
+            ]
+            variable_data1.DependentValue = bs_data[
+                'PO_BS_Dry_Annulus_Bend Moment [kN.m]'
+            ]
 
-            if data[0]['BR_Presence'] == True:
+            if data[0]['BR_Presence'] is True:
                 variable_data2 = model.CreateObject(
-                    OrcFxAPI.ObjectType.BendingStiffness)
+                    OrcFxAPI.ObjectType.BendingStiffness
+                )
 
                 variable_data2.Name = 'PO_BS_DryAnnulus&BR'
 
-                variable_data2.IndependentValue = bs_data['PO_BS_Dry_Annulus&BR_Curvature [rad/m]']
-                variable_data2.DependentValue = bs_data['PO_BS_Dry_Annulus&BR_Bend Moment [kN.m]']
+                variable_data2.IndependentValue = bs_data[
+                    'PO_BS_Dry_Annulus&BR_Curvature [rad/m]'
+                ]
+                variable_data2.DependentValue = bs_data[
+                    'PO_BS_Dry_Annulus&BR_Bend Moment [kN.m]'
+                ]
 
             variable_data3 = model.CreateObject(
-                OrcFxAPI.ObjectType.BendingStiffness)
+                OrcFxAPI.ObjectType.BendingStiffness
+            )
 
             variable_data3.Name = 'PO_BS_FloAnnulus'
 
-            variable_data3.IndependentValue = bs_data['PO_BS_Flo_Annulus_Curvature [rad/m]']
-            variable_data3.DependentValue = bs_data['PO_BS_Flo_Annulus_Bend Moment [kN.m]']
+            variable_data3.IndependentValue = bs_data[
+                'PO_BS_Flo_Annulus_Curvature [rad/m]'
+            ]
+            variable_data3.DependentValue = bs_data[
+                'PO_BS_Flo_Annulus_Bend Moment [kN.m]'
+            ]
 
-            if data[0]['BR_Presence'] == True:
+            if data[0]['BR_Presence'] is True:
                 variable_data4 = model.CreateObject(
-                    OrcFxAPI.ObjectType.BendingStiffness)
+                    OrcFxAPI.ObjectType.BendingStiffness
+                )
 
                 variable_data4.Name = 'PO_BS_FloAnnulus&BR'
 
-                variable_data4.IndependentValue = bs_data['PO_BS_Flo_Annulus&BR_Curvature [rad/m]']
-                variable_data4.DependentValue = bs_data['PO_BS_Flo_Annulus&BR_Bend Moment [kN.m]']
+                variable_data4.IndependentValue = bs_data[
+                    'PO_BS_Flo_Annulus&BR_Curvature [rad/m]'
+                ]
+                variable_data4.DependentValue = bs_data[
+                    'PO_BS_Flo_Annulus&BR_Bend Moment [kN.m]'
+                ]
         else:
             variable_data1 = model.CreateObject(
-                OrcFxAPI.ObjectType.BendingStiffness)
+                OrcFxAPI.ObjectType.BendingStiffness
+            )
 
             variable_data1.Name = 'PO_BS_FloAnnulus'
 
-            variable_data1.IndependentValue = bs_data['PO_BS_Flo_Annulus_Curvature [rad/m]']
-            variable_data1.DependentValue = bs_data['PO_BS_Flo_Annulus_Bend Moment [kN.m]']
+            variable_data1.IndependentValue = bs_data[
+                'PO_BS_Flo_Annulus_Curvature [rad/m]'
+            ]
+            variable_data1.DependentValue = bs_data[
+                'PO_BS_Flo_Annulus_Bend Moment [kN.m]'
+            ]
 
-            if data[0]['BR_Presence'] == True:
+            if data[0]['BR_Presence'] is True:
                 variable_data2 = model.CreateObject(
-                    OrcFxAPI.ObjectType.BendingStiffness)
+                    OrcFxAPI.ObjectType.BendingStiffness
+                )
 
                 variable_data2.Name = 'PO_BS_FloAnnulus&BR'
 
-                variable_data2.IndependentValue = bs_data['PO_BS_Flo_Annulus&BR_Curvature [rad/m]']
-                variable_data2.DependentValue = bs_data['PO_BS_Flo_Annulus&BR_Bend Moment [kN.m]']
+                variable_data2.IndependentValue = bs_data[
+                    'PO_BS_Flo_Annulus&BR_Curvature [rad/m]'
+                ]
+                variable_data2.DependentValue = bs_data[
+                    'PO_BS_Flo_Annulus&BR_Bend Moment [kN.m]'
+                ]
 
     damping = model.CreateObject(
-        OrcFxAPI.ObjectType.RayleighDampingCoefficients)
-    damping.Name = "Damping1"
+        OrcFxAPI.ObjectType.RayleighDampingCoefficients
+    )
+    damping.Name = 'Damping1'
     damping.Mode = 'Stiffness Proportional'
     damping.DampingRatio = 5
     damping.Period1 = 8.6
 
 
 def _line_handle_cvd(model: OrcFxAPI.Model, data: Data):
-
     # inicial data
 
     lda_tramo = data[0]['LDA_tramo']
@@ -330,7 +389,6 @@ def _line_handle_cvd(model: OrcFxAPI.Model, data: Data):
     a = 3 + int(N_adapter) + int(lda_tramo) + int(BR_Presence)
 
     while i < a:
-
         line_type_handle = model.CreateObject(OrcFxAPI.ObjectType.LineType)
 
         'Setting geometry and mass...'
@@ -346,9 +404,14 @@ def _line_handle_cvd(model: OrcFxAPI.Model, data: Data):
 
         'Setting limits....'
 
-        line_type_handle.CompressionIsLimited = "No"
+        line_type_handle.CompressionIsLimited = 'No'
         line_type_handle.AllowableTension = OrcFxAPI.OrcinaDefaultReal()
-        if data[i]['Name_Line_Type'] == 'A&R200T' or data[i]['Name_Line_Type'] == 'A&R600T' or data[i]['Name_Line_Type'] == 'A&R450T' or data[i]['Name_Line_Type'] == 'A&R125T':
+        if (
+            data[i]['Name_Line_Type'] == 'A&R200T'
+            or data[i]['Name_Line_Type'] == 'A&R600T'
+            or data[i]['Name_Line_Type'] == 'A&R450T'
+            or data[i]['Name_Line_Type'] == 'A&R125T'
+        ):
             line_type_handle.XMinRadius = OrcFxAPI.OrcinaDefaultReal()
         else:
             line_type_handle.XMinRadius = data[i]['Minimum Bend Radii X [m]']
@@ -368,10 +431,19 @@ def _line_handle_cvd(model: OrcFxAPI.Model, data: Data):
         line_type_handle.Cdy = OrcFxAPI.OrcinaDefaultReal()
         line_type_handle.Cdz = 0.008
         line_type_handle.Cl = 0
-        if data[i]['Name_Line_Type'] == 'A&R200T' or data[i]['Name_Line_Type'] == 'A&R600T' or data[i]['Name_Line_Type'] == 'A&R450T' or data[i]['Name_Line_Type'] == 'A&R125T':
-            line_type_handle.NormalDragLiftDiameter = OrcFxAPI.OrcinaDefaultReal()
+        if (
+            data[i]['Name_Line_Type'] == 'A&R200T'
+            or data[i]['Name_Line_Type'] == 'A&R600T'
+            or data[i]['Name_Line_Type'] == 'A&R450T'
+            or data[i]['Name_Line_Type'] == 'A&R125T'
+        ):
+            line_type_handle.NormalDragLiftDiameter = (
+                OrcFxAPI.OrcinaDefaultReal()
+            )
         else:
-            line_type_handle.NormalDragLiftDiameter = data[i]['Drag Lift Normal Diameter [m]']
+            line_type_handle.NormalDragLiftDiameter = data[i][
+                'Drag Lift Normal Diameter [m]'
+            ]
         line_type_handle.AxialDragLiftDiameter = OrcFxAPI.OrcinaDefaultReal()
         line_type_handle.Cax = 1
         line_type_handle.Cay = OrcFxAPI.OrcinaDefaultReal()
@@ -382,10 +454,19 @@ def _line_handle_cvd(model: OrcFxAPI.Model, data: Data):
 
         'Setting Contacts...'
 
-        if data[i]['Name_Line_Type'] == 'A&R200T' or data[i]['Name_Line_Type'] == 'A&R600T' or data[i]['Name_Line_Type'] == 'A&R450T' or data[i]['Name_Line_Type'] == 'A&R125T':
-            line_type_handle.NormalDragLiftDiameter = OrcFxAPI.OrcinaDefaultReal()
+        if (
+            data[i]['Name_Line_Type'] == 'A&R200T'
+            or data[i]['Name_Line_Type'] == 'A&R600T'
+            or data[i]['Name_Line_Type'] == 'A&R450T'
+            or data[i]['Name_Line_Type'] == 'A&R125T'
+        ):
+            line_type_handle.NormalDragLiftDiameter = (
+                OrcFxAPI.OrcinaDefaultReal()
+            )
         else:
-            line_type_handle.OuterContactDiameter = data[i]['Contact Diameter [m]']
+            line_type_handle.OuterContactDiameter = data[i][
+                'Contact Diameter [m]'
+            ]
         line_type_handle.InnerContactDiameter = OrcFxAPI.OrcinaDefaultReal()
         line_type_handle.ClashStiffness = 0
 
@@ -411,40 +492,34 @@ def _line_handle_cvd(model: OrcFxAPI.Model, data: Data):
         'Drawing'
 
         if i == 1:
-
             line_type_handle.PenWidth = 3
             line_type_handle.PenStyle = 'Solid'
             line_type_handle.PenColour = 16711680  # hexa for blue
 
-        elif "Line&BR" in data[i]['Name_Line_Type']:
-
+        elif 'Line&BR' in data[i]['Name_Line_Type']:
             line_type_handle.PenWidth = 3
             line_type_handle.PenStyle = 'Solid'
             line_type_handle.PenColour = 65535  # hexa for yellow
 
-        elif "Connector" in data[i]['Name_Line_Type']:
-
+        elif 'Connector' in data[i]['Name_Line_Type']:
             line_type_handle.PenWidth = 3
             line_type_handle.PenStyle = 'Solid'
             line_type_handle.PenColour = 12632256  # hexa for silver
 
-        elif "Adapter" in data[i]['Name_Line_Type']:
-
+        elif 'Adapter' in data[i]['Name_Line_Type']:
             line_type_handle.PenWidth = 3
             line_type_handle.PenStyle = 'Solid'
             line_type_handle.PenColour = 8388736  # hexa for purple
 
-        elif "A&R200T" in data[i]['Name_Line_Type']:
-
+        elif 'A&R200T' in data[i]['Name_Line_Type']:
             line_type_handle.PenWidth = 3
             line_type_handle.PenStyle = 'Solid'
             line_type_handle.PenColour = 16776960  # hexa for aqua
 
-        i = i+1
+        i = i + 1
 
 
 def _vcm_cvd(model: OrcFxAPI.Model, data: Data):
-
     # Inicial data
     lda_tramo = data[0]['LDA_tramo']
     N_adapter = data[0]['N_adapter']
@@ -513,9 +588,15 @@ def _vcm_cvd(model: OrcFxAPI.Model, data: Data):
     vcm_6d_buoy.AddedMassCoefficientY = 0
     vcm_6d_buoy.AddedMassCoefficientZ = 0
 
-    vcm_6d_buoy.FluidAccelerationForceCoefficientX = OrcFxAPI.OrcinaDefaultReal()
-    vcm_6d_buoy.FluidAccelerationForceCoefficientY = OrcFxAPI.OrcinaDefaultReal()
-    vcm_6d_buoy.FluidAccelerationForceCoefficientZ = OrcFxAPI.OrcinaDefaultReal()
+    vcm_6d_buoy.FluidAccelerationForceCoefficientX = (
+        OrcFxAPI.OrcinaDefaultReal()
+    )
+    vcm_6d_buoy.FluidAccelerationForceCoefficientY = (
+        OrcFxAPI.OrcinaDefaultReal()
+    )
+    vcm_6d_buoy.FluidAccelerationForceCoefficientZ = (
+        OrcFxAPI.OrcinaDefaultReal()
+    )
 
     'Setting vcm rotational properties...'
 
@@ -651,21 +732,19 @@ def _vcm_cvd(model: OrcFxAPI.Model, data: Data):
 
 
 def _clump_types_cvd(model: OrcFxAPI.Model, data: Data):
-
     # Inicial Data
     n_clumps = data[0]['N_clumps']
 
     N_clumps = int(n_clumps)
 
-    i = -2-N_clumps
+    i = -2 - N_clumps
 
     while i < -2:
-
         clump_types_handle = model.CreateObject(OrcFxAPI.ObjectType.ClumpType)
 
         clump_types_handle.Name = data[i]['Name_clump']
 
-        print("Now creating...", data[i]['Name_clump'])
+        print('Now creating...', data[i]['Name_clump'])
 
         clump_types_handle.Mass = data[i]['Mass_clump']
         clump_types_handle.Volume = data[i]['Volume_clump']
@@ -689,11 +768,10 @@ def _clump_types_cvd(model: OrcFxAPI.Model, data: Data):
         clump_types_handle.PenWidth = 10
         clump_types_handle.PenStyle = 'Solid'
 
-        i = i+1
+        i = i + 1
 
 
 def _line_cvd(model: OrcFxAPI.Model, data: Data):
-
     # Inicial Data
     cvd_type = data[0]['CVD_Type']
     lda_tramo = data[0]['LDA_tramo']
@@ -706,7 +784,7 @@ def _line_cvd(model: OrcFxAPI.Model, data: Data):
     elif cvd_type == 'CVD1a':
         CVD2 = False  # type: ignore
     else:
-        raise ValueError("CVD Type not recognized")
+        raise ValueError('CVD Type not recognized')
 
     N_clumps = int(n_clumps)
 
@@ -717,14 +795,14 @@ def _line_cvd(model: OrcFxAPI.Model, data: Data):
     line_handle = model.CreateObject(OrcFxAPI.ObjectType.Line)
 
     line_handle.name = data[i]['Name_line']
-    print("Now creating...", data[i]['Name_line'])
+    print('Now creating...', data[i]['Name_line'])
     line_handle.IncludeTorsion = 'No'
     line_handle.TopEnd = 'End A'
-    line_handle.PyModel = "(none)"
+    line_handle.PyModel = '(none)'
 
     'Setting fluid loads parameters...'
 
-    line_handle.DragFormulation = "Standard"
+    line_handle.DragFormulation = 'Standard'
 
     'Setting VIV parameters... No VIV'
 
@@ -754,13 +832,11 @@ def _line_cvd(model: OrcFxAPI.Model, data: Data):
 
     'Setting connection stiffness...'
 
-    if CVD2 == True:
-
+    if CVD2 is True:
         line_handle.EndAxBendingStiffness = OrcFxAPI.OrcinaInfinity()
         line_handle.EndAyBendingStiffness = OrcFxAPI.OrcinaDefaultReal()
 
-    if CVD2 == False:
-
+    if CVD2 is False:
         line_handle.EndBxBendingStiffness = OrcFxAPI.OrcinaInfinity()
         line_handle.EndByBendingStiffness = OrcFxAPI.OrcinaDefaultReal()
 
@@ -769,7 +845,7 @@ def _line_cvd(model: OrcFxAPI.Model, data: Data):
     s = 0
     j = 5 + int(lda_tramo) + int(N_adapter) + int(BR_Presence)
     nsec = 7 + int(lda_tramo)
-    a = j+nsec
+    a = j + nsec
 
     line_handle.NumberOfSections = nsec
     while s < nsec:
@@ -778,9 +854,9 @@ def _line_cvd(model: OrcFxAPI.Model, data: Data):
             line_handle.LineType[s] = data[j]['Line_Type']
             line_handle.Length[s] = data[j]['Length']
             line_handle.TargetSegmentLength[s] = data[j]['TargetSegmentLength']
-            j = j+1
+            j = j + 1
             break
-        s = s+1
+        s = s + 1
 
     'Setting content parameters ...'
 
@@ -804,7 +880,7 @@ def _line_cvd(model: OrcFxAPI.Model, data: Data):
 
     'Setting Atttachments When Line Section < WD...'
 
-    if data[0]['LDA_tramo'] == True:
+    if data[0]['LDA_tramo'] is True:
         line_handle.NumberofAttachments = N_clumps - 1
         k = -2 - N_clumps
         a = -2
@@ -819,7 +895,6 @@ def _line_cvd(model: OrcFxAPI.Model, data: Data):
 
 
 def _vcm_3d_buoys(model: OrcFxAPI.Model, data: Data):
-
     # Inicial Data
     cvd_type = data[0]['CVD_Type']
     n_clumps = data[0]['N_clumps']
@@ -829,26 +904,26 @@ def _vcm_3d_buoys(model: OrcFxAPI.Model, data: Data):
     elif cvd_type == 'CVD1a':
         CVD2 = False  # type: ignore
     else:
-        raise ValueError("CVD Type not recognized")
+        raise ValueError('CVD Type not recognized')
 
     N_clumps = int(n_clumps)
 
     'Setting vcm 3d buoy parameter....'
-    if CVD2 == True:
+    if CVD2 is True:
         i = -15 - N_clumps
         k = i + 5
-    elif CVD2 == False:
+    elif CVD2 is False:
         i = -10 - N_clumps
         k = i + 3
     else:
-        raise ValueError("CVD Type not recognized")
+        raise ValueError('CVD Type not recognized')
 
     while i < k:
         vcm_3d_buoy = model.CreateObject(OrcFxAPI.ObjectType.Buoy3D)
 
         vcm_3d_buoy.Name = data[i]['Name_buoy']
 
-        print("Now creating...", data[i]['Name_buoy'])
+        print('Now creating...', data[i]['Name_buoy'])
         vcm_3d_buoy.IncludedInStatics = 'Yes'
         vcm_3d_buoy.InitialX = data[i]['InitialPositionX']
         vcm_3d_buoy.InitialY = data[i]['InitialPositionY']
@@ -857,17 +932,14 @@ def _vcm_3d_buoys(model: OrcFxAPI.Model, data: Data):
         'Setting vcm 3d properties....'
 
         if data[i]['Name_buoy'] == 'HumpbackSlingBuoy':
-
             vcm_3d_buoy.Mass = 0.01
             vcm_3d_buoy.Volume = 0.01
 
         elif data[i]['Name_buoy'] == 'HumpbackWinchBuoy':
-
             vcm_3d_buoy.Mass = 0.01
             vcm_3d_buoy.Volume = 0.01
 
         else:
-
             vcm_3d_buoy.Mass = data[i]['Mass']
             vcm_3d_buoy.Volume = data[i]['Volume']
 
@@ -892,11 +964,10 @@ def _vcm_3d_buoys(model: OrcFxAPI.Model, data: Data):
         vcm_3d_buoy.PenStyle = 'Solid'
         vcm_3d_buoy.PenColour = 16711680  # hexa for blue
 
-        i = i+1
+        i = i + 1
 
 
 def _winch_cvd(model: OrcFxAPI.Model, data: Data):
-
     # Inicial Data
     cvd_type = data[0]['CVD_Type']
     n_clumps = data[0]['N_clumps']
@@ -906,7 +977,7 @@ def _winch_cvd(model: OrcFxAPI.Model, data: Data):
     elif cvd_type == 'CVD1a':
         CVD2 = False  # type: ignore
     else:
-        raise ValueError("CVD Type not recognized")
+        raise ValueError('CVD Type not recognized')
 
     N_clumps = int(n_clumps)
     n = -N_clumps - 3
@@ -915,7 +986,7 @@ def _winch_cvd(model: OrcFxAPI.Model, data: Data):
 
     winch_handle.Name = data[n]['Name_winch']
 
-    print("Now creating...", data[n]['Name_winch'])
+    print('Now creating...', data[n]['Name_winch'])
 
     winch_handle.WinchType = 'Simple'
     winch_handle.Connection[0] = data[n]['WinchType_Connection1']
@@ -924,7 +995,7 @@ def _winch_cvd(model: OrcFxAPI.Model, data: Data):
     winch_handle.ConnectionZ[0] = data[n]['Connection_Z_Fixed']
 
     winch_handle.Connection[1] = data[n]['WinchType_Connection2']
-    if CVD2 == True:
+    if CVD2 is True:
         winch_handle.ConnectionX[1] = data[n]['Connection_X']
         winch_handle.ConnectionY[1] = data[n]['Connection_Y']
     winch_handle.ConnectionZ[1] = data[n]['Connection_Z']
@@ -943,16 +1014,15 @@ def _winch_cvd(model: OrcFxAPI.Model, data: Data):
     winch_handle.StageValue[0] = 50
     winch_handle.StageValue[1] = 0
 
-    if CVD2 == True:
+    if CVD2 is True:
         winch_handle.StageValue[2] = -0.5
-    elif CVD2 == False:
+    elif CVD2 is False:
         winch_handle.StageValue[2] = data[n]['StageMode_Specified_Payout3']
 
     winch_handle.StageValue[3] = 0
 
 
 def _links_cvd(model: OrcFxAPI.Model, data: Data):
-
     # Inicial Data
     cvd_type = data[0]['CVD_Type']
     n_clumps = data[0]['N_clumps']
@@ -962,33 +1032,32 @@ def _links_cvd(model: OrcFxAPI.Model, data: Data):
     elif cvd_type == 'CVD1a':
         CVD2 = False  # type: ignore
     else:
-        raise ValueError("CVD Type not recognized")
+        raise ValueError('CVD Type not recognized')
 
     N_clumps = int(n_clumps)
 
-    "Setting vcm links parameters..."
+    'Setting vcm links parameters...'
 
     n = -3 - N_clumps
 
-    if CVD2 == True:
+    if CVD2 is True:
         k = n - 7
-    elif CVD2 == False:
+    elif CVD2 is False:
         k = n - 4
     else:
-        raise ValueError("CVD Type not recognized")
+        raise ValueError('CVD Type not recognized')
 
     while k < n:
-
         links_handle = model.CreateObject(OrcFxAPI.ObjectType.Link)
 
         links_handle.Name = data[k]['Name_link']
 
-        print("Now creating...", data[k]['Name_link'])
+        print('Now creating...', data[k]['Name_link'])
 
         links_handle.LinkType = 'Tether'
 
         links_handle.EndAConnection = data[k]['Connection_Name_EndA']
-        if not (CVD2 == True and (n - k == 3 or n - k == 4)):
+        if not (CVD2 is True and (n - k == 3 or n - k == 4)):
             links_handle.EndAX = data[k]['Connection_X_EndA']
             links_handle.EndAY = data[k]['Connection_Y_EndA']
         links_handle.EndAZ = data[k]['Connection_Z_EndA']
@@ -1011,7 +1080,7 @@ def _links_cvd(model: OrcFxAPI.Model, data: Data):
         links_handle.PenWidth = 2
         links_handle.PenStyle = 'Solid'
         links_handle.PenColour = 65280  # hexa for lime
-        k = k+1
+        k = k + 1
 
 
 def _add_additional_features(model: OrcFxAPI.Model, workbook_path: str):
@@ -1034,15 +1103,14 @@ def _add_additional_features(model: OrcFxAPI.Model, workbook_path: str):
     if error_message != '':
         print('##### Errors were found. Writing error file..... #####')
         _write_error_file(
-            working_folder=os.path.dirname(workbook_path),
-            content=error_message
+            working_folder=os.path.dirname(workbook_path), content=error_message
         )
 
 
 def get_json_data(working_folder: str) -> Tuple[Data, BSData]:
     data: Union[Data, None] = None
     for file_1 in glob.glob(working_folder + '\\' + '*.json'):
-        if file_1.endswith("BSPP.json"):
+        if file_1.endswith('BSPP.json'):
             pass
         else:
             with open(file_1, 'r') as f:
@@ -1071,19 +1139,22 @@ def _write_error_file(working_folder: str, content: str):
 def _LicenseNotFoundHandler(action: OrcFxAPI.LicenceReconnectionAction):
     global licenceRetryAttempts
     licenceRetryAttempts = 0
-    if action == OrcFxAPI.lrBegin:  # first call from the API, set initial retry count.
+    if (
+        action == OrcFxAPI.lrBegin
+    ):  # first call from the API, set initial retry count.
         print('licence fail, first retry attempt')
         time.sleep(10)  # wait a bit
         licenceRetryAttempts = 1
         return True  # Signal we want to keep retrying
-    elif action == OrcFxAPI.lrContinue:  # subsequent retry calls land here. Choose to continue retrying or give up
+    elif (
+        action == OrcFxAPI.lrContinue
+    ):  # subsequent retry calls land here. Choose to continue retrying or give up
         if licenceRetryAttempts > 500:
             print('Given up trying to get the licence.')
             # Stop retrying, an error will now be raised by the API.
             return False
         else:
-            print('licence fail, retry attempt %s' %
-                  licenceRetryAttempts)
+            print('licence fail, retry attempt %s' % licenceRetryAttempts)
             time.sleep(10)  # wait a bit
             licenceRetryAttempts += 1
             return True
@@ -1117,8 +1188,8 @@ def _create_base_model_from_workbook_VBA():
         print('##### Saving model..... #####')
         OrcaFlex_Filename = data[-1]['CVD_Orcaflex_Filename']
         model.SaveData(  # type: ignore
-            filename=working_folder + '\\' +
-            OrcaFlex_Filename + '.dat')
+            filename=working_folder + '\\' + OrcaFlex_Filename + '.dat'
+        )
 
         print('Model', OrcaFlex_Filename, 'saved')
         print('Process Finished')
@@ -1128,8 +1199,7 @@ def _create_base_model_from_workbook_VBA():
         # Traceback has more information
         # See: https://stackoverflow.com/questions/3702675/catch-and-print-full-python-exception-traceback-without-halting-exiting-the-prog
         _write_error_file(
-            working_folder=working_folder,
-            content=traceback.format_exc()
+            working_folder=working_folder, content=traceback.format_exc()
         )
         print('An error occurred. Check error.txt file for more information')
 

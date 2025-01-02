@@ -44,15 +44,13 @@ def _get_json_data_from_workbook(
 
     with xw.App(visible=True) as app:
         try:
-            wb = cast(
-                xw.Book,
-                app.books[workbook_absolute_path]
-            )
+            wb = cast(xw.Book, app.books[workbook_absolute_path])
         except KeyError:
             wb = xw.Book(workbook_absolute_path)
 
         create_json_macro = wb.macro(  # type: ignore
-            name=CREATE_JSON_MACRO_NAME)
+            name=CREATE_JSON_MACRO_NAME
+        )
         create_json_macro()
 
     return _get_json_data_from_from_workbook_folder(
@@ -64,24 +62,16 @@ def _get_json_data_from_from_workbook_folder(
     working_folder: str,
 ) -> JSONData:
     json_files = [
-        file
-        for file in os.listdir(working_folder)
-        if file.endswith('.json')
+        file for file in os.listdir(working_folder) if file.endswith('.json')
     ]
 
     def _get_data():
-        data_filename = [
-            file for file in json_files
-            if 'BSPP' not in file
-        ][0]
+        data_filename = [file for file in json_files if 'BSPP' not in file][0]
         with open(f'{working_folder}\\{data_filename}', 'r') as file:
             return json.load(file)
 
     def _get_bs_data():
-        bs_data_filename = [
-            file for file in json_files
-            if 'BSPP' in file
-        ][0]
+        bs_data_filename = [file for file in json_files if 'BSPP' in file][0]
         with open(f'{working_folder}\\{bs_data_filename}', 'r') as file:
             return json.load(file)
 

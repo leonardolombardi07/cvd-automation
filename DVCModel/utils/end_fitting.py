@@ -37,7 +37,8 @@ def get_end_fitting_data(model: OrcFxAPI.Model) -> EndFittingData:
 
     if section is None:
         raise ValueError(
-            f"No valid end fitting line found in the model. We were assumming that you have a line type named with one of these names: {POSSIBLE_END_FITTING_LINE_TYPE_NAMES}. If you didn't rename your line type but still couldn't find its name on this list of names given, please ask to include the name of your line type in the code.")
+            f"No valid end fitting line found in the model. We were assumming that you have a line type named with one of these names: {POSSIBLE_END_FITTING_LINE_TYPE_NAMES}. If you didn't rename your line type but still couldn't find its name on this list of names given, please ask to include the name of your line type in the code."
+        )
 
     section_index = section - 1
     prev_section_index = section_index - 1
@@ -45,11 +46,9 @@ def get_end_fitting_data(model: OrcFxAPI.Model) -> EndFittingData:
         'line_type_name': end_fitting_line_type_name,
         'start_section': section,
         'end_section': section,
-
         # TODO: handle CVD 2a here
         'start_arc_length': line.CumulativeLength[prev_section_index],
         'end_arc_length': line.CumulativeLength[section_index],
-
         'length': line.Length[section_index],
     }
 
@@ -60,4 +59,5 @@ def _get_end_fitting_line_type_name(model: OrcFxAPI.Model) -> LineTypeName:
             return obj.Name
 
     raise ValueError(
-        f"No valid end fitting line type found in the model. We were assumming that you have a line type named with one of these names: {POSSIBLE_END_FITTING_LINE_TYPE_NAMES}. If you didn't rename your line type but still couldn't find its name on this list of names given, please ask to include the name of your line type in the code.")
+        f"No valid end fitting line type found in the model. We were assumming that you have a line type named with one of these names: {POSSIBLE_END_FITTING_LINE_TYPE_NAMES}. If you didn't rename your line type but still couldn't find its name on this list of names given, please ask to include the name of your line type in the code."
+    )

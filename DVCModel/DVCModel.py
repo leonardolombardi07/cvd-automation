@@ -27,10 +27,7 @@ from .configuration import (
     validate_configuration,
     ConfigurationValidations,
 )
-from .dynamics import (
-    run_dynamic_heave_up_simulation,
-    DynamicHeaveUpOptions
-)
+from .dynamics import run_dynamic_heave_up_simulation, DynamicHeaveUpOptions
 from .statics import (
     run_statics,
     VerticalizationResult,
@@ -44,16 +41,11 @@ class DVCModel:
         inputs: Union[Inputs, None] = None,
         filepath: Union[str, None] = None,
     ):
-
         if inputs is None and filepath is None:
-            raise ValueError(
-                'Either inputs or filepath must be provided'
-            )
+            raise ValueError('Either inputs or filepath must be provided')
 
         if inputs is not None and filepath is not None:
-            raise ValueError(
-                'Only one of inputs or filepath must be provided'
-            )
+            raise ValueError('Only one of inputs or filepath must be provided')
 
         if inputs is not None:
             avaliable_deadweights = inputs['available_deadweights']
@@ -84,7 +76,9 @@ class DVCModel:
     def GetInputs(self) -> Inputs:
         return self._inputs
 
-    def AdjustAnnulusCondition(self, annulus_condition: AnnulusCondition) -> None:
+    def AdjustAnnulusCondition(
+        self, annulus_condition: AnnulusCondition
+    ) -> None:
         adjust_annulus_condition(
             model=self._model,
             annulus_condition=annulus_condition,
@@ -120,10 +114,13 @@ class DVCModel:
             model=self._model,
             analysis_type=inputs['analysis']['analysis_type'],
             seabed_profile_type=inputs['VCM']['seabed_profile_type'],
-            expected_VCM_A0=inputs['VCM']['A0']/1000,
-            max_vcm_rotation_2_angle=validation_criteria['max_vcm_rotation_2_angle'],
+            expected_VCM_A0=inputs['VCM']['A0'] / 1000,
+            max_vcm_rotation_2_angle=validation_criteria[
+                'max_vcm_rotation_2_angle'
+            ],
             min_line_vertical_seabed_clearance=validation_criteria[
-                'min_line_vertical_seabed_clearance'],
+                'min_line_vertical_seabed_clearance'
+            ],
         )
 
         set_static_results_tag(
@@ -136,10 +133,7 @@ class DVCModel:
 
         return verticalization_result
 
-    def RunDynamicHeaveUp(
-        self,
-        options: DynamicHeaveUpOptions = {}
-    ) -> None:
+    def RunDynamicHeaveUp(self, options: DynamicHeaveUpOptions = {}) -> None:
         def _validate_model() -> bool:
             results = self.GetResults()
             validations = self.ValidateResults(results=results)
@@ -166,7 +160,7 @@ class DVCModel:
         except Exception:
             run_statics(
                 model=self._model,
-                expected_VCM_A0=self._inputs['VCM']['A0']/1000,
+                expected_VCM_A0=self._inputs['VCM']['A0'] / 1000,
                 seabed_profile_type=self._inputs['VCM']['seabed_profile_type'],
             )
             return get_results(

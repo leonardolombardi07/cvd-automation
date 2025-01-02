@@ -23,13 +23,11 @@ def get_line_min_vertical_seabed_clearance(
             'type': 'RangeGraph',
             'object_name': get_line(model=model).Name,
             'variable_name': 'Vertical seabed clearance',
-        }
+        },
     )
 
     if analysis_type == 'CVD1a':
-        return min(
-            line_vertical_seabed_clearance_rg['y_static']
-        )
+        return min(line_vertical_seabed_clearance_rg['y_static'])
 
     line = get_line(model=model)
 
@@ -44,7 +42,7 @@ def get_line_min_vertical_seabed_clearance(
             'type': 'RangeGraph',
             'object_name': get_line(model=model).Name,
             'variable_name': 'X',
-        }
+        },
     )
     if humpback_sling_B is None:
         raise ValueError(
@@ -57,7 +55,7 @@ def get_line_min_vertical_seabed_clearance(
             'type': 'TimeHistory',
             'object_name': humpback_sling_B.Name,
             'variable_name': 'End B X',
-        }
+        },
     )
 
     humpback_middle_X = humpback_middle_X_th['static_value']
@@ -65,28 +63,29 @@ def get_line_min_vertical_seabed_clearance(
     # Find the closest corresponding arclength for given X
     humpback_middle_arclength = line_x_rg['arc_length'][
         line_x_rg['y_static'].index(
-            min(
-                line_x_rg['y_static'],
-                key=lambda x: abs(x - humpback_middle_X)
-            )
+            min(line_x_rg['y_static'], key=lambda x: abs(x - humpback_middle_X))
         )
     ]
     vcm_flange_arclength = 0
 
-    line_between_vcm_and_humpback_middle_vertical_seabed_clearance_rg = extract_range_graph_result(
-        model=model,
-        result_to_extract={
-            'type': 'RangeGraph',
-            'object_name': line.Name,
-            'variable_name': 'Vertical seabed clearance',
-            'arc_length_range': {
-                'type': 'Specified Arclengths',
-                'from_arc': vcm_flange_arclength,
-                'to_arc': humpback_middle_arclength,
-            }
-        }
+    line_between_vcm_and_humpback_middle_vertical_seabed_clearance_rg = (
+        extract_range_graph_result(
+            model=model,
+            result_to_extract={
+                'type': 'RangeGraph',
+                'object_name': line.Name,
+                'variable_name': 'Vertical seabed clearance',
+                'arc_length_range': {
+                    'type': 'Specified Arclengths',
+                    'from_arc': vcm_flange_arclength,
+                    'to_arc': humpback_middle_arclength,
+                },
+            },
+        )
     )
 
     return min(
-        line_between_vcm_and_humpback_middle_vertical_seabed_clearance_rg['y_static']
+        line_between_vcm_and_humpback_middle_vertical_seabed_clearance_rg[
+            'y_static'
+        ]
     )

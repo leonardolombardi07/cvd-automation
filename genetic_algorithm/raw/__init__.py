@@ -37,8 +37,7 @@ def genetic_algorithm(
                 Individual,
             ] = {
                 executor.submit(
-                    fn=_fitness_function,
-                    individual=individual
+                    fn=_fitness_function, individual=individual
                 ): individual
                 for individual in population
             }
@@ -82,11 +81,13 @@ def _create_initial_population(size: int, inputs: Inputs) -> Population:
         individual = DVCModel(
             inputs=inputs,
         )
-        individual.SetConfiguration({
-            # TODO
-            'buoys': [],
-            'deadweights': [],
-        })
+        individual.SetConfiguration(
+            {
+                # TODO
+                'buoys': [],
+                'deadweights': [],
+            }
+        )
         population.append(individual)
 
     return population
@@ -113,13 +114,9 @@ def _fitness_function(individual: DVCModel) -> Fitness:
     fitness_sum = 0
 
     def _get_fitness():
-        return 1/fitness_sum
+        return 1 / fitness_sum
 
-    def _calculate_to_sum(
-        weight: float,
-        value: float,
-        limit: float
-    ):
+    def _calculate_to_sum(weight: float, value: float, limit: float):
         percentage_of_limit = abs(value / limit)
         return weight * percentage_of_limit
 
@@ -196,9 +193,7 @@ def _fitness_function(individual: DVCModel) -> Fitness:
 
 
 def _selection(
-    population: Population,
-    fitnesses: List[Fitness],
-    tournament_size: int = 3
+    population: Population, fitnesses: List[Fitness], tournament_size: int = 3
 ) -> Population:
     # TODO: implement a more complex _selection function
     return population
@@ -216,9 +211,5 @@ def _mutation(
     individual: Individual,
 ) -> Individual:
     # TODO: implement a more complex _mutation function
-    individual.SetConfiguration({
-        'buoys': [],
-        'deadweights': []
-    }
-    )
+    individual.SetConfiguration({'buoys': [], 'deadweights': []})
     return individual

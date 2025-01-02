@@ -29,6 +29,8 @@ def safe_get_humpback_link(
         return None
 
 
-def adjust_humpback_link_length(humpback_link: OrcaflexObject, new_length: float) -> None:
+def adjust_humpback_link_length(
+    humpback_link: OrcaflexObject, new_length: float
+) -> None:
     # Leo: Maybe this is too abstracted... but at least the code is organized
     humpback_link.UnstretchedLength = new_length

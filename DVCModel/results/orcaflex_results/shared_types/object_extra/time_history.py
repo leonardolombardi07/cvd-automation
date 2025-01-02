@@ -27,7 +27,7 @@ class PositionObjectExtra(TypedDict):
         Number,  # Y
         Number,  # Z
     ]
-    '''Position of the object to extract results from.'''
+    """Position of the object to extract results from."""
 
 
 # General
@@ -40,6 +40,7 @@ EnvironmentTimeHistoryObjectExtra = Literal[None]
 # Vessel
 class VesselTimeHistoryObjectExtra(PositionObjectExtra):
     pass
+
 
 # Buoy6D
 
@@ -69,6 +70,7 @@ ShapeTimeHistoryObjectExtra = Literal[None]
 class ConstraintTimeHistoryObjectExtra(PositionObjectExtra):
     pass
 
+
 # Turbine
 
 
@@ -79,18 +81,16 @@ class TurbineTimeHistoryObjectExtra(PositionObjectExtra):
 # Line
 class LineBaseObjectExtra(TypedDict):
     theta: NotRequired[Number]
-    '''Angle of the object to extract results from.'''
+    """Angle of the object to extract results from."""
 
-    radial_position: NotRequired[
-        Literal['Inner', 'Outer', 'Mid']
-    ]
-    '''Radial position of the object to extract results from.'''
+    radial_position: NotRequired[Literal['Inner', 'Outer', 'Mid']]
+    """Radial position of the object to extract results from."""
 
     clearance_line_name: NotRequired[str]
-    '''Name of the clearance line to extract results from.'''
+    """Name of the clearance line to extract results from."""
 
     external_result_text: NotRequired[str]
-    '''Text of the external result to extract results from.'''
+    """Text of the external result to extract results from."""
 
 
 LinePointNode = Literal['EndA', 'EndB', 'Touchdown']
@@ -101,12 +101,12 @@ class LineNodeObjectExtra(LineBaseObjectExtra):
         int,
         LinePointNode,
     ]
-    '''Node of the line to extract results from.'''
+    """Node of the line to extract results from."""
 
 
 class LineArcLengthObjectExtra(LineBaseObjectExtra):
     arc_length: Number
-    '''Arc length of the line to extract results from.'''
+    """Arc length of the line to extract results from."""
 
 
 LineTimeHistoryObjectExtra = Union[

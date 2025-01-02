@@ -7,14 +7,11 @@ from model.data import ModelData
 from shared_types import ValidationCriteria
 
 
-Unit = Union[
-    Literal["m", "kN", "kN.m", "te", "deg"],
-    None
-]
+Unit = Union[Literal['m', 'kN', 'kN.m', 'te', 'deg'], None]
 
 ValidationLimit = Optional[float]
 
-ValidationType = Literal["exact", "range"]
+ValidationType = Literal['exact', 'range']
 
 
 class BaseValidation(TypedDict):
@@ -48,15 +45,13 @@ class ExactValidation(BaseValidation):
     tolerance: float
 
 
-Validation = Union[
-    RangeValidation,
-    ExactValidation
-]
+Validation = Union[RangeValidation, ExactValidation]
 
 
-ValidationFunction = Callable[[
-    ModelData,
-    ValidationCriteria,
-],
-    Validation
+ValidationFunction = Callable[
+    [
+        ModelData,
+        ValidationCriteria,
+    ],
+    Validation,
 ]

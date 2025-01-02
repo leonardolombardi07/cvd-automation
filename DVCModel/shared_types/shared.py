@@ -11,8 +11,7 @@ LineType = Literal['UEH', 'PO', 'AN']
 DocumentRevision = Union[str, None]
 
 AnnulusCondition = Union[
-    Literal['Dry', 'Flooded'],
-    None  # UEH lines have no annulus
+    Literal['Dry', 'Flooded'], None  # UEH lines have no annulus
 ]
 
 ConfigurationNumber = Literal[1, 2, 3]

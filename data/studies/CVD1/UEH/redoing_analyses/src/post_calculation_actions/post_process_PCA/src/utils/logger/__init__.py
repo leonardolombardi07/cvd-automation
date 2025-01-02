@@ -16,7 +16,8 @@ _console_handler = _logging.StreamHandler()
 _console_handler.setLevel(_logging.DEBUG)
 _console_handler.setFormatter(
     fmt=_logging.Formatter(
-        '%(asctime)s %(name)-12s %(levelname)-8s %(message)s')
+        '%(asctime)s %(name)-12s %(levelname)-8s %(message)s'
+    )
 )
 _logging.getLogger('').addHandler(_console_handler)
 

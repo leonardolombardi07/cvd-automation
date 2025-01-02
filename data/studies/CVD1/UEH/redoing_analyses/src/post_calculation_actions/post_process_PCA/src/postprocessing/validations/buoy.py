@@ -9,7 +9,9 @@ from .shared_types import Validation
 from shared_types import ValidationCriteria
 
 
-def distance_between_buoy_grabs_validation(model_data: ModelData, criteria: ValidationCriteria) -> Validation:
+def distance_between_buoy_grabs_validation(
+    model_data: ModelData, criteria: ValidationCriteria
+) -> Validation:
     grab_positions = get_buoy_grabs_min_distances_to_vcm_flange(
         model_data=model_data
     )
@@ -29,14 +31,14 @@ def distance_between_buoy_grabs_validation(model_data: ModelData, criteria: Vali
     )
 
 
-def number_of_buoys_per_grab_validation(model_data: ModelData, criteria: ValidationCriteria) -> Validation:
+def number_of_buoys_per_grab_validation(
+    model_data: ModelData, criteria: ValidationCriteria
+) -> Validation:
     buoys = model_data['used_buoys']
 
     # We have to count the number of buoys per grab (with same distance to vcm flange)
-    buoys_per_grab = Counter([
-        buoys['min_distance_to_vcm_flange']
-        for buoys in buoys
-    ]
+    buoys_per_grab = Counter(
+        [buoys['min_distance_to_vcm_flange'] for buoys in buoys]
     ).values()
 
     return create_range_validation(
@@ -48,19 +50,24 @@ def number_of_buoys_per_grab_validation(model_data: ModelData, criteria: Validat
     )
 
 
-def buoys_submerged_mass_per_grab_validation(model_data: ModelData, criteria: ValidationCriteria) -> Validation:
+def buoys_submerged_mass_per_grab_validation(
+    model_data: ModelData, criteria: ValidationCriteria
+) -> Validation:
     buoys = model_data['used_buoys']
 
     grab_positions = get_buoy_grabs_min_distances_to_vcm_flange(
         model_data=model_data
     )
 
-   # We have to sum the submerged masses of buoys in the same position
+    # We have to sum the submerged masses of buoys in the same position
     submerged_masses_per_grab = [
         sum(
-            [buoys['submerged_mass']
-             for buoys in buoys
-             if buoys['min_distance_to_vcm_flange'] == min_distance_to_vcm_flange]
+            [
+                buoys['submerged_mass']
+                for buoys in buoys
+                if buoys['min_distance_to_vcm_flange']
+                == min_distance_to_vcm_flange
+            ]
         )
         for min_distance_to_vcm_flange in grab_positions
     ]
@@ -74,7 +81,9 @@ def buoys_submerged_mass_per_grab_validation(model_data: ModelData, criteria: Va
     )
 
 
-def distance_between_buoys_and_vcm_validation(model_data: ModelData, criteria: ValidationCriteria) -> Validation:
+def distance_between_buoys_and_vcm_validation(
+    model_data: ModelData, criteria: ValidationCriteria
+) -> Validation:
     grab_positions = get_buoy_grabs_min_distances_to_vcm_flange(
         model_data=model_data
     )
@@ -88,7 +97,9 @@ def distance_between_buoys_and_vcm_validation(model_data: ModelData, criteria: V
     )
 
 
-def distance_between_buoys_and_br_end_validation(model_data: ModelData, criteria: ValidationCriteria) -> Validation:
+def distance_between_buoys_and_br_end_validation(
+    model_data: ModelData, criteria: ValidationCriteria
+) -> Validation:
     line = model_data['line']
     br = model_data['bending_restrictor']
 
@@ -98,8 +109,9 @@ def distance_between_buoys_and_br_end_validation(model_data: ModelData, criteria
 
     if model_data['analysis_type'] == 'CVD1a':
         total_line_length = line.CumulativeLength[-1]
-        br_min_distance_to_vcm_flange = total_line_length - \
-            br['cumulative_length'] + br['length']
+        br_min_distance_to_vcm_flange = (
+            total_line_length - br['cumulative_length'] + br['length']
+        )
     else:
         br_min_distance_to_vcm_flange = br['cumulative_length']
 
@@ -117,11 +129,8 @@ def distance_between_buoys_and_br_end_validation(model_data: ModelData, criteria
     )
 
 
-def get_buoy_grabs_min_distances_to_vcm_flange(model_data: ModelData) -> List[float]:
+def get_buoy_grabs_min_distances_to_vcm_flange(
+    model_data: ModelData,
+) -> List[float]:
     buoys = model_data['used_buoys']
-    return list(
-        set([
-            buoys['min_distance_to_vcm_flange']
-            for buoys in buoys
-        ])
-    )
+    return list(set([buoys['min_distance_to_vcm_flange'] for buoys in buoys]))

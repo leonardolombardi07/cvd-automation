@@ -3,6 +3,7 @@ from typing import TypedDict, Union, TYPE_CHECKING
 
 # Internal imports
 from .shared import Number
+
 if TYPE_CHECKING:
     # Avoid circular imports
     from ..results.orcaflex_results import (
@@ -22,7 +23,9 @@ class ExtractedOrcaflexResults(TypedDict):
     line_z_rg: 'ExtractedRangeGraphResult'
     line_vertical_seabed_clearance_rg: 'ExtractedRangeGraphResult'
     line_curvature_rg: 'ExtractedRangeGraphResult'
-    bending_restrictor_bending_moment_rg: Union['ExtractedRangeGraphResult', None]
+    bending_restrictor_bending_moment_rg: Union[
+        'ExtractedRangeGraphResult', None
+    ]
     bending_restrictor_shear_force_rg: Union['ExtractedRangeGraphResult', None]
     vcm_flange_bending_moment_th: 'ExtractedTimeHistoryResult'
     vcm_flange_shear_force_th: 'ExtractedTimeHistoryResult'

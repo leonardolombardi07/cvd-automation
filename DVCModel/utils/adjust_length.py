@@ -3,22 +3,16 @@ import OrcFxAPI  # type: ignore
 
 # Internal imports
 from .analysis_type import get_analysis_type
-from .humpback import (
-    safe_get_humpback_link,
-    adjust_humpback_link_length
-)
+from .humpback import safe_get_humpback_link, adjust_humpback_link_length
 from .line import get_line, adjust_line_length
 
 
-def adjust_length(
-    model: OrcFxAPI.Model,
-    new_length: float
-) -> None:
-    '''Adjust the length of:
-    CVD1a: the line 
+def adjust_length(model: OrcFxAPI.Model, new_length: float) -> None:
+    """Adjust the length of:
+    CVD1a: the line
     or
     CVD2a: the humpback winch/link
-    '''
+    """
 
     analysis_type = get_analysis_type(
         model=model,

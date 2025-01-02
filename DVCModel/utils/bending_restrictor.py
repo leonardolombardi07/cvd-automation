@@ -25,7 +25,9 @@ class BendingRestrictorData(TypedDict):
     length: float
 
 
-def get_bending_restrictor_data(model: OrcFxAPI.Model) -> Union[BendingRestrictorData, None]:
+def get_bending_restrictor_data(
+    model: OrcFxAPI.Model,
+) -> Union[BendingRestrictorData, None]:
     br_line_type_name = _get_BR_line_type_name(model=model)
     if br_line_type_name is None:
         return None

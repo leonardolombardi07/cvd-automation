@@ -17,7 +17,7 @@ json_files = [
     r'C:\software\DVCModel\data\studies\CVD1\UEH\vcm_angle\0662\results.json',
     r'C:\software\DVCModel\data\studies\CVD1\UEH\vcm_angle\0679\results.json',
     r'C:\software\DVCModel\data\studies\CVD1\UEH\vcm_angle\0692\results.json',
-    r'C:\software\DVCModel\data\studies\CVD1\UEH\vcm_angle\0752\results.json'
+    r'C:\software\DVCModel\data\studies\CVD1\UEH\vcm_angle\0752\results.json',
 ]
 
 output_dir = r'C:\software\DVCModel\data\studies\CVD1\UEH\vcm_angle\plots'
@@ -65,7 +65,7 @@ for json_file in json_files:
             weight_pos = config_data['configuration']['deadweights'][0][0]
             label += f" ({num_weights} weight{'s' if num_weights > 1 else ''} at {weight_pos}m)"
         else:
-            label += " (base)"
+            label += ' (base)'
 
         lengths = []
         angles = []
@@ -87,16 +87,20 @@ for json_file in json_files:
         }
 
     # Add traces in sorted order by color value (optional, makes legend more organized)
-    for label in natsorted(all_traces.keys(), key=lambda x: all_traces[x]['config_name']):
+    for label in natsorted(
+        all_traces.keys(), key=lambda x: all_traces[x]['config_name']
+    ):
         trace_data = all_traces[label]
-        fig.add_trace(go.Scatter(
-            x=trace_data['x'],
-            y=trace_data['y'],
-            name=label,
-            mode='lines+markers',
-            line=dict(color=trace_data['color']),
-            marker=dict(color=trace_data['color'])
-        ))
+        fig.add_trace(
+            go.Scatter(
+                x=trace_data['x'],
+                y=trace_data['y'],
+                name=label,
+                mode='lines+markers',
+                line=dict(color=trace_data['color']),
+                marker=dict(color=trace_data['color']),
+            )
+        )
 
     # Update layout
     fig.update_layout(
@@ -105,12 +109,7 @@ for json_file in json_files:
         yaxis_title='Angle (degrees)',
         hovermode='closest',
         showlegend=True,
-        legend=dict(
-            yanchor="top",
-            y=0.99,
-            xanchor="left",
-            x=0.01
-        )
+        legend=dict(yanchor='top', y=0.99, xanchor='left', x=0.01),
     )
 
     # Save plots

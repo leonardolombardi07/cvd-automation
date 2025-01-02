@@ -21,7 +21,7 @@ def get_parent_selection_type():
         Population,  # Parents
         NDArray[np.float64],  # Fitness of the parents
     ]:
-        '''
+        """
         Adapted from docs:
         [...] Just create a Python function that accepts 3 parameters:
         1) The fitness values of the current population.
@@ -30,17 +30,17 @@ def get_parent_selection_type():
 
         The function should return 2 outputs:
 
-        1) The selected parents as a NumPy array. Its shape is equal to 
-        (the number of selected parents, num_genes). 
-        Note that the number of selected parents is equal to the value assigned to 
+        1) The selected parents as a NumPy array. Its shape is equal to
+        (the number of selected parents, num_genes).
+        Note that the number of selected parents is equal to the value assigned to
         the second input parameter.
 
-        2) The indices of the selected parents inside the population. 
+        2) The indices of the selected parents inside the population.
         It is a 1D list with length equal to the number of selected parents.
 
         See:
         https://pygad.readthedocs.io/en/latest/utils.html#user-defined-parent-selection-operator
-        '''
+        """
 
         return ParentSelection.tournament_selection(  # type: ignore
             fitness=fitness,

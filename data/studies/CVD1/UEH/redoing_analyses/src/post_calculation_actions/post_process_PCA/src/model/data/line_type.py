@@ -6,7 +6,9 @@ from utils.orcaflex import OrcaflexModel, OrcFxAPIType
 from .shared_types import LineTypeObjectData, LineType, LineSection
 
 
-def get_line_types(model: OrcaflexModel, line_type: LineType, OrcFxAPI: OrcFxAPIType) -> List[LineTypeObjectData]:
+def get_line_types(
+    model: OrcaflexModel, line_type: LineType, OrcFxAPI: OrcFxAPIType
+) -> List[LineTypeObjectData]:
     # Examples
     # PO_Line
     # PO_Line&BR
@@ -34,9 +36,11 @@ def get_line_types(model: OrcaflexModel, line_type: LineType, OrcFxAPI: OrcFxAPI
         elif '_Adapter' in obj.Name:
             section = 'Adapter'
 
-        line_types.append({
-            'line_type_object': obj,
-            'section':  section,
-        })
+        line_types.append(
+            {
+                'line_type_object': obj,
+                'section': section,
+            }
+        )
 
     return line_types

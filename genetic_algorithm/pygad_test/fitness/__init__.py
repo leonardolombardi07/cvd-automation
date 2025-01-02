@@ -14,7 +14,7 @@ from ..shared_types import Individual, Fitness, Number
 from ..utils import get_individual_as_configuration
 
 
-IS_TESTING = False
+IS_TESTING = True
 
 
 def get_fitness_function(
@@ -23,32 +23,29 @@ def get_fitness_function(
     def fitness_function(
         ga_instance: GA,
         individuals: List[Individual],
-        individual_indices: List[int]
+        individual_indices: List[int],
     ) -> List[Fitness]:
-        '''
+        """
         LLO: I renamed "solutions" to "individuals" to be more clear.
 
-        See: 
+        See:
         https://pygad.readthedocs.io/en/latest/pygad_more.html#batch-fitness-calculation
         to understand the parameters of this function.
-        '''
-        if IS_TESTING == True:  # type: ignore
+        """
+        if IS_TESTING:
             return _get_testing_fitness(individuals=individuals)
 
         model_paths: List[str] = []
         config_fitnesses: List[Number] = []
         for i, individual in enumerate(individuals):
-            individual_number = i+1
+            individual_number = i + 1
 
             config = get_individual_as_configuration(individual)
             dvc_model.SetConfiguration(config)
-            config_fitnesses.append(
-                calculate_config_fitness(config)
-            )
+            config_fitnesses.append(calculate_config_fitness(config))
 
             model_path = os.path.join(
-                tempfile.gettempdir(),
-                f'individual_{individual_number}.yml'
+                tempfile.gettempdir(), f'individual_{individual_number}.yml'
             )
             dvc_model.SaveData(path=model_path)
 
@@ -60,8 +57,7 @@ def get_fitness_function(
         ) as executor:
             futures_to_fitness = {
                 executor.submit(
-                    calculate_results_fitness,
-                    DVCModel(filepath=model_path)
+                    calculate_results_fitness, DVCModel(filepath=model_path)
                 ): model_path
                 for model_path in model_paths
             }
@@ -72,7 +68,9 @@ def get_fitness_function(
 
         fitnesses: List[Fitness] = [
             (config_fitness, results_fitness)
-            for config_fitness, results_fitness in zip(config_fitnesses, results_fitnesses)
+            for config_fitness, results_fitness in zip(
+                config_fitnesses, results_fitnesses
+            )
         ]
 
         return fitnesses
@@ -80,18 +78,13 @@ def get_fitness_function(
     return fitness_function
 
 
-def _get_testing_fitness(
-    individuals: List[Individual]
-) -> List[Fitness]:
+def _get_testing_fitness(individuals: List[Individual]) -> List[Fitness]:
     fitnesses: List[Fitness] = []
 
     for individual in individuals:
         config = get_individual_as_configuration(individual)
         fitnesses.append(
-            (
-                calculate_config_fitness(config),
-                randint(-1000, -50)
-            )
+            (calculate_config_fitness(config), randint(-1000, -50))
         )
 
     return fitnesses

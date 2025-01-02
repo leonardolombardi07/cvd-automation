@@ -4,7 +4,7 @@ import os
 from natsort import natsorted
 import plotly.express as px
 import numpy as np
-from scipy.interpolate import interp1d
+# from scipy.interpolate import interp1d
 
 json_files = [
     r'C:\software\DVCModel\data\studies\CVD1\UEH\vcm_angle\0361\results.json',
@@ -19,10 +19,12 @@ json_files = [
     r'C:\software\DVCModel\data\studies\CVD1\UEH\vcm_angle\0662\results.json',
     r'C:\software\DVCModel\data\studies\CVD1\UEH\vcm_angle\0679\results.json',
     r'C:\software\DVCModel\data\studies\CVD1\UEH\vcm_angle\0692\results.json',
-    r'C:\software\DVCModel\data\studies\CVD1\UEH\vcm_angle\0752\results.json'
+    r'C:\software\DVCModel\data\studies\CVD1\UEH\vcm_angle\0752\results.json',
 ]
 
-output_dir = r'C:\software\DVCModel\data\studies\CVD1\UEH\vcm_angle\plots_clearance'
+output_dir = (
+    r'C:\software\DVCModel\data\studies\CVD1\UEH\vcm_angle\plots_clearance'
+)
 os.makedirs(output_dir, exist_ok=True)
 
 
@@ -52,8 +54,8 @@ def find_clearance_intersection(lengths, clearances, target_clearance=0.5):
     # For each sign change, interpolate to find exact crossing
     intersections = []
     for idx in sign_changes:
-        x1, x2 = lengths[idx:idx+2]
-        y1, y2 = clearances_adj[idx:idx+2]
+        x1, x2 = lengths[idx : idx + 2]
+        y1, y2 = clearances_adj[idx : idx + 2]
 
         if y1 == y2:  # Avoid division by zero
             x_intersect = x1
@@ -95,7 +97,7 @@ for json_file in json_files:
             weight_pos = config_data['configuration']['deadweights'][0][0]
             label += f" ({num_weights} weight{'s' if num_weights > 1 else ''} at {weight_pos}m)"
         else:
-            label += " (base)"
+            label += ' (base)'
 
         lengths = []
         angles = []
@@ -114,17 +116,18 @@ for json_file in json_files:
         # Find clearance intersection points
         if lengths and clearances:
             intersections = find_clearance_intersection(
-                np.array(lengths),
-                np.array(clearances)
+                np.array(lengths), np.array(clearances)
             )
             if intersections:
                 for x_intersect in intersections:
-                    clearance_lines.append({
-                        'x': x_intersect,
-                        'label': label,
-                        'config_name': config_name,
-                        'color': color  # Store the color with the line data
-                    })
+                    clearance_lines.append(
+                        {
+                            'x': x_intersect,
+                            'label': label,
+                            'config_name': config_name,
+                            'color': color,  # Store the color with the line data
+                        }
+                    )
 
         all_traces[label] = {
             'x': lengths,
@@ -134,22 +137,26 @@ for json_file in json_files:
         }
 
     # Add main traces
-    for label in natsorted(all_traces.keys(), key=lambda x: all_traces[x]['config_name']):
+    for label in natsorted(
+        all_traces.keys(), key=lambda x: all_traces[x]['config_name']
+    ):
         trace_data = all_traces[label]
-        fig.add_trace(go.Scatter(
-            x=trace_data['x'],
-            y=trace_data['y'],
-            name=label,
-            mode='lines+markers',
-            line=dict(color=trace_data['color']),
-            marker=dict(color=trace_data['color'])
-        ))
+        fig.add_trace(
+            go.Scatter(
+                x=trace_data['x'],
+                y=trace_data['y'],
+                name=label,
+                mode='lines+markers',
+                line=dict(color=trace_data['color']),
+                marker=dict(color=trace_data['color']),
+            )
+        )
 
     # Add clearance intersection vertical lines
     for line in clearance_lines:
         # Add vertical line with matching color
         fig.add_shape(
-            type="line",
+            type='line',
             x0=line['x'],
             x1=line['x'],
             y0=fig.layout.yaxis.range[0] if fig.layout.yaxis.range else -40,
@@ -157,8 +164,8 @@ for json_file in json_files:
             line=dict(
                 color=line['color'],  # Use the same color as the configuration
                 width=3,  # Increased line thickness
-                dash="dash"
-            )
+                dash='dash',
+            ),
         )
 
         # Add annotation with matching color
@@ -171,8 +178,8 @@ for json_file in json_files:
             yshift=10,
             font=dict(
                 size=12,  # Increased font size
-                color=line['color']  # Use the same color as the configuration
-            )
+                color=line['color'],  # Use the same color as the configuration
+            ),
         )
 
     # Update layout
@@ -182,12 +189,7 @@ for json_file in json_files:
         yaxis_title='Angle (degrees)',
         hovermode='closest',
         showlegend=True,
-        legend=dict(
-            yanchor="top",
-            y=0.99,
-            xanchor="left",
-            x=0.01
-        )
+        legend=dict(yanchor='top', y=0.99, xanchor='left', x=0.01),
     )
 
     # Save plots

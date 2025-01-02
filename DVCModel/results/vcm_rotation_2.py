@@ -17,10 +17,8 @@ def get_vcm_rotation_2(
             'type': 'TimeHistory',
             'object_name': vcm.Name,
             'variable_name': 'Rotation 2',
-            'period': {
-                'type': 'Static State'
-            }
-        }
+            'period': {'type': 'Static State'},
+        },
     )
 
     return vcm_rotation_2_th['static_value']

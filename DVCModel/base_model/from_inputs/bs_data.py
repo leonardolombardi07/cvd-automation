@@ -14,8 +14,9 @@ def get_bs_data_from_inputs(inputs: Inputs) -> BSData:
         )
 
     line = inputs['line']
-    curvature_at_locking_bending_radius = 1 / \
-        bending_restrictor['locking_bending_radius']
+    curvature_at_locking_bending_radius = (
+        1 / bending_restrictor['locking_bending_radius']
+    )
 
     br_curvatures = _get_br_curvatures(
         curvature_at_locking_bending_radius=curvature_at_locking_bending_radius,
@@ -28,7 +29,7 @@ def get_bs_data_from_inputs(inputs: Inputs) -> BSData:
         for _ in range(269):
             last_curvature = ueh_line_curvatures[-1]
             ueh_line_curvatures.append(
-                last_curvature + 1.3*curvature_at_locking_bending_radius/250
+                last_curvature + 1.3 * curvature_at_locking_bending_radius / 250
             )
 
         return {
@@ -41,7 +42,7 @@ def get_bs_data_from_inputs(inputs: Inputs) -> BSData:
                 line_bending_moments=[
                     curvature * line['bending_stiffness']
                     for curvature in ueh_line_curvatures
-                ]
+                ],
             ),
             'CVD_Type': inputs['analysis']['analysis_type'],
             'CVD_Name': inputs['project']['analysis_id'],
@@ -51,40 +52,56 @@ def get_bs_data_from_inputs(inputs: Inputs) -> BSData:
         }
 
     bending_stiffness = inputs['bending_stiffness']
-    if bending_stiffness == None:
+    if bending_stiffness is None:
         raise ValueError(
-            'Bending stiffness is required for line types with annulus.')
+            'Bending stiffness is required for line types with annulus.'
+        )
 
     line_type = inputs['line']['type']
 
-    return cast(BSData, {
-        'Line Type': _get_bs_data_line_type(inputs['line']['type']),
-
-        f'{line_type}_BS_Dry_Bore_Curvature [rad/m]': bending_stiffness['dry_annulus']['curvature'],
-        f'{line_type}_BS_Dry_Bore_Bend Moment [kN.m]': bending_stiffness['dry_annulus']['bending_moment'],
-        f'{line_type}_BS_Dry_Bore&BR_Curvature [rad/m]': br_curvatures,
-        f'{line_type}_BS_Dry_Bore&BR_Bend Moment [kN.m]': _get_br_bending_moments(
-            inputs=inputs,
-            br_curvatures=br_curvatures,
-            line_curvatures=bending_stiffness['dry_annulus']['curvature'],
-            line_bending_moments=bending_stiffness['dry_annulus']['bending_moment']
-        ),
-        f'{line_type}_BS_Flo_Bore_Curvature [rad/m]': bending_stiffness['flooded_annulus']['curvature'],
-        f'{line_type}_BS_Flo_Bore_Bend Moment [kN.m]': bending_stiffness['flooded_annulus']['bending_moment'],
-        f'{line_type}_BS_Flo_Bore&BR_Curvature [rad/m]': br_curvatures,
-        f'{line_type}_BS_Flo_Bore&BR_Bend Moment [kN.m]': _get_br_bending_moments(
-            inputs=inputs,
-            br_curvatures=br_curvatures,
-            line_curvatures=bending_stiffness['flooded_annulus']['curvature'],
-            line_bending_moments=bending_stiffness['flooded_annulus']['bending_moment']
-        ),
-
-        'CVD_Type': inputs['analysis']['analysis_type'],
-        'CVD_Name': inputs['project']['analysis_id'],
-        # We don't have a folder path in the inputs, so we'll just use the analysis_id as a placeholder
-        'CVD_Path': inputs['project']['analysis_id'],
-        'Technical_Report': inputs['project']['technical_report_tag'],
-    })
+    return cast(
+        BSData,
+        {
+            'Line Type': _get_bs_data_line_type(inputs['line']['type']),
+            f'{line_type}_BS_Dry_Bore_Curvature [rad/m]': bending_stiffness[
+                'dry_annulus'
+            ]['curvature'],
+            f'{line_type}_BS_Dry_Bore_Bend Moment [kN.m]': bending_stiffness[
+                'dry_annulus'
+            ]['bending_moment'],
+            f'{line_type}_BS_Dry_Bore&BR_Curvature [rad/m]': br_curvatures,
+            f'{line_type}_BS_Dry_Bore&BR_Bend Moment [kN.m]': _get_br_bending_moments(
+                inputs=inputs,
+                br_curvatures=br_curvatures,
+                line_curvatures=bending_stiffness['dry_annulus']['curvature'],
+                line_bending_moments=bending_stiffness['dry_annulus'][
+                    'bending_moment'
+                ],
+            ),
+            f'{line_type}_BS_Flo_Bore_Curvature [rad/m]': bending_stiffness[
+                'flooded_annulus'
+            ]['curvature'],
+            f'{line_type}_BS_Flo_Bore_Bend Moment [kN.m]': bending_stiffness[
+                'flooded_annulus'
+            ]['bending_moment'],
+            f'{line_type}_BS_Flo_Bore&BR_Curvature [rad/m]': br_curvatures,
+            f'{line_type}_BS_Flo_Bore&BR_Bend Moment [kN.m]': _get_br_bending_moments(
+                inputs=inputs,
+                br_curvatures=br_curvatures,
+                line_curvatures=bending_stiffness['flooded_annulus'][
+                    'curvature'
+                ],
+                line_bending_moments=bending_stiffness['flooded_annulus'][
+                    'bending_moment'
+                ],
+            ),
+            'CVD_Type': inputs['analysis']['analysis_type'],
+            'CVD_Name': inputs['project']['analysis_id'],
+            # We don't have a folder path in the inputs, so we'll just use the analysis_id as a placeholder
+            'CVD_Path': inputs['project']['analysis_id'],
+            'Technical_Report': inputs['project']['technical_report_tag'],
+        },
+    )
 
 
 def _get_bs_data_line_type(line_type: LineType) -> BSDataLineType:
@@ -107,12 +124,12 @@ def _get_br_curvatures(
     # negative bend moment values - then we need to use a smaller base_step
     # Equal until 4 decimal places to curvature generated by the spreadsheet
     base_step = 0.00010
-    two_times_base_step = base_step*2
-    four_times_base_step = base_step*4
-    eight_times_base_step = base_step*8
-    sixteen_times_base_step = base_step*16
-    thirty_two_times_base_step = base_step*32
-    sixty_four_times_base_step = base_step*64
+    two_times_base_step = base_step * 2
+    four_times_base_step = base_step * 4
+    eight_times_base_step = base_step * 8
+    sixteen_times_base_step = base_step * 16
+    thirty_two_times_base_step = base_step * 32
+    sixty_four_times_base_step = base_step * 64
 
     W128_to_W269: List[float] = [
         0,  # W128
@@ -130,21 +147,21 @@ def _get_br_curvatures(
     ]
 
     def _get_in_W(row: int):
-        return W128_to_W269[row-128]
+        return W128_to_W269[row - 128]
 
     L249_to_L269 = [
         curvature_at_locking_bending_radius,  # L249
     ]
     for i in range(20):
         last_curvature = L249_to_L269[-1]
-        L249_to_L269.append(last_curvature + _get_in_W(row=250+i))
+        L249_to_L269.append(last_curvature + _get_in_W(row=250 + i))
 
     L248_to_L129 = [
         L249_to_L269[0] - _get_in_W(row=248),  # L248 = L249 - W248
     ]
     for i in range(119):
         next_curvature = L248_to_L129[-1]
-        L248_to_L129.append(next_curvature - _get_in_W(row=248-i-1))
+        L248_to_L129.append(next_curvature - _get_in_W(row=248 - i - 1))
     L129_to_L248 = list(reversed(L248_to_L129))
 
     L129 = L129_to_L248[0]
@@ -153,7 +170,7 @@ def _get_br_curvatures(
     ]
     for i in range(108):
         last_curvature = L20_to_L128[-1]
-        L20_to_L128.append(last_curvature + L129/109)
+        L20_to_L128.append(last_curvature + L129 / 109)
 
     return [
         *L20_to_L128,
@@ -179,21 +196,23 @@ def _get_br_bending_moments(
         )
 
     if max_br_bending_moment is None:
-        raise ValueError(
-            'Max bending restrictor bending moment is required.'
-        )
+        raise ValueError('Max bending restrictor bending moment is required.')
 
-    curvature_at_locking_bending_radius = 1 / \
-        bending_restrictor['locking_bending_radius']
+    curvature_at_locking_bending_radius = (
+        1 / bending_restrictor['locking_bending_radius']
+    )
 
     if line['type'] == 'UEH':
-        bending_moment_at_locking_bending_radius = curvature_at_locking_bending_radius * \
-            line['bending_stiffness']
+        bending_moment_at_locking_bending_radius = (
+            curvature_at_locking_bending_radius * line['bending_stiffness']
+        )
     else:
-        bending_moment_at_locking_bending_radius = _linear_interpolate_or_extrapolate(
-            x=line_curvatures,
-            y=line_bending_moments,
-            x0=curvature_at_locking_bending_radius,
+        bending_moment_at_locking_bending_radius = (
+            _linear_interpolate_or_extrapolate(
+                x=line_curvatures,
+                y=line_bending_moments,
+                x0=curvature_at_locking_bending_radius,
+            )
         )
 
     bending_restrictor_inclination_curve = max_br_bending_moment / 0.001
@@ -211,9 +230,9 @@ def _get_br_bending_moments(
             continue
 
         bending_moments.append(
-            bending_moment_at_locking_bending_radius +
-            (br_curvature-curvature_at_locking_bending_radius) *
-            bending_restrictor_inclination_curve
+            bending_moment_at_locking_bending_radius
+            + (br_curvature - curvature_at_locking_bending_radius)
+            * bending_restrictor_inclination_curve
         )
 
     return bending_moments
@@ -226,11 +245,13 @@ class RequiredBendingRestrictorError(ValueError):
     pass
 
 
-def _linear_interpolate_or_extrapolate(x: List[float], y: List[float], x0: float) -> float:
+def _linear_interpolate_or_extrapolate(
+    x: List[float], y: List[float], x0: float
+) -> float:
     if len(x) != len(y):
-        raise ValueError("The lengths of x and y must be the same")
+        raise ValueError('The lengths of x and y must be the same')
     if len(x) < 2:
-        raise ValueError("At least two data points are required")
+        raise ValueError('At least two data points are required')
 
     # Handle the case where x0 is outside the range of x (extrapolation)
     if x0 <= x[0]:
@@ -240,8 +261,10 @@ def _linear_interpolate_or_extrapolate(x: List[float], y: List[float], x0: float
 
     # Find the interval x0 is in for interpolation
     for i in range(1, len(x)):
-        if x[i-1] <= x0 <= x[i]:
-            return y[i-1] + (x0 - x[i-1]) * (y[i] - y[i-1]) / (x[i] - x[i-1])
+        if x[i - 1] <= x0 <= x[i]:
+            return y[i - 1] + (x0 - x[i - 1]) * (y[i] - y[i - 1]) / (
+                x[i] - x[i - 1]
+            )
 
     # In case x0 does not fall in any interval (should not happen)
-    raise ValueError("x0 does not fall within the range of x")
+    raise ValueError('x0 does not fall within the range of x')

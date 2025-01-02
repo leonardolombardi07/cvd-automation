@@ -9,7 +9,7 @@ from .shared_types import Individual
 
 
 def get_individual_as_configuration(ind: Individual) -> Configuration:
-    '''
+    """
     input:
     [-1, 114, 10, 114, 10, 114, 10, 0.12, 10, 0.12]
 
@@ -19,7 +19,7 @@ def get_individual_as_configuration(ind: Individual) -> Configuration:
         'deadweights': [(10, 0.12), (10, 0.12)]
     }
 
-    '''
+    """
 
     buoy_1 = (ind[0], ind[1])
     buoy_2 = (ind[2], ind[3])
@@ -33,13 +33,15 @@ def get_individual_as_configuration(ind: Individual) -> Configuration:
     filtered_buoys = [
         buoy
         for buoy in buoys
-        if buoy[0] != NON_EXISTENT_POSITION and buoy[1] != NON_EXISTENT_BUOY_SUBMERGED_MASS
+        if buoy[0] != NON_EXISTENT_POSITION
+        and buoy[1] != NON_EXISTENT_BUOY_SUBMERGED_MASS
     ]
 
     filtered_deadweights = [
         deadweight
         for deadweight in deadweights
-        if deadweight[0] != NON_EXISTENT_POSITION and deadweight[1] != NON_EXISTENT_DEADWEIGHT_MASS
+        if deadweight[0] != NON_EXISTENT_POSITION
+        and deadweight[1] != NON_EXISTENT_DEADWEIGHT_MASS
     ]
 
     return {

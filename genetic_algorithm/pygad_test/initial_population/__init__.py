@@ -28,8 +28,9 @@ def create_initial_population(
 
     truncated_configurations = [
         *recommended_configurations,
-        *UEH_CONFIGURATIONS[0:INDIVIDUALS_PER_POP -
-                            num_of_recommended_configurations],
+        *UEH_CONFIGURATIONS[
+            0 : INDIVIDUALS_PER_POP - num_of_recommended_configurations
+        ],
     ]
 
     for configuration in truncated_configurations:
@@ -53,7 +54,7 @@ def _convert_configuration_to_individual(
             position, submerged_mass = buoy[0], buoy[1]
 
             if type(position) is not int:
-                raise TypeError(f"Invalid position type: {type(position)}")
+                raise TypeError(f'Invalid position type: {type(position)}')
 
             position_as_int = position
             return position_as_int, submerged_mass
@@ -71,16 +72,12 @@ def _convert_configuration_to_individual(
     return (
         # Buoy 1
         *_safe_get_buoy(0),
-
         # Buoy 2
         *_safe_get_buoy(1),
-
         # Buoy 3
         *_safe_get_buoy(2),
-
         # Deadweight 1
         *_safe_get_deadweight(0),
-
         # Deadweight 2
         *_safe_get_deadweight(1),
     )

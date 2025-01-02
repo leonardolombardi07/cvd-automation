@@ -56,7 +56,9 @@ def run_dynamic_heave_up_simulation(
         model=model,
         target_case='dynamic_heave_up',
     )
-    model.general.StageDuration[2] = merged_options['seconds_to_stabilize_flange_loads']
+    model.general.StageDuration[2] = merged_options[
+        'seconds_to_stabilize_flange_loads'
+    ]
 
     simulation_flow_handler = _create_simulation_flow_handler(
         model=model,
@@ -87,16 +89,16 @@ def _create_simulation_flow_handler(
         model: OrcFxAPI.Model,
         time: float,
         start: float,
-        stop: float
+        stop: float,
     ):
-        '''
+        """
         Periodically pause the simulation and validate the results.
         We don't need to run the entire simulation if we know that the results are not valid.
 
         time is the current simulation time.
         start is the simulation start time.
         stop is the simulation stop time (when it finishes).
-        '''
+        """
 
         total_sim_time = stop - start
 
@@ -106,7 +108,8 @@ def _create_simulation_flow_handler(
                 total_sim_time * percentage / 100
                 for percentage in options['percentages_to_validate_simulation']
             ],
-            tolerance=options['tolerance_for_time_to_validate_simulation']/100,
+            tolerance=options['tolerance_for_time_to_validate_simulation']
+            / 100,
             validated_times=validated_times,
         ):
             return DYNAMIC_PROGRESS_HANDLER_RETURN['CONTINUE_SIMULATION']
@@ -124,7 +127,8 @@ def _create_simulation_flow_handler(
             # We are not expecting this to happen, but just to highlight
             # that dynamic_progress_handler can raise an error
             logger.error(
-                'Simulation might be cancelled by model.dynamicsProgressHandler')
+                'Simulation might be cancelled by model.dynamicsProgressHandler'
+            )
 
             # Maybe there was some error in the model, so we need to log this as well
             logger.error(exception)
@@ -134,9 +138,12 @@ def _create_simulation_flow_handler(
         # or completed, we execute the code below
 
         simulation = model.simulationTimeStatus
-        paused_or_completed = 'completed' if model.simulationComplete else 'paused'
+        paused_or_completed = (
+            'completed' if model.simulationComplete else 'paused'
+        )
         logger.debug(
-            f'Simulation {paused_or_completed} at {round(simulation.CurrentTime, 2)}s')
+            f'Simulation {paused_or_completed} at {round(simulation.CurrentTime, 2)}s'
+        )
 
         if model.simulationComplete:
             return
@@ -144,9 +151,10 @@ def _create_simulation_flow_handler(
         # Code below means simulation was paused by dynamicsProgressHandler
 
         is_valid_model = validate_model()
-        if options['abort_simulation_on_invalid_model'] and is_valid_model == False:
+        if options['abort_simulation_on_invalid_model'] and not is_valid_model:
             logger.error(
-                'Model is invalid. Aborting simulation (as specified in options).')
+                'Model is invalid. Aborting simulation (as specified in options).'
+            )
             return
 
         # Resume simulation

@@ -10,15 +10,15 @@ from shared_types import ValidationCriteria
 logger = get_logger(name=__name__)
 
 
-def line_MBR_validation(model_data: ModelData, criteria: ValidationCriteria) -> Validation:
+def line_MBR_validation(
+    model_data: ModelData, criteria: ValidationCriteria
+) -> Validation:
     OrcFxAPI = model_data['OrcFxAPI']
     model = model_data['model']
     line = model_data['line']
 
     if model.state == OrcFxAPI.ModelState.InStaticState:
-        max_curvature = max(
-            line.RangeGraph('Curvature').Mean
-        )
+        max_curvature = max(line.RangeGraph('Curvature').Mean)
 
     else:
         # Dynamic heave up analysis
@@ -28,7 +28,7 @@ def line_MBR_validation(model_data: ModelData, criteria: ValidationCriteria) -> 
                 period=get_period_to_validate_dynamic_model(
                     model=model_data['model'],
                     OrcFxAPI=OrcFxAPI,
-                )
+                ),
             ).Max
         )
 
@@ -36,16 +36,20 @@ def line_MBR_validation(model_data: ModelData, criteria: ValidationCriteria) -> 
         name='line_MBR',
         unit='m',
         lower_limit=criteria['line_minimum_bending_radius'],
-        value=1/max_curvature,
+        value=1 / max_curvature,
         upper_limit=None,
     )
 
 
-def line_distance_to_seabed_validation(model_data: ModelData, criteria: ValidationCriteria) -> Validation:
+def line_distance_to_seabed_validation(
+    model_data: ModelData, criteria: ValidationCriteria
+) -> Validation:
     OrcFxAPI = model_data['OrcFxAPI']
 
     unit: Unit = 'm'
-    lower_limit: ValidationLimit = criteria['min_line_vertical_seabed_clearance']
+    lower_limit: ValidationLimit = criteria[
+        'min_line_vertical_seabed_clearance'
+    ]
     upper_limit = None
 
     line = model_data['line']
@@ -73,27 +77,26 @@ def line_distance_to_seabed_validation(model_data: ModelData, criteria: Validati
         # Find the closest corresponding arclength for given X
         humpback_middle_arclength = arc_lengths[
             line_Xs.index(
-                min(
-                    line_Xs,
-                    key=lambda x: abs(x - humpback_middle_X)
-                )
+                min(line_Xs, key=lambda x: abs(x - humpback_middle_X))
             )
         ]
 
         humpback_middle_vertical_seabed_clearance = line.StaticResult(
             varNames='Vertical Seabed Clearance',
-            objectExtra=OrcFxAPI.oeArcLength(
-                humpback_middle_arclength))
+            objectExtra=OrcFxAPI.oeArcLength(humpback_middle_arclength),
+        )
 
         mcv_flange_arclength = 0
         mcv_flange_vertical_seabed_clearance = line.StaticResult(
             varNames='Vertical Seabed Clearance',
-            objectExtra=OrcFxAPI.oeArcLength(
-                mcv_flange_arclength))
+            objectExtra=OrcFxAPI.oeArcLength(mcv_flange_arclength),
+        )
 
-        min_vertical_seabed_clearance_between_humpback_middle_and_mcv_flange = min(
-            humpback_middle_vertical_seabed_clearance,
-            mcv_flange_vertical_seabed_clearance
+        min_vertical_seabed_clearance_between_humpback_middle_and_mcv_flange = (
+            min(
+                humpback_middle_vertical_seabed_clearance,
+                mcv_flange_vertical_seabed_clearance,
+            )
         )
 
         line_vertical_seabed_clearances = list(
@@ -101,18 +104,18 @@ def line_distance_to_seabed_validation(model_data: ModelData, criteria: Validati
                 varName='Vertical Seabed Clearance',
                 period=period,
                 arclengthRange=OrcFxAPI.arSpecifiedArclengths(
-                    mcv_flange_arclength,
-                    humpback_middle_arclength
-                )
+                    mcv_flange_arclength, humpback_middle_arclength
+                ),
             ).Mean
         )
-        min_vertical_seabed_clearance_between_humpback_middle_and_mcv_flange = min(
-            line_vertical_seabed_clearances)
+        min_vertical_seabed_clearance_between_humpback_middle_and_mcv_flange = (
+            min(line_vertical_seabed_clearances)
+        )
 
         min_vertical_seabed_clearance = min(
             humpback_middle_vertical_seabed_clearance,
             mcv_flange_vertical_seabed_clearance,
-            min_vertical_seabed_clearance_between_humpback_middle_and_mcv_flange
+            min_vertical_seabed_clearance_between_humpback_middle_and_mcv_flange,
         )
 
         return create_range_validation(

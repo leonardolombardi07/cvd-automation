@@ -77,7 +77,7 @@ LineManufacturer = Union[
         'Oceaneering',
         'MFX do Brasil',
         'Prysmian',
-    ]
+    ],
 ]
 
 
@@ -159,7 +159,7 @@ class ValidationCriteria(TypedDict):
     max_bending_restrictor_bending_moment_percentage: Number  # %
     max_bending_restrictor_shear_force: Union[Number, None]  # kN
     bending_restrictor_end_position: Union[Number, None]
-    '''This could be inferred from the bending restrictor data, but it's better to have it here.'''
+    """This could be inferred from the bending restrictor data, but it's better to have it here."""
 
     # Buoys
     min_distance_between_buoy_positions: Number  # m

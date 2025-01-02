@@ -11,7 +11,9 @@ from shared_types import ValidationCriteria
 SEABED_MATCHES_EXPECTED_PROFILE_TOLERANCE = 0.1
 
 
-def seabed_matches_expected_profile_validation(model_data: ModelData, criteria: ValidationCriteria) -> Validation:
+def seabed_matches_expected_profile_validation(
+    model_data: ModelData, criteria: ValidationCriteria
+) -> Validation:
     if model_data['is_dredging']:
         return {
             'name': 'seabed_matches_expected_profile',
@@ -42,7 +44,7 @@ def seabed_matches_expected_profile_validation(model_data: ModelData, criteria: 
     if model_data['seabed_profile_type'] == '0, 5, 10m from flange':
         A5 = criteria['vcm_A45']
         A10 = criteria['vcm_A810']
-        z_for_A10 = -water_depth - (A10-A0)
+        z_for_A10 = -water_depth - (A10 - A0)
         seabed_profile = [
             (-60.0, z_for_A10),
             (-50.0, z_for_A10),
@@ -56,27 +58,27 @@ def seabed_matches_expected_profile_validation(model_data: ModelData, criteria: 
         A4 = criteria['vcm_A45']
         A8 = criteria['vcm_A810']
         A12 = cast(float, criteria['vcm_A12'])
-        Z_FOR_A12 = -water_depth - (A12-A0)
+        Z_FOR_A12 = -water_depth - (A12 - A0)
         seabed_profile = [
             (-60.0, Z_FOR_A12),
             (-12.0, Z_FOR_A12),
-            (-8.0, -water_depth - (A8-A0)),
-            (-4.0, -water_depth - (A4-A0)),
+            (-8.0, -water_depth - (A8 - A0)),
+            (-4.0, -water_depth - (A4 - A0)),
             (0.0, -water_depth),  # VCM Flange
             (5.0, -water_depth),
         ]
 
     else:
         raise ValueError(
-            f"Invalid seabed profile type: {model_data['seabed_profile_type']}")
+            f"Invalid seabed profile type: {model_data['seabed_profile_type']}"
+        )
 
-    expected_profile = [
-        (x + VCM_flange_x, z)
-        for x, z in seabed_profile
-    ]
+    expected_profile = [(x + VCM_flange_x, z) for x, z in seabed_profile]
 
     is_valid = True
-    for (x, z), (expected_x, expected_z) in zip(current_profile, expected_profile):
+    for (x, z), (expected_x, expected_z) in zip(
+        current_profile, expected_profile
+    ):
         # TODO: do some linear interpolation to match the expected profile even on dredged areas
 
         if abs(x - expected_x) > SEABED_MATCHES_EXPECTED_PROFILE_TOLERANCE:

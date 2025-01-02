@@ -55,7 +55,9 @@ def get_adapter_data(model: OrcFxAPI.Model) -> Union[AdapterData, None]:
     }
 
 
-def _get_adapter_line_type_name(model: OrcFxAPI.Model) -> Union[LineTypeName, None]:
+def _get_adapter_line_type_name(
+    model: OrcFxAPI.Model,
+) -> Union[LineTypeName, None]:
     for obj in model.objects:
         if obj.Name in POSSIBLE_ADAPTER_LINE_TYPE_NAMES:
             return obj.Name

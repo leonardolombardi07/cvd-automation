@@ -46,16 +46,8 @@ def get_dredged_seabed(
     undredged_seabed: UndredgedSeabed,
     vcm_flange_x: float,
 ) -> DredgedSeabed:
-    undredged_seabed_x = [
-        x
-        for x, _ in undredged_seabed
-        if x is not None
-    ]
-    undredged_seabed_z = [
-        z
-        for _, z in undredged_seabed
-        if z is not None
-    ]
+    undredged_seabed_x = [x for x, _ in undredged_seabed if x is not None]
+    undredged_seabed_z = [z for _, z in undredged_seabed if z is not None]
 
     # G5 is vcm_flange_x
     # C9, C10, C11, C12, C13, C14 is undredged_seabed_x
@@ -76,35 +68,53 @@ def get_dredged_seabed(
     N10 = vcm_flange_x - A - C
 
     # =IF(OR(C14>$N$13,C14<$N$10),C14,"No")
-    N9 = undredged_seabed_x[-1] if (undredged_seabed_x[-1]
-                                    > N13) or (undredged_seabed_x[-1] < N10) else None
+    N9 = (
+        undredged_seabed_x[-1]
+        if (undredged_seabed_x[-1] > N13) or (undredged_seabed_x[-1] < N10)
+        else None
+    )
 
     # =IF(OR(C13>$N$13,C13<$N$10),C13,"No")
-    N8 = undredged_seabed_x[-2] if (undredged_seabed_x[-2]
-                                    > N13) or (undredged_seabed_x[-2] < N10) else None
+    N8 = (
+        undredged_seabed_x[-2]
+        if (undredged_seabed_x[-2] > N13) or (undredged_seabed_x[-2] < N10)
+        else None
+    )
 
     # =IF(OR(C12>$N$13,C12<$N$10),C12,"No")
-    N7 = undredged_seabed_x[-3] if (undredged_seabed_x[-3]
-                                    > N13) or (undredged_seabed_x[-3] < N10) else None
+    N7 = (
+        undredged_seabed_x[-3]
+        if (undredged_seabed_x[-3] > N13) or (undredged_seabed_x[-3] < N10)
+        else None
+    )
 
     # =IF(OR(C11>$N$13,C11<$N$10),C11,"No")
-    N6 = undredged_seabed_x[-4] if (undredged_seabed_x[-4]
-                                    > N13) or (undredged_seabed_x[-4] < N10) else None
+    N6 = (
+        undredged_seabed_x[-4]
+        if (undredged_seabed_x[-4] > N13) or (undredged_seabed_x[-4] < N10)
+        else None
+    )
 
     # =IF(OR(C10>$N$13,C10<$N$10),C10,"No")
-    N5 = undredged_seabed_x[-5] if (undredged_seabed_x[-5]
-                                    > N13) or (undredged_seabed_x[-5] < N10) else None
+    N5 = (
+        undredged_seabed_x[-5]
+        if (undredged_seabed_x[-5] > N13) or (undredged_seabed_x[-5] < N10)
+        else None
+    )
 
     # =IF(OR(C9>$N$13,C9<$N$10),C9,"No")
-    N4 = undredged_seabed_x[-6] if (undredged_seabed_x[-6]
-                                    > N13) or (undredged_seabed_x[-6] < N10) else None
+    N4 = (
+        undredged_seabed_x[-6]
+        if (undredged_seabed_x[-6] > N13) or (undredged_seabed_x[-6] < N10)
+        else None
+    )
     ############## End of X values ##############
 
     ############## Z values ##############
     # =VLOOKUP(N4,$C$9:$D$14,2,FALSE)
 
     def find_or_none(x: Union[float, None]) -> Union[float, None]:
-        if x == None:
+        if x is None:
             return None
         else:
             return undredged_seabed_z[undredged_seabed_x.index(x)]
@@ -129,24 +139,21 @@ def get_dredged_seabed(
 
     # =_linear_interpolate_or_extrapolate($C$9:$D$14,N10)
     O10 = _linear_interpolate_or_extrapolate(
-        x=undredged_seabed_x, y=undredged_seabed_z, x0=N10)
+        x=undredged_seabed_x, y=undredged_seabed_z, x0=N10
+    )
 
     # =$O$10-G31/1000
     O11 = O10 - F
 
     # =_linear_interpolate_or_extrapolate($C$9:$D$14,N13)
     O13 = _linear_interpolate_or_extrapolate(
-        x=undredged_seabed_x, y=undredged_seabed_z, x0=N13)
+        x=undredged_seabed_x, y=undredged_seabed_z, x0=N13
+    )
 
     # =$O$13-G30/1000
     O12 = O13 - E
 
-    unsorted_values: List[
-        Tuple[
-            Union[float, None],
-            Union[float, None]
-        ]
-    ] = [
+    unsorted_values: List[Tuple[Union[float, None], Union[float, None]]] = [
         (N4, O4),
         (N5, O5),
         (N6, O6),
@@ -168,19 +175,16 @@ def get_dredged_seabed(
     sorted_x = sorted([x for x, _ in filtered_unsorted_values])
     sorted_z = [z for _, z in sorted(filtered_unsorted_values)]
 
-    return [
-        (x, z)
-        for x, z in zip(sorted_x, sorted_z)
-    ]
+    return [(x, z) for x, z in zip(sorted_x, sorted_z)]
 
 
 def get_undredged_seabed(
-        A0: float,
-        A4_OR_5: float,
-        A8_OR_10: float,
-        A12: Union[float, None],
-        vcm_flange_x: float,
-        water_depth: float,
+    A0: float,
+    A4_OR_5: float,
+    A8_OR_10: float,
+    A12: Union[float, None],
+    vcm_flange_x: float,
+    water_depth: float,
 ) -> UndredgedSeabed:
     initial_undredged_seabed = _get_initial_undredged_seabed(
         A0=A0,
@@ -191,23 +195,20 @@ def get_undredged_seabed(
     )
 
     filtered_initial_undredged_seabed = [
-        (x+vcm_flange_x, z)
+        (x + vcm_flange_x, z)
         for x, z in initial_undredged_seabed
         if (x is not None) and (z is not None)
     ]
 
-    return cast(
-        UndredgedSeabed,
-        tuple(filtered_initial_undredged_seabed)
-    )
+    return cast(UndredgedSeabed, tuple(filtered_initial_undredged_seabed))
 
 
 def _get_initial_undredged_seabed(
-        A0: float,
-        A4_OR_5: float,
-        A8_OR_10: float,
-        A12: Union[float, None],
-        water_depth: float,
+    A0: float,
+    A4_OR_5: float,
+    A8_OR_10: float,
+    A12: Union[float, None],
+    water_depth: float,
 ) -> UndredgedSeabed:
     # TODO: make this consistent with what's used on inputs
     # Why we are using -69 here?
@@ -215,11 +216,11 @@ def _get_initial_undredged_seabed(
     if A12 is None:
         A5 = A4_OR_5
         A10 = A8_OR_10
-        Z_FOR_A10 = -water_depth - (A10-A0)
+        Z_FOR_A10 = -water_depth - (A10 - A0)
         return (
             (-69.0, Z_FOR_A10),
             (-10.0, Z_FOR_A10),
-            (-5.0, -water_depth - (A5-A0)),
+            (-5.0, -water_depth - (A5 - A0)),
             (0.0, -water_depth),  # VCM Flange
             (5.0, -water_depth),
             (None, None),
@@ -228,22 +229,24 @@ def _get_initial_undredged_seabed(
     else:
         A4 = A4_OR_5
         A8 = A8_OR_10
-        Z_FOR_A12 = -water_depth - (A12-A0)
+        Z_FOR_A12 = -water_depth - (A12 - A0)
         return (
             (-69.0, Z_FOR_A12),
             (-12.0, Z_FOR_A12),
-            (-8.0, -water_depth - (A8-A0)),
-            (-4.0, -water_depth - (A4-A0)),
+            (-8.0, -water_depth - (A8 - A0)),
+            (-4.0, -water_depth - (A4 - A0)),
             (0.0, -water_depth),  # VCM Flange
             (5.0, -water_depth),
         )
 
 
-def _linear_interpolate_or_extrapolate(x: List[float], y: List[float], x0: float) -> float:
+def _linear_interpolate_or_extrapolate(
+    x: List[float], y: List[float], x0: float
+) -> float:
     if len(x) != len(y):
-        raise ValueError("The lengths of x and y must be the same")
+        raise ValueError('The lengths of x and y must be the same')
     if len(x) < 2:
-        raise ValueError("At least two data points are required")
+        raise ValueError('At least two data points are required')
 
     # Handle the case where x0 is outside the range of x (extrapolation)
     if x0 <= x[0]:
@@ -253,8 +256,10 @@ def _linear_interpolate_or_extrapolate(x: List[float], y: List[float], x0: float
 
     # Find the interval x0 is in for interpolation
     for i in range(1, len(x)):
-        if x[i-1] <= x0 <= x[i]:
-            return y[i-1] + (x0 - x[i-1]) * (y[i] - y[i-1]) / (x[i] - x[i-1])
+        if x[i - 1] <= x0 <= x[i]:
+            return y[i - 1] + (x0 - x[i - 1]) * (y[i] - y[i - 1]) / (
+                x[i] - x[i - 1]
+            )
 
     # In case x0 does not fall in any interval (should not happen)raise ValueError("x0 does not fall within the range of x")
-    raise ValueError("x0 does not fall within the range of x")
+    raise ValueError('x0 does not fall within the range of x')

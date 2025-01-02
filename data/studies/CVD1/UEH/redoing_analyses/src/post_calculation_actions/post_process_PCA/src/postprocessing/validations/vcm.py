@@ -20,22 +20,25 @@ def get_VCM_flange_position(model_data: ModelData):
 
         return cast(
             float,
-            line.StaticResult(varName, oe)  # type: ignore
+            line.StaticResult(varName, oe),  # type: ignore
         )
 
     return (
         get_position_result('X'),
         get_position_result('Y'),
-        get_position_result('Z')
+        get_position_result('Z'),
     )
 
 
-def vcm_EQSB_A0_validation(model_data: ModelData, criteria: ValidationCriteria) -> Validation:
-    '''Leo: It was hard to find out how to get the VCM bottom position with OrcaFlex API.
-    So I'm considering that by adjusting the VCM A0, we also adjust the distance from the lowest VCM point to the soil (aka A-F) as well.'''
+def vcm_EQSB_A0_validation(
+    model_data: ModelData, criteria: ValidationCriteria
+) -> Validation:
+    """Leo: It was hard to find out how to get the VCM bottom position with OrcaFlex API.
+    So I'm considering that by adjusting the VCM A0, we also adjust the distance from the lowest VCM point to the soil (aka A-F) as well."""
     model = model_data['model']
-    value = model.environment.WaterDepth + \
-        get_VCM_flange_position(model_data)[2]
+    value = (
+        model.environment.WaterDepth + get_VCM_flange_position(model_data)[2]
+    )
     expected_value = criteria['vcm_A0']
 
     return {
@@ -49,7 +52,9 @@ def vcm_EQSB_A0_validation(model_data: ModelData, criteria: ValidationCriteria) 
     }
 
 
-def vcm_rotation_2_angle_validation(model_data: ModelData, criteria: ValidationCriteria) -> Validation:
+def vcm_rotation_2_angle_validation(
+    model_data: ModelData, criteria: ValidationCriteria
+) -> Validation:
     vcm = model_data['vcm']
 
     return create_range_validation(
@@ -64,13 +69,12 @@ def vcm_rotation_2_angle_validation(model_data: ModelData, criteria: ValidationC
 VCMFlangeLoadVarName = Literal[
     'End Ex force',  # Shear force
     'End Ez force',  # Tension force
-    'End Ey moment'  # Bending moment
+    'End Ey moment',  # Bending moment
 ]
 
 
 def get_vcm_flange_loads_validations(
-        model_data: ModelData,
-        criteria: ValidationCriteria
+    model_data: ModelData, criteria: ValidationCriteria
 ) -> List[ValidationFunction]:
     OrcFxAPI = model_data['OrcFxAPI']
     model = model_data['model']
@@ -84,16 +88,11 @@ def get_vcm_flange_loads_validations(
             model_data=model_data,
         )
 
-    def _get_value_for_case(
-            varName: VCMFlangeLoadVarName
-    ):
-        if dynamic_flange_loads == None:
+    def _get_value_for_case(varName: VCMFlangeLoadVarName):
+        if dynamic_flange_loads is None:
             # Static analysis
             return abs(
-                line.StaticResult(
-                    varNames=varName,
-                    objectExtra=line_end_oe
-                )
+                line.StaticResult(varNames=varName, objectExtra=line_end_oe)
             )
 
         else:
@@ -103,59 +102,69 @@ def get_vcm_flange_loads_validations(
     def _abs_or_none(val: Union[float, None]):
         return abs(val) if val is not None else None
 
-    def vcm_flange_tension_force_validation(model_data: ModelData, criteria: ValidationCriteria) -> Validation:
+    def vcm_flange_tension_force_validation(
+        model_data: ModelData, criteria: ValidationCriteria
+    ) -> Validation:
         return create_range_validation(
             name='vcm_flange_tension_force',
             unit='kN',
             lower_limit=None,
             value=_get_value_for_case('End Ez force'),
-            upper_limit=_abs_or_none(
-                criteria['max_vcm_flange_tension_force']),
+            upper_limit=_abs_or_none(criteria['max_vcm_flange_tension_force']),
         )
 
-    def vcm_flange_shear_force_validation(model_data: ModelData, criteria: ValidationCriteria) -> Validation:
+    def vcm_flange_shear_force_validation(
+        model_data: ModelData, criteria: ValidationCriteria
+    ) -> Validation:
         return create_range_validation(
             name='vcm_flange_shear_force',
             unit='kN',
             lower_limit=None,
             value=_get_value_for_case('End Ex force'),
-            upper_limit=_abs_or_none(
-                criteria['max_vcm_flange_shear_force']),
+            upper_limit=_abs_or_none(criteria['max_vcm_flange_shear_force']),
         )
 
-    def vcm_flange_bending_moment_validation(model_data: ModelData, criteria: ValidationCriteria) -> Validation:
+    def vcm_flange_bending_moment_validation(
+        model_data: ModelData, criteria: ValidationCriteria
+    ) -> Validation:
         return create_range_validation(
             name='vcm_flange_bending_moment',
             unit='kN.m',
             lower_limit=None,
             value=_get_value_for_case('End Ey moment'),
-            upper_limit=_abs_or_none(
-                criteria['max_vcm_flange_bending_moment']),
+            upper_limit=_abs_or_none(criteria['max_vcm_flange_bending_moment']),
         )
 
     return [
         vcm_flange_tension_force_validation,
         vcm_flange_shear_force_validation,
-        vcm_flange_bending_moment_validation
+        vcm_flange_bending_moment_validation,
     ]
 
 
 def _get_vcm_flange_end_as_object_extra(
-        model_data: ModelData,
+    model_data: ModelData,
 ):
     OrcFxAPI = model_data['OrcFxAPI']
-    return OrcFxAPI.oeEndB if model_data['analysis_type'] == 'CVD1a' else OrcFxAPI.oeEndA
+    return (
+        OrcFxAPI.oeEndB
+        if model_data['analysis_type'] == 'CVD1a'
+        else OrcFxAPI.oeEndA
+    )
 
 
-DynamicFlangeLoads = TypedDict('DynamicFlangeLoads', {
-    'End Ex force': float,  # Shear force
-    'End Ez force': float,  # Tension force
-    'End Ey moment': float  # Bending moment
-})
+DynamicFlangeLoads = TypedDict(
+    'DynamicFlangeLoads',
+    {
+        'End Ex force': float,  # Shear force
+        'End Ez force': float,  # Tension force
+        'End Ey moment': float,  # Bending moment
+    },
+)
 
 
 def _get_dynamic_vcm_flange_loads(
-        model_data: ModelData,
+    model_data: ModelData,
 ) -> DynamicFlangeLoads:
     OrcFxAPI = model_data['OrcFxAPI']
     line = model_data['line']
@@ -167,36 +176,33 @@ def _get_dynamic_vcm_flange_loads(
             model=model_data['model'],
             OrcFxAPI=OrcFxAPI,
         ),
-        objectExtra=_get_vcm_flange_end_as_object_extra(
-            model_data)
+        objectExtra=_get_vcm_flange_end_as_object_extra(model_data),
     )
 
     bending_moment_query_results = stats.Query(
-        varName='End Ey moment',
-        linkedVarName='End Ey moment'
+        varName='End Ey moment', linkedVarName='End Ey moment'
     )
 
     max_bm = bending_moment_query_results.ValueAtMax
     min_bm = bending_moment_query_results.ValueAtMin
-    max_bm_in_abs = max(
-        abs(max_bm),
-        abs(min_bm)
-    )
+    max_bm_in_abs = max(abs(max_bm), abs(min_bm))
 
     max_bm_time = bending_moment_query_results.TimeOfMax
     min_bm_time = bending_moment_query_results.TimeOfMin
-    time_of_max_bm_in_abs = max_bm_time if max_bm_in_abs == abs(
-        max_bm) else min_bm_time
+    time_of_max_bm_in_abs = (
+        max_bm_time if max_bm_in_abs == abs(max_bm) else min_bm_time
+    )
 
     shear_force, tension_force = line.TimeHistory(
         varNames=['End Ex force', 'End Ez force'],
         period=OrcFxAPI.SpecifiedPeriod(
-            FromTime=time_of_max_bm_in_abs, ToTime=time_of_max_bm_in_abs),
-        objectExtra=line_end_oe
+            FromTime=time_of_max_bm_in_abs, ToTime=time_of_max_bm_in_abs
+        ),
+        objectExtra=line_end_oe,
     )[0]
 
     return {
         'End Ex force': cast(float, shear_force),
         'End Ez force': cast(float, tension_force),
-        'End Ey moment': cast(float, max_bm_in_abs)
+        'End Ey moment': cast(float, max_bm_in_abs),
     }

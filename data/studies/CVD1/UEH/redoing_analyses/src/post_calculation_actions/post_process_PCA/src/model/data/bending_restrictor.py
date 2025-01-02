@@ -22,7 +22,8 @@ def get_bending_restrictor(
 
     if section is None:
         raise ValueError(
-            f"No valid section found in the model. We were assumming that you have a section with the line type named with one of these names: {br_line_type_name}. If you didn't rename your section but still couldn't find its name on this list of names given, please ask to include the name of your section in the code.")
+            f"No valid section found in the model. We were assumming that you have a section with the line type named with one of these names: {br_line_type_name}. If you didn't rename your section but still couldn't find its name on this list of names given, please ask to include the name of your section in the code."
+        )
 
     section_index = section - 1
     return {
@@ -40,4 +41,5 @@ def _get_BR_line_type_name(model: OrcaflexModel) -> str:
             return obj.Name
 
     raise ValueError(
-        f"No valid BR line type found in the model. We were assumming that you have a line type named with one of these names: {POSSIBLE_BR_LINE_TYPE_NAMES}. If you didn't rename your line type but still couldn't find its name on this list of names given, please ask to include the name of your line type in the code.")
+        f"No valid BR line type found in the model. We were assumming that you have a line type named with one of these names: {POSSIBLE_BR_LINE_TYPE_NAMES}. If you didn't rename your line type but still couldn't find its name on this list of names given, please ask to include the name of your line type in the code."
+    )

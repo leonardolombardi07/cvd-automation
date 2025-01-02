@@ -23,7 +23,7 @@ from ..json_data import (
     EnvironmentData,
     SimulationData,
     CVD1Data,
-    CVD2Data
+    CVD2Data,
 )
 from ...utils import set_inputs_tag
 
@@ -35,19 +35,12 @@ def create_base_model(inputs: Inputs) -> OrcFxAPI.Model:
     logger.info('Creating base model...')
 
     logger.info('Inputs')
-    logger.info(
-        json.dumps(inputs, indent=4)
-    )
+    logger.info(json.dumps(inputs, indent=4))
     json_data = get_json_data_from_inputs(inputs=inputs)
 
-    model = create_base_model_from_json_data(
-        json_data=json_data
-    )
+    model = create_base_model_from_json_data(json_data=json_data)
 
-    set_inputs_tag(
-        model=model,
-        inputs=inputs
-    )
+    set_inputs_tag(model=model, inputs=inputs)
 
     return model
 
@@ -95,8 +88,8 @@ def _get_line_winch_name(line_name: LineType) -> str:
 
 
 def _get_buoy_name(buoyancy: float) -> str:
-    buoyancy_as_str = str(int(buoyancy*1000))
-    if buoyancy*1000 < 1000:
+    buoyancy_as_str = str(int(buoyancy * 1000))
+    if buoyancy * 1000 < 1000:
         buoyancy_as_str = f'0{buoyancy_as_str}'
     return f'{buoyancy_as_str}kgf_Buoy'
 
@@ -123,6 +116,7 @@ def _get_line_br_bending_stiffness_dry_name(line_name: LineType) -> str:
 
 def _get_line_br_bending_stiffness_flo_name(line_name: LineType) -> str:
     return f'{line_name}_BS_FloAnnulus&BR'
+
 
 # ----- END OF ORCAFLEX OBJECT NAMES -----
 
@@ -156,69 +150,65 @@ def _get_data_from_inputs(inputs: Inputs) -> Data:
     }
 
     if inputs['analysis']['analysis_type'] == 'CVD1a':
-        return cast(CVD1Data, (
-            # Line Types
-            _get_flexible_line_line_type(inputs=inputs),
-            _get_bending_restrictor_line_type(inputs=inputs),
-            _get_end_fitting_line_type(inputs=inputs),
-
-            # VCM
-            _get_vcm_data(inputs=inputs),
-
-            # Line
-            _get_line_data(
-                inputs=inputs,
-                line_sections=line_sections_data,
+        return cast(
+            CVD1Data,
+            (
+                # Line Types
+                _get_flexible_line_line_type(inputs=inputs),
+                _get_bending_restrictor_line_type(inputs=inputs),
+                _get_end_fitting_line_type(inputs=inputs),
+                # VCM
+                _get_vcm_data(inputs=inputs),
+                # Line
+                _get_line_data(
+                    inputs=inputs,
+                    line_sections=line_sections_data,
+                ),
+                *line_sections_data,
+                line_contents_data,
+                # Buoys
+                *buoys_data['buoys_data'],
+                # Links
+                *buoys_data['buoy_links_data'],
+                _get_vcm_link_data(inputs=inputs),
+                _get_winch_data(inputs=inputs),
+                _get_environment_data(inputs=inputs),
+                simulation_data,
             ),
-            *line_sections_data,
-            line_contents_data,
-
-            # Buoys
-            *buoys_data['buoys_data'],
-
-            # Links
-            *buoys_data['buoy_links_data'],
-            _get_vcm_link_data(inputs=inputs),
-
-            _get_winch_data(inputs=inputs),
-            _get_environment_data(inputs=inputs),
-            simulation_data
-        ))
+        )
 
     elif inputs['analysis']['analysis_type'] == 'CVD2a':
-        return cast(CVD2Data, (
-            # Line Types
-            _get_flexible_line_line_type(inputs=inputs),
-            _get_bending_restrictor_line_type(inputs=inputs),
-            _get_end_fitting_line_type(inputs=inputs),
-
-            # VCM
-            _get_vcm_data(inputs=inputs),
-
-            # Line
-            _get_line_data(
-                inputs=inputs,
-                line_sections=line_sections_data,
+        return cast(
+            CVD2Data,
+            (
+                # Line Types
+                _get_flexible_line_line_type(inputs=inputs),
+                _get_bending_restrictor_line_type(inputs=inputs),
+                _get_end_fitting_line_type(inputs=inputs),
+                # VCM
+                _get_vcm_data(inputs=inputs),
+                # Line
+                _get_line_data(
+                    inputs=inputs,
+                    line_sections=line_sections_data,
+                ),
+                *line_sections_data,
+                line_contents_data,
+                # Buoys
+                *buoys_data['buoys_data'],
+                _get_humpback_sling_buoy_data(inputs=inputs),
+                _get_humpback_winch_buoy_data(inputs=inputs),
+                # Links
+                *buoys_data['buoy_links_data'],
+                _get_humpback_sling_A_data(inputs=inputs),
+                _get_humpback_sling_B_data(inputs=inputs),
+                _get_humpback_link_data(inputs=inputs),
+                _get_vcm_link_data(inputs=inputs),
+                _get_winch_data(inputs=inputs),
+                _get_environment_data(inputs=inputs),
+                simulation_data,
             ),
-            *line_sections_data,
-            line_contents_data,
-
-            # Buoys
-            *buoys_data['buoys_data'],
-            _get_humpback_sling_buoy_data(inputs=inputs),
-            _get_humpback_winch_buoy_data(inputs=inputs),
-
-            # Links
-            *buoys_data['buoy_links_data'],
-            _get_humpback_sling_A_data(inputs=inputs),
-            _get_humpback_sling_B_data(inputs=inputs),
-            _get_humpback_link_data(inputs=inputs),
-            _get_vcm_link_data(inputs=inputs),
-
-            _get_winch_data(inputs=inputs),
-            _get_environment_data(inputs=inputs),
-            simulation_data
-        ))
+        )
 
     else:
         raise InvalidAnalysisTypeError
@@ -234,12 +224,13 @@ def _get_flexible_line_line_type(inputs: Inputs) -> LineTypeData:
     def _get_outer_diameter():
         if line['type'] == 'UEH':
             return math.sqrt(
-                ((LineWAirEmpty-LineWWatEmpty)*4) / (SEA_WATER_DENSITY*math.pi)
+                ((LineWAirEmpty - LineWWatEmpty) * 4)
+                / (SEA_WATER_DENSITY * math.pi)
             )
 
         return math.sqrt(
-            ((LineWWatFull-LineWAirFull)*4) /  # type: ignore
-            (SEA_WATER_DENSITY*math.pi)
+            ((LineWWatFull - LineWAirFull) * 4)  # type: ignore
+            / (SEA_WATER_DENSITY * math.pi)
         )
 
     def _get_inner_diameter():
@@ -247,8 +238,8 @@ def _get_flexible_line_line_type(inputs: Inputs) -> LineTypeData:
             return 0
 
         return math.sqrt(
-            ((LineWAirFull-LineWAirEmpty)*4) /  # type: ignore
-            (SEA_WATER_DENSITY*math.pi)
+            ((LineWAirFull - LineWAirEmpty) * 4)  # type: ignore
+            / (SEA_WATER_DENSITY * math.pi)
         )
 
     def _get_bending_stiffness():
@@ -265,8 +256,10 @@ def _get_flexible_line_line_type(inputs: Inputs) -> LineTypeData:
         'Name_Line_Type': _get_line_line_type_name(line['type']),
         'Outer Diameter [m]': _get_outer_diameter(),
         'Inner Diameter [m]': _get_inner_diameter(),
-        'MassPerUnitLength': LineWAirEmpty/1000,
-        'Minimum Bend Radii X [m]': inputs['validation_criteria']['line_minimum_bending_radius'],
+        'MassPerUnitLength': LineWAirEmpty / 1000,
+        'Minimum Bend Radii X [m]': inputs['validation_criteria'][
+            'line_minimum_bending_radius'
+        ],
         'Minimum Bend Radii Y [m]': '~',
         'Bending Stiffness X [kN.m2]': _get_bending_stiffness(),
         'Bending Stiffness Y [kN.m2]': '~',
@@ -292,12 +285,11 @@ def _get_bending_restrictor_line_type(inputs: Inputs) -> LineTypeData:
     length = bending_restrictor['total_free_length']
 
     def _get_outer_diameter():
-        numerator = 4 * ((LineWAirEmpty + BRWAir/length) -
-                         (LineWWatEmpty + BRWWat/length))
-        return math.sqrt(
-            numerator /
-            (SEA_WATER_DENSITY*math.pi)
+        numerator = 4 * (
+            (LineWAirEmpty + BRWAir / length)
+            - (LineWWatEmpty + BRWWat / length)
         )
+        return math.sqrt(numerator / (SEA_WATER_DENSITY * math.pi))
 
     def _get_bending_stiffness():
         if line['type'] == 'UEH':
@@ -313,8 +305,10 @@ def _get_bending_restrictor_line_type(inputs: Inputs) -> LineTypeData:
         'Name_Line_Type': _get_bending_restrictor_line_type_name(line_type),
         'Outer Diameter [m]': _get_outer_diameter(),
         'Inner Diameter [m]': _get_line_line_type_inner_diameter(inputs=inputs),
-        'MassPerUnitLength': (LineWAirEmpty + (BRWAir/length))/1000,
-        'Minimum Bend Radii X [m]': bending_restrictor['locking_bending_radius'],
+        'MassPerUnitLength': (LineWAirEmpty + (BRWAir / length)) / 1000,
+        'Minimum Bend Radii X [m]': bending_restrictor[
+            'locking_bending_radius'
+        ],
         'Minimum Bend Radii Y [m]': '~',
         'Bending Stiffness X [kN.m2]': _get_bending_stiffness(),
         'Bending Stiffness Y [kN.m2]': '~',
@@ -339,41 +333,43 @@ def _get_end_fitting_line_type(inputs: Inputs) -> LineTypeData:
 
     def _get_outer_diameter():
         if adapter is None:
-            numerator = 4*((EndWAir/EndLength) - (EndWWat/EndLength))
-            return math.sqrt(
-                numerator /
-                (SEA_WATER_DENSITY*math.pi)
-            )
+            numerator = 4 * ((EndWAir / EndLength) - (EndWWat / EndLength))
+            return math.sqrt(numerator / (SEA_WATER_DENSITY * math.pi))
 
         AdapWAir = adapter['weight_in_air']
         AdapWWat = adapter['weight_in_water']
         AdapLength = adapter['length']
 
-        numerator = 4*(
-            ((EndWAir + AdapWAir)/(EndLength + AdapLength)) -
-            ((EndWWat + AdapWWat)/(EndLength + AdapLength))
+        numerator = 4 * (
+            ((EndWAir + AdapWAir) / (EndLength + AdapLength))
+            - ((EndWWat + AdapWWat) / (EndLength + AdapLength))
         )
-        return math.sqrt(
-            numerator /
-            (SEA_WATER_DENSITY*math.pi)
-        )
+        return math.sqrt(numerator / (SEA_WATER_DENSITY * math.pi))
 
     def _get_mass_per_unit_length():
         if adapter is None:
-            return (EndWAir/EndLength)/1000
+            return (EndWAir / EndLength) / 1000
 
         AdapterWAir = adapter['weight_in_air']
         AdapterLength = adapter['length']
-        return ((EndWAir + AdapterWAir)/(EndLength + AdapterLength))/1000
+        return ((EndWAir + AdapterWAir) / (EndLength + AdapterLength)) / 1000
 
     outer_diameter = _get_outer_diameter()
     inner_diameter = _get_line_line_type_inner_diameter(inputs=inputs)
 
     def _get_axial_stiffness():
-        return (math.pi * (outer_diameter**2 - inner_diameter**2) / 4)*210*(10**6)
+        return (
+            (math.pi * (outer_diameter**2 - inner_diameter**2) / 4)
+            * 210
+            * (10**6)
+        )
 
     def _get_bending_stiffness():
-        return (math.pi * (outer_diameter**4 - inner_diameter**4) / 64)*210*(10**6)
+        return (
+            (math.pi * (outer_diameter**4 - inner_diameter**4) / 64)
+            * 210
+            * (10**6)
+        )
 
     return {
         'Stream': '=============================== LINE TYPE STREAM ================================',
@@ -381,7 +377,9 @@ def _get_end_fitting_line_type(inputs: Inputs) -> LineTypeData:
         'Outer Diameter [m]': outer_diameter,
         'Inner Diameter [m]': inner_diameter,
         'MassPerUnitLength': _get_mass_per_unit_length(),
-        'Minimum Bend Radii X [m]': bending_restrictor['locking_bending_radius'],
+        'Minimum Bend Radii X [m]': bending_restrictor[
+            'locking_bending_radius'
+        ],
         'Minimum Bend Radii Y [m]': '~',
         'Bending Stiffness X [kN.m2]': _get_bending_stiffness(),
         'Bending Stiffness Y [kN.m2]': '~',
@@ -400,8 +398,8 @@ def _get_line_line_type_inner_diameter(inputs: Inputs):
     LineWWatFull = line['weight_in_water_full']
     LineWWatEmpty = line['weight_in_water_empty']
     return math.sqrt(
-        ((LineWWatFull-LineWWatEmpty)*4) /  # type: ignore
-        (SEA_WATER_DENSITY*math.pi)
+        ((LineWWatFull - LineWWatEmpty) * 4)  # type: ignore
+        / (SEA_WATER_DENSITY * math.pi)
     )
 
 
@@ -409,15 +407,14 @@ def _get_vcm_data(inputs: Inputs) -> VCMData:
     VCM = inputs['VCM']
 
     water_depth = inputs['analysis']['water_depth']
-    mass = VCM['weight_in_air']/1000
+    mass = VCM['weight_in_air'] / 1000
 
-    CoMX = (VCM['E'] - VCM['C'])/1000
-    CoMY = (VCM['H'] or 0)/1000
-    CoMZ = (VCM['F'] - VCM['D'])/1000
+    CoMX = (VCM['E'] - VCM['C']) / 1000
+    CoMY = (VCM['H'] or 0) / 1000
+    CoMZ = (VCM['F'] - VCM['D']) / 1000
 
     vertex_x_second_point = max(
-        4*(VCM['G'] - VCM['C'])/1000,
-        abs((VCM['E'] - VCM['C'])/1000)
+        4 * (VCM['G'] - VCM['C']) / 1000, abs((VCM['E'] - VCM['C']) / 1000)
     )
 
     Vertex_X: List[float] = [
@@ -429,21 +426,21 @@ def _get_vcm_data(inputs: Inputs) -> VCMData:
         vertex_x_second_point,
         vertex_x_second_point,
         0,
-        vertex_x_second_point/2,
-        vertex_x_second_point/2,
+        vertex_x_second_point / 2,
+        vertex_x_second_point / 2,
         0,
-        -VCM['C']/1000
+        -VCM['C'] / 1000,
     ]
 
     Vertex_Y: List[float] = [
-        (VCM['G']-VCM['C'])/1000,
-        (VCM['G']-VCM['C'])/1000,
-        (VCM['G']-VCM['C'])/1000,
-        (VCM['G']-VCM['C'])/1000,
-        -(VCM['G']-VCM['C'])/1000,
-        -(VCM['G']-VCM['C'])/1000,
-        -(VCM['G']-VCM['C'])/1000,
-        -(VCM['G']-VCM['C'])/1000,
+        (VCM['G'] - VCM['C']) / 1000,
+        (VCM['G'] - VCM['C']) / 1000,
+        (VCM['G'] - VCM['C']) / 1000,
+        (VCM['G'] - VCM['C']) / 1000,
+        -(VCM['G'] - VCM['C']) / 1000,
+        -(VCM['G'] - VCM['C']) / 1000,
+        -(VCM['G'] - VCM['C']) / 1000,
+        -(VCM['G'] - VCM['C']) / 1000,
         0,
         0,
         0,
@@ -453,16 +450,16 @@ def _get_vcm_data(inputs: Inputs) -> VCMData:
     Vertex_Z: List[float] = [
         0,
         0,
-        0.8*(VCM['F']-VCM['D'])/1000,
-        0.8*(VCM['F']-VCM['D'])/1000,
+        0.8 * (VCM['F'] - VCM['D']) / 1000,
+        0.8 * (VCM['F'] - VCM['D']) / 1000,
         0,
         0,
-        0.8*(VCM['F']-VCM['D'])/1000,
-        0.8*(VCM['F']-VCM['D'])/1000,
-        0.8*(VCM['F']-VCM['D'])/1000,
-        (VCM['F']+VCM['B'])/1000,
-        (VCM['F']+VCM['B'])/1000,
-        VCM['F']/1000,
+        0.8 * (VCM['F'] - VCM['D']) / 1000,
+        0.8 * (VCM['F'] - VCM['D']) / 1000,
+        0.8 * (VCM['F'] - VCM['D']) / 1000,
+        (VCM['F'] + VCM['B']) / 1000,
+        (VCM['F'] + VCM['B']) / 1000,
+        VCM['F'] / 1000,
     ]
 
     return {
@@ -470,20 +467,21 @@ def _get_vcm_data(inputs: Inputs) -> VCMData:
         'Name_VCM_tag': VCM_NAME,
         'Initial Position X': 0,
         'Initial Position Y': 0,
-        'Initial Position Z': - (water_depth - ((VCM['A0'] - VCM['F'])/1000)),
+        'Initial Position Z': -(water_depth - ((VCM['A0'] - VCM['F']) / 1000)),
         'Initial Attitude X': 0,
         'Initial Attitude Y': 0,
         'Initial Attitude Z': 0,
-        'Mass': VCM['weight_in_air']/1000,
+        'Mass': VCM['weight_in_air'] / 1000,
         'Moments of Inertia X': mass * (CoMY**2 + CoMZ**2),
         'Moments of Inertia Y': mass * (CoMX**2 + CoMZ**2),
         'Moments of Inertia Z': mass * (CoMX**2 + CoMY**2),
         'Centre of Mass X': CoMX,
         'Centre of Mass Y': CoMY,
         'Centre of Mass Z': CoMZ,
-        'Volume': (VCM['weight_in_air'] - VCM['weight_in_water'])/SEA_WATER_DENSITY,
+        'Volume': (VCM['weight_in_air'] - VCM['weight_in_water'])
+        / SEA_WATER_DENSITY,
         'Bulk Modulus': 'Infinity',
-        'Height': (VCM['F'] + VCM['B'])/1000,
+        'Height': (VCM['F'] + VCM['B']) / 1000,
         'Centre Of Volume X': CoMX,
         'Centre Of Volume Y': CoMY,
         'Centre Of Volume Z': CoMZ,
@@ -536,7 +534,9 @@ def _get_vcm_data(inputs: Inputs) -> VCMData:
     }
 
 
-def _get_line_data(inputs: Inputs, line_sections: List[LineSectionData]) -> LineData:
+def _get_line_data(
+    inputs: Inputs, line_sections: List[LineSectionData]
+) -> LineData:
     VCM = inputs['VCM']
     analysis = inputs['analysis']
 
@@ -553,39 +553,38 @@ def _get_line_data(inputs: Inputs, line_sections: List[LineSectionData]) -> Line
             'Connection_A_Gamma': 0,
             'ReleaseStage_A': '~',
             'Connection_B': VCM_NAME,
-            'Connection_B_X': -VCM['C']/1000,
+            'Connection_B_X': -VCM['C'] / 1000,
             'Connection_B_Y': 0,
-            'Connection_B_Z': VCM['F']/1000,
+            'Connection_B_Z': VCM['F'] / 1000,
             'Connection_B_Azm': 360,
             'Connection_B_Dec': VCM['alpha'],
             'Connection_B_Gamma': 0,
-            'ReleaseStage_B': '~'
+            'ReleaseStage_B': '~',
         }
 
     elif analysis['analysis_type'] == 'CVD2a':
         sum_of_sections_length = sum(
-            line_section['Length']
-            for line_section in line_sections
+            line_section['Length'] for line_section in line_sections
         )
         return {
             'Stream': '=============================== LINE STREAM ================================',
             'Name_line': _get_line_name(inputs=inputs),
             'Connection_A': VCM_NAME,
-            'Connection_A_X': -VCM['C']/1000,
+            'Connection_A_X': -VCM['C'] / 1000,
             'Connection_A_Y': 0,
-            'Connection_A_Z': VCM['F']/1000,
+            'Connection_A_Z': VCM['F'] / 1000,
             'Connection_A_Azm': 180,
             'Connection_A_Dec': 180 - VCM['alpha'],
             'Connection_A_Gamma': 0,
             'ReleaseStage_A': '~',
             'Connection_B': 'Free',
-            'Connection_B_X': -sum_of_sections_length*0.95,
+            'Connection_B_X': -sum_of_sections_length * 0.95,
             'Connection_B_Y': 0,
             'Connection_B_Z': -analysis['water_depth'],
             'Connection_B_Azm': 180,
             'Connection_B_Dec': 90,
             'Connection_B_Gamma': 0,
-            'ReleaseStage_B': '~'
+            'ReleaseStage_B': '~',
         }
 
     else:
@@ -602,23 +601,29 @@ def _get_line_sections_data(inputs: Inputs) -> List[LineSectionData]:
     if bending_restrictor is None:
         raise MissingBendingRestrictorError
 
-    def _s(line_type: str, length: float, target_segment_length: float) -> LineSectionData:
+    def _s(
+        line_type: str, length: float, target_segment_length: float
+    ) -> LineSectionData:
         return {
             'Line_Type': line_type,
             'Length': length,
             'TargetSegmentLength': target_segment_length,
         }
 
-    bending_restrictor_section = _s(_get_bending_restrictor_line_type_name(line['type']),
-                                    bending_restrictor['total_free_length'],
-                                    0.2)
+    bending_restrictor_section = _s(
+        _get_bending_restrictor_line_type_name(line['type']),
+        bending_restrictor['total_free_length'],
+        0.2,
+    )
 
     end_fitting_section_length = end_fitting['length']
     if adapter:
         end_fitting_section_length += adapter['length']
-    connector_section = _s(_get_end_fitting_line_type_name(line['type']),
-                           end_fitting_section_length,
-                           end_fitting_section_length/2)
+    connector_section = _s(
+        _get_end_fitting_line_type_name(line['type']),
+        end_fitting_section_length,
+        end_fitting_section_length / 2,
+    )
 
     line_line_type_name = _get_line_line_type_name(line['type'])
 
@@ -626,7 +631,11 @@ def _get_line_sections_data(inputs: Inputs) -> List[LineSectionData]:
         wd = analysis['water_depth']
         return [
             _s(line_line_type_name, 25, 2),
-            _s(line_line_type_name, wd*math.cos(math.pi/180)-85-LINE_WINCH_LENGTH, 8),
+            _s(
+                line_line_type_name,
+                wd * math.cos(math.pi / 180) - 85 - LINE_WINCH_LENGTH,
+                8,
+            ),
             _s(line_line_type_name, 20, 2),
             _s(line_line_type_name, 20, 0.5),
             _s(line_line_type_name, 20, 0.2),
@@ -653,7 +662,9 @@ def _get_winch_data(inputs: Inputs) -> WinchTypeData:
         if analysis['analysis_type'] == 'CVD2a':
             return -0.5
 
-        vessel_to_limiting_Hs_conversion: Dict[VesselName, Dict[float, float]] = {
+        vessel_to_limiting_Hs_conversion: Dict[
+            VesselName, Dict[float, float]
+        ] = {
             'PLSV 550t': {
                 3: 2.43,
                 2.5: 2.02,
@@ -683,10 +694,14 @@ def _get_winch_data(inputs: Inputs) -> WinchTypeData:
             return -value  # It must be negative!!
 
         raise ValueError(
-            f'Invalid vessel "{vessel}" or limiting_hs "{limiting_Hs}"')
+            f'Invalid vessel "{vessel}" or limiting_hs "{limiting_Hs}"'
+        )
 
-    winch_connection2 = HUMPBACK_WINCH_BUOY_NAME if analysis['analysis_type'] == 'CVD2a' \
+    winch_connection2 = (
+        HUMPBACK_WINCH_BUOY_NAME
+        if analysis['analysis_type'] == 'CVD2a'
         else _get_line_name(inputs=inputs)
+    )
 
     return {
         'Stream': '=============================== WINCH STREAM ================================',
@@ -704,22 +719,22 @@ def _get_winch_data(inputs: Inputs) -> WinchTypeData:
         'StageMode_Specified_Length1': LINE_WINCH_LENGTH,
         'StageMode_Specified_Payout2': 0,
         'StageMode_Specified_Payout3': _get_payout3(),
-        'StageMode_Specified_Payout4': 0
+        'StageMode_Specified_Payout4': 0,
     }
 
 
-BuoysData = TypedDict('BuoysData', {
-    'buoys_data': List[BuoyTypeData],
-    'buoy_links_data': List[LinkTypeData],
-})
+BuoysData = TypedDict(
+    'BuoysData',
+    {
+        'buoys_data': List[BuoyTypeData],
+        'buoy_links_data': List[LinkTypeData],
+    },
+)
 
 
 def _get_buoys_data(inputs: Inputs) -> BuoysData:
     avaliable_buoys = inputs['available_buoys']
-    submerged_masses = [
-        buoy['submerged_mass']
-        for buoy in avaliable_buoys
-    ]
+    submerged_masses = [buoy['submerged_mass'] for buoy in avaliable_buoys]
 
     buoys_data: List[BuoyTypeData] = []
     buoy_links_data: List[LinkTypeData] = []
@@ -727,46 +742,50 @@ def _get_buoys_data(inputs: Inputs) -> BuoysData:
     for i, submerged_mass in enumerate(submerged_masses):
         submerged_mass /= 1000
         buoy_name = _get_buoy_name(submerged_mass)
-        initial_x = 210 - (i+1)*10
-        mass = submerged_mass/0.7
-        volume = mass*1.7/(SEA_WATER_DENSITY/1000)
-        height = (9*volume/math.pi)**(1/3)
-        drag_area_x = height**2/1.5
-        buoys_data.append({
-            'Stream': '=============================== BUOY STREAM ================================',
-            'Name_buoy': buoy_name,
-            'InitialPositionX': initial_x,
-            'InitialPositionY': 0,
-            'InitialPositionZ': -15,
-            'Mass': mass,
-            'Volume': volume,
-            'BulkModulus': 'Infinity',
-            'Height': height,
-            'Drag_Area_X': drag_area_x,
-            'Drag_Area_Y': drag_area_x,
-            'Drag_Area_Z': math.pi*(height/1.5/2)**2,
-            'Cd_X': 1,
-            'Cd_Y': 1,
-            'Cd_Z': 0.88,
-            'Ca_X': 0.657,
-            'Ca_Y': 0.657,
-            'Ca_Z': 0.637,
-        })
+        initial_x = 210 - (i + 1) * 10
+        mass = submerged_mass / 0.7
+        volume = mass * 1.7 / (SEA_WATER_DENSITY / 1000)
+        height = (9 * volume / math.pi) ** (1 / 3)
+        drag_area_x = height**2 / 1.5
+        buoys_data.append(
+            {
+                'Stream': '=============================== BUOY STREAM ================================',
+                'Name_buoy': buoy_name,
+                'InitialPositionX': initial_x,
+                'InitialPositionY': 0,
+                'InitialPositionZ': -15,
+                'Mass': mass,
+                'Volume': volume,
+                'BulkModulus': 'Infinity',
+                'Height': height,
+                'Drag_Area_X': drag_area_x,
+                'Drag_Area_Y': drag_area_x,
+                'Drag_Area_Z': math.pi * (height / 1.5 / 2) ** 2,
+                'Cd_X': 1,
+                'Cd_Y': 1,
+                'Cd_Z': 0.88,
+                'Ca_X': 0.657,
+                'Ca_Y': 0.657,
+                'Ca_Z': 0.637,
+            }
+        )
 
-        buoy_links_data.append({
-            'Stream': '=============================== LINKS STREAM ================================',
-            'Name_link': _get_buoy_link_name(submerged_mass),
-            'Connection_Name_EndA': 'Fixed',
-            'Connection_X_EndA': initial_x,
-            'Connection_Y_EndA': 0,
-            'Connection_Z_EndA': -20,
-            'Connection_Name_EndB': buoy_name,
-            'Connection_X_EndB': 0,
-            'Connection_Y_EndB': 0,
-            'Connection_Z_EndB': 0,
-            'UnstretchedLength': 4,
-            'Stiffness': 6000,
-        })
+        buoy_links_data.append(
+            {
+                'Stream': '=============================== LINKS STREAM ================================',
+                'Name_link': _get_buoy_link_name(submerged_mass),
+                'Connection_Name_EndA': 'Fixed',
+                'Connection_X_EndA': initial_x,
+                'Connection_Y_EndA': 0,
+                'Connection_Z_EndA': -20,
+                'Connection_Name_EndB': buoy_name,
+                'Connection_X_EndB': 0,
+                'Connection_Y_EndB': 0,
+                'Connection_Z_EndB': 0,
+                'UnstretchedLength': 4,
+                'Stiffness': 6000,
+            }
+        )
 
     return {
         'buoys_data': buoys_data,
@@ -781,8 +800,8 @@ def _get_humpback_winch_buoy_data(inputs: Inputs) -> BuoyTypeData:
         'InitialPositionX': -35,
         'InitialPositionY': 0,
         'InitialPositionZ': -LINE_WINCH_LENGTH,
-        'Mass': 1.42857142857143E-08,
-        'Volume': 2.36933797909408E-08,
+        'Mass': 1.42857142857143e-08,
+        'Volume': 2.36933797909408e-08,
         'BulkModulus': 'Infinity',
         'Height': 0.2,
         'Drag_Area_X': 0,
@@ -803,9 +822,9 @@ def _get_humpback_sling_buoy_data(inputs: Inputs) -> BuoyTypeData:
         'Name_buoy': HUMPBACK_SLING_BUOY_NAME,
         'InitialPositionX': -15,
         'InitialPositionY': 0,
-        'InitialPositionZ': _get_VCMLink_unstretched_length(inputs=inputs)+5,
-        'Mass': 1.42857142857143E-08,
-        'Volume': 2.36933797909408E-08,
+        'InitialPositionZ': _get_VCMLink_unstretched_length(inputs=inputs) + 5,
+        'Mass': 1.42857142857143e-08,
+        'Volume': 2.36933797909408e-08,
         'BulkModulus': 'Infinity',
         'Height': 0.2,
         'Drag_Area_X': 0,
@@ -832,16 +851,16 @@ def _get_vcm_link_data(inputs: Inputs) -> LinkTypeData:
         'Connection_Name_EndB': VCM_NAME,
         'Connection_X_EndB': 0,
         'Connection_Y_EndB': 0,
-        'Connection_Z_EndB': (VCM['F'] + VCM['B'])/1000,
+        'Connection_Z_EndB': (VCM['F'] + VCM['B']) / 1000,
         'UnstretchedLength': _get_VCMLink_unstretched_length(inputs=inputs),
-        'Stiffness': 1000000
+        'Stiffness': 1000000,
     }
 
 
 def _get_VCMLink_unstretched_length(inputs: Inputs) -> float:
     analysis = inputs['analysis']
     VCM = inputs['VCM']
-    return analysis['water_depth'] - ((VCM['A0']+VCM['B'])/1000)
+    return analysis['water_depth'] - ((VCM['A0'] + VCM['B']) / 1000)
 
 
 def _get_humpback_sling_A_data(inputs: Inputs) -> LinkTypeData:
@@ -857,7 +876,7 @@ def _get_humpback_sling_A_data(inputs: Inputs) -> LinkTypeData:
         'Connection_Y_EndB': 0,
         'Connection_Z_EndB': 0,
         'UnstretchedLength': 3,
-        'Stiffness': 1000000
+        'Stiffness': 1000000,
     }
 
 
@@ -874,7 +893,7 @@ def _get_humpback_sling_B_data(inputs: Inputs) -> LinkTypeData:
         'Connection_Y_EndB': 0,
         'Connection_Z_EndB': 0,
         'UnstretchedLength': 3,
-        'Stiffness': 1000000
+        'Stiffness': 1000000,
     }
 
 
@@ -890,15 +909,16 @@ def _get_humpback_link_data(inputs: Inputs) -> LinkTypeData:
         'Connection_X_EndB': 0,
         'Connection_Y_EndB': 0,
         'Connection_Z_EndB': 0,
-        'UnstretchedLength': _get_VCMLink_unstretched_length(inputs=inputs)-LINE_WINCH_LENGTH,
-        'Stiffness': 1000000
+        'UnstretchedLength': _get_VCMLink_unstretched_length(inputs=inputs)
+        - LINE_WINCH_LENGTH,
+        'Stiffness': 1000000,
     }
 
 
 def _get_environment_data(inputs: Inputs) -> EnvironmentData:
     VCM = inputs['VCM']
     analysis = inputs['analysis']
-    flange_x = -VCM['C']/1000
+    flange_x = -VCM['C'] / 1000
 
     water_depth = analysis['water_depth']
 
@@ -914,10 +934,14 @@ def _get_environment_data(inputs: Inputs) -> EnvironmentData:
             'Dist. Origin - 60m after flange [m]': flange_x - 60,
             'Z - 5m before flange [m]': -water_depth,
             'Z - flange [m]': -water_depth,
-            'Z - 5m (or 4m) after flange [m]': -water_depth - (VCM['A45'] - VCM['A0'])/1000,
-            'Z - 10m (or 8m) after flange [m]': -water_depth - (VCM['A810'] - VCM['A0'])/1000,
-            'Z - 50m (or 12m) after flange [m]': -water_depth - (VCM_A12 - VCM['A0'])/1000,
-            'Z - 60m after flange [m]': -water_depth - (VCM_A12 - VCM['A0'])/1000
+            'Z - 5m (or 4m) after flange [m]': -water_depth
+            - (VCM['A45'] - VCM['A0']) / 1000,
+            'Z - 10m (or 8m) after flange [m]': -water_depth
+            - (VCM['A810'] - VCM['A0']) / 1000,
+            'Z - 50m (or 12m) after flange [m]': -water_depth
+            - (VCM_A12 - VCM['A0']) / 1000,
+            'Z - 60m after flange [m]': -water_depth
+            - (VCM_A12 - VCM['A0']) / 1000,
         }
 
     elif VCM['seabed_profile_type'] == '0, 5, 10m from flange':
@@ -931,10 +955,14 @@ def _get_environment_data(inputs: Inputs) -> EnvironmentData:
             'Dist. Origin - 60m after flange [m]': flange_x - 60,
             'Z - 5m before flange [m]': -water_depth,
             'Z - flange [m]': -water_depth,
-            'Z - 5m (or 4m) after flange [m]': -water_depth - (VCM['A45'] - VCM['A0'])/1000,
-            'Z - 10m (or 8m) after flange [m]': -water_depth - (VCM['A810'] - VCM['A0'])/1000,
-            'Z - 50m (or 12m) after flange [m]': -water_depth - (VCM['A810'] - VCM['A0'])/1000,
-            'Z - 60m after flange [m]': -water_depth - (VCM['A810'] - VCM['A0'])/1000
+            'Z - 5m (or 4m) after flange [m]': -water_depth
+            - (VCM['A45'] - VCM['A0']) / 1000,
+            'Z - 10m (or 8m) after flange [m]': -water_depth
+            - (VCM['A810'] - VCM['A0']) / 1000,
+            'Z - 50m (or 12m) after flange [m]': -water_depth
+            - (VCM['A810'] - VCM['A0']) / 1000,
+            'Z - 60m after flange [m]': -water_depth
+            - (VCM['A810'] - VCM['A0']) / 1000,
         }
 
     else:

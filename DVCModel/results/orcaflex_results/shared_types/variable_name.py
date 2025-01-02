@@ -27,7 +27,7 @@ EnvironmentVariableName = Literal[
     'Wind Z velocity',
     'Static pressure',
     'Density',
-    'Seabed Z'
+    'Seabed Z',
 ]
 
 
@@ -226,5 +226,5 @@ RestVariableName = Literal[
 VariableName = Union[
     GeneralVariableName,
     EnvironmentVariableName,
-    RestVariableName
+    RestVariableName,
 ]

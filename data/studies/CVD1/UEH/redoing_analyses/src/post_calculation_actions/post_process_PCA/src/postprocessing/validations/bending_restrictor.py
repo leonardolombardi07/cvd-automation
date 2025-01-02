@@ -19,7 +19,7 @@ def bending_restrictor_bending_moment_percentage_validation(
         max_bending_moment_from_orcaflex = max(
             line.RangeGraph(
                 varName='Bend Moment',
-                arclengthRange=_get_br_arclength_range(model_data)
+                arclengthRange=_get_br_arclength_range(model_data),
             ).Mean
         )
     else:
@@ -31,38 +31,46 @@ def bending_restrictor_bending_moment_percentage_validation(
                 period=get_period_to_validate_dynamic_model(
                     model=model_data['model'],
                     OrcFxAPI=OrcFxAPI,
-                )
+                ),
             ).Max
         )
 
     if model_data['annulus_condition'] == 'Flooded':
         bm_at_locking_bending_radius = criteria[
-            "bending_restrictor_flooded_annulus_bending_moment_at_locking_bending_radius"]
+            'bending_restrictor_flooded_annulus_bending_moment_at_locking_bending_radius'
+        ]
     elif model_data['annulus_condition'] == 'Dry':
-        bm_at_locking_bending_radius = criteria["bending_restrictor_dry_annulus_bending_moment_at_locking_bending_radius"]
+        bm_at_locking_bending_radius = criteria[
+            'bending_restrictor_dry_annulus_bending_moment_at_locking_bending_radius'
+        ]
     else:
         # UEH lines
-        bm_at_locking_bending_radius = criteria["bending_restrictor_dry_annulus_bending_moment_at_locking_bending_radius"]
+        bm_at_locking_bending_radius = criteria[
+            'bending_restrictor_dry_annulus_bending_moment_at_locking_bending_radius'
+        ]
 
     bending_moment = max(
-        abs(max_bending_moment_from_orcaflex) -
-        bm_at_locking_bending_radius,
-        0
+        abs(max_bending_moment_from_orcaflex) - bm_at_locking_bending_radius, 0
     )
 
-    percentage = bending_moment / \
-        criteria['max_bending_restrictor_bending_moment']
+    percentage = (
+        bending_moment / criteria['max_bending_restrictor_bending_moment']
+    )
 
     return create_range_validation(
         name='bending_restrictor_bending_moment_percentage',
         unit=None,
         lower_limit=None,
         value=percentage,
-        upper_limit=criteria['max_bending_restrictor_bending_moment_percentage'],
+        upper_limit=criteria[
+            'max_bending_restrictor_bending_moment_percentage'
+        ],
     )
 
 
-def bending_restrictor_shear_force_validation(model_data: ModelData, criteria: ValidationCriteria) -> Validation:
+def bending_restrictor_shear_force_validation(
+    model_data: ModelData, criteria: ValidationCriteria
+) -> Validation:
     OrcFxAPI = model_data['OrcFxAPI']
     model = model_data['model']
     line = model_data['line']
@@ -71,7 +79,7 @@ def bending_restrictor_shear_force_validation(model_data: ModelData, criteria: V
         max_shear_force = max(
             line.RangeGraph(
                 varName='Shear Force',
-                arclengthRange=_get_br_arclength_range(model_data)
+                arclengthRange=_get_br_arclength_range(model_data),
             ).Mean
         )
 
@@ -84,7 +92,7 @@ def bending_restrictor_shear_force_validation(model_data: ModelData, criteria: V
                 period=get_period_to_validate_dynamic_model(
                     model=model_data['model'],
                     OrcFxAPI=OrcFxAPI,
-                )
+                ),
             ).Max
         )
 
@@ -93,9 +101,7 @@ def bending_restrictor_shear_force_validation(model_data: ModelData, criteria: V
         unit='kN',
         lower_limit=None,
         value=abs(max_shear_force),
-        upper_limit=abs(
-            criteria['max_bending_restrictor_shear_force'] or 0
-        ),
+        upper_limit=abs(criteria['max_bending_restrictor_shear_force'] or 0),
     )
 
 
@@ -103,7 +109,4 @@ def _get_br_arclength_range(model_data: ModelData):
     OrcFxAPI = model_data['OrcFxAPI']
     br = model_data['bending_restrictor']
 
-    return OrcFxAPI.arSpecifiedSections(
-        br['start_section'],
-        br['end_section']
-    )
+    return OrcFxAPI.arSpecifiedSections(br['start_section'], br['end_section'])

@@ -19,16 +19,15 @@ def adjust_model(
     expected_VCM_A0: float,
     seabed_profile_type: SeabedProfileType,
 ):
-    '''Make all the necessary adjustments of the CVD statics model before running
+    """Make all the necessary adjustments of the CVD statics model before running
     the dynamics simulation.
 
     Notes:
     - When we refer to 'VCM A0', we mean the distance of the VCM flange to the soil,
     inputed on the spreadsheet as 'A' on 0 meters.
-    '''
+    """
 
-    logger.info(
-        'Adjusting static model...')
+    logger.info('Adjusting static model...')
 
     adjust_VCM_A0(
         model=model,

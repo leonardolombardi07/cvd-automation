@@ -24,44 +24,42 @@ class RangeGraphResultToExtract(TypedDict):
     type: Literal['RangeGraph']
 
     object_name: str
-    '''Orcaflex object name.'''
+    """Orcaflex object name."""
 
     variable_name: VariableName
-    '''Name of the Orcaflex result variable.'''
+    """Name of the Orcaflex result variable."""
 
     period: NotRequired[Period]
-    '''Period of the simulation to extract the result from.
+    """Period of the simulation to extract the result from.
     If not provided, the static result (if static simulation) or whole simulation is considered.
-    '''
+    """
 
-    object_extra: NotRequired[
-        RangeGraphObjectExtra
-    ]
-    '''Extra information about the object to extract results from.'''
+    object_extra: NotRequired[RangeGraphObjectExtra]
+    """Extra information about the object to extract results from."""
 
     arc_length_range: NotRequired[ArcLengthRange]
-    '''Arc length range to extract the result from.'''
+    """Arc length range to extract the result from."""
 
     storm_duration_hours: NotRequired[float]
-    '''Duration of the storm in hours.'''
+    """Duration of the storm in hours."""
 
 
 class TimeHistoryResultToExtract(TypedDict):
     type: Literal['TimeHistory']
 
     object_name: str
-    '''Orcaflex object name.'''
+    """Orcaflex object name."""
 
     variable_name: VariableName
-    '''Name of the Orcaflex result variable.'''
+    """Name of the Orcaflex result variable."""
 
     period: NotRequired[Period]
-    '''Period of the simulation to extract the result from.
+    """Period of the simulation to extract the result from.
     If not provided, the static result (if static simulation) or whole simulation is considered.
-    '''
+    """
 
     object_extra: NotRequired[TimeHistoryObjectExtra]
-    '''Extra information about the object to extract results from.'''
+    """Extra information about the object to extract results from."""
 
 
 class ExtractedRangeGraphResult(TypedDict):

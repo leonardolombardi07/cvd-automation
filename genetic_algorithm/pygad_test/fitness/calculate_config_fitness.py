@@ -10,4 +10,7 @@ DEADWEIGHT_PENALTY = -50
 def calculate_config_fitness(
     config: Configuration,
 ) -> Number:
-    return len(config['buoys'])*BUOY_PENALTY + len(config['deadweights'])*DEADWEIGHT_PENALTY
+    return (
+        len(config['buoys']) * BUOY_PENALTY
+        + len(config['deadweights']) * DEADWEIGHT_PENALTY
+    )

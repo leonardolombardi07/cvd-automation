@@ -42,9 +42,7 @@ from .shared_types import (
 
 
 class GeneticAlgorithmUserInputs(TypedDict):
-    recommended_configurations: NotRequired[
-        List[Configuration]
-    ]
+    recommended_configurations: NotRequired[List[Configuration]]
 
 
 def run_genetic_algorithm(
@@ -58,40 +56,34 @@ def run_genetic_algorithm(
         gene_space=_get_gene_space(
             avaliable_buoys=model_inputs['available_buoys'],
             avaliable_deadweights=model_inputs['available_deadweights'],
-            min_position=model_inputs['validation_criteria']['min_distance_between_buoys_and_vcm_flange'],
+            min_position=model_inputs['validation_criteria'][
+                'min_distance_between_buoys_and_vcm_flange'
+            ],
             max_position=15,
         ),
         gene_type=[
             # Buoy 1
             int,
             int,
-
             # Buoy 2
             int,
             int,
-
             # Buoy 3
             int,
             int,
-
             # Deadweight 1
             int,
             [float, 3],
-
             # Deadweight 2
             int,
             [float, 3],
         ],
         num_generations=10,
-
         # Keep X individuals from previous generation on the next
         keep_elitism=3,
-
-
         initial_population=create_initial_population(
             recommended_configurations=[],
         ),
-
         # Adapted from the Docs:
         # "A new optional parameter called fitness_batch_size is supported to calculate
         # the fitness function in batches. If it is assigned the value 1 or None (default),
@@ -111,14 +103,10 @@ def run_genetic_algorithm(
         fitness_func=get_fitness_function(
             dvc_model=dvc_model,
         ),
-
         parent_selection_type=get_parent_selection_type(),
         num_parents_mating=NUM_PARENTS_MATING,
-
         crossover_type=get_crossover_type(),
-
         mutation_type=get_mutation_type(),
-
         # Callbacks
         # See:
         # https://pygad.readthedocs.io/en/latest/pygad_more.html#use-functions-and-methods-to-build-fitness-and-callbacks
@@ -129,7 +117,6 @@ def run_genetic_algorithm(
         on_mutation=on_mutation,
         on_generation=on_generation,
         on_stop=on_stop,
-
         # Make sure we can plot everything we need at the end
         # and we cache solutions
         save_best_solutions=True,
@@ -141,8 +128,7 @@ def run_genetic_algorithm(
         label=['Configuration', 'Results']
     )
     ga.plot_genes(  # type: ignore
-        graph_type='boxplot',
-        solutions='all'
+        graph_type='boxplot', solutions='all'
     )
 
 
@@ -151,9 +137,7 @@ def _get_gene_space(
     avaliable_deadweights: List[AvaliableDeadweight],
     min_position: int,
     max_position: int,
-) -> List[
-    List[Number]
-]:
+) -> List[List[Number]]:
     valid_positions: List[Number] = [
         NON_EXISTENT_POSITION,
         *range(min_position, max_position + 1),
@@ -161,36 +145,26 @@ def _get_gene_space(
 
     avaliable_submerged_masses: List[Number] = [
         NON_EXISTENT_BUOY_SUBMERGED_MASS,
-        *[
-            buoy['submerged_mass']
-            for buoy in avaliable_buoys
-        ]
+        *[buoy['submerged_mass'] for buoy in avaliable_buoys],
     ]
     avaliable_deadweight_masses: List[Number] = [
         NON_EXISTENT_DEADWEIGHT_MASS,
-        *[
-            deadweight['mass']
-            for deadweight in avaliable_deadweights
-        ]
+        *[deadweight['mass'] for deadweight in avaliable_deadweights],
     ]
 
     return [
         # Buoy 1
         valid_positions,
         avaliable_submerged_masses,
-
         # Buoy 2
         valid_positions,
         avaliable_submerged_masses,
-
         # Buoy 3
         valid_positions,
         avaliable_submerged_masses,
-
         # Deadweight 1
         valid_positions,
         avaliable_deadweight_masses,
-
         # Deadweight 2
         valid_positions,
         avaliable_deadweight_masses,

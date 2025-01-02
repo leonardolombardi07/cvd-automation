@@ -52,15 +52,9 @@ LIST_OF_ANALYSIS_IDS: List[AnalysisId] = [
 # Assume that the buoys and deadweights are the same for all analysis IDs
 INPUTS = get_inputs('0752')
 
-SUB_MASS = [
-    buoy['submerged_mass']
-    for buoy in INPUTS['available_buoys']
-]
+SUB_MASS = [buoy['submerged_mass'] for buoy in INPUTS['available_buoys']]
 
-MASS = [
-    deadweight['mass']
-    for deadweight in INPUTS['available_deadweights']
-]
+MASS = [deadweight['mass'] for deadweight in INPUTS['available_deadweights']]
 
 
 CONFIGURATIONS: List[Configuration] = [
@@ -73,9 +67,7 @@ CONFIGURATIONS: List[Configuration] = [
     {'buoys': [], 'deadweights': [(9, MASS[0]), (9, MASS[0])]},
     {'buoys': [], 'deadweights': [(12, MASS[0])]},
     {'buoys': [], 'deadweights': [(12, MASS[0]), (12, MASS[0])]},
-
     {'buoys': [], 'deadweights': []},
-
     {'buoys': [(3, SUB_MASS[0])], 'deadweights': []},
     {'buoys': [(3, SUB_MASS[0]), (3, SUB_MASS[0])], 'deadweights': []},
     {'buoys': [(3, SUB_MASS[0]), (6, SUB_MASS[0])], 'deadweights': []},
@@ -85,7 +77,6 @@ CONFIGURATIONS: List[Configuration] = [
     {'buoys': [(9, SUB_MASS[0]), (9, SUB_MASS[0])], 'deadweights': []},
     {'buoys': [(12, SUB_MASS[0])], 'deadweights': []},
     {'buoys': [(12, SUB_MASS[0]), (12, SUB_MASS[0])], 'deadweights': []},
-
 ]
 
 
@@ -135,12 +126,14 @@ def _main():
 
             max_workers = min(os.cpu_count() or 1, len(config_yml_paths))
             logger.info(
-                f"Starting parallel processing with {max_workers} workers")
+                f'Starting parallel processing with {max_workers} workers'
+            )
 
             with cf.ProcessPoolExecutor(max_workers=max_workers) as executor:
                 futures = [
-                    executor.submit(process_single_config,
-                                    config_path, json_filepath)
+                    executor.submit(
+                        process_single_config, config_path, json_filepath
+                    )
                     for config_path in config_yml_paths
                 ]
 
@@ -150,11 +143,13 @@ def _main():
                         future.result()
                     except Exception as e:
                         logger.error(
-                            f"Error processing configuration: {str(e)}")
+                            f'Error processing configuration: {str(e)}'
+                        )
 
         except Exception as e:
             logger.error(
-                f"Error processing analysis ID {analysis_id}: {str(e)}")
+                f'Error processing analysis ID {analysis_id}: {str(e)}'
+            )
 
 
 class ConfigResults(TypedDict):
@@ -217,7 +212,8 @@ def process_single_config(config_yml_path: str, json_filepath: str) -> None:
         except (IOError, OSError):
             if attempt == max_retries - 1:  # Last attempt
                 logger.error(
-                    f"Failed to update results after {max_retries} attempts")
+                    f'Failed to update results after {max_retries} attempts'
+                )
                 raise
             time.sleep(retry_delay)
             continue
@@ -234,13 +230,8 @@ def _create_configuration_ymls(
 
         dvc_model.SetConfiguration(configuration)
 
-        confi_path = os.path.join(
-            dirpath,
-            f'config_{config_number}.yml'
-        )
-        dvc_model.SaveData(
-            path=confi_path
-        )
+        confi_path = os.path.join(dirpath, f'config_{config_number}.yml')
+        dvc_model.SaveData(path=confi_path)
         paths.append(confi_path)
 
     return paths
@@ -248,6 +239,7 @@ def _create_configuration_ymls(
 
 class ConvergedIterationResult(TypedDict):
     """Type definition for a converged iteration result"""
+
     length: float
     angle: float
     clearance: float
@@ -256,6 +248,7 @@ class ConvergedIterationResult(TypedDict):
 
 class NotConvergedIterationResult(TypedDict):
     """Type definition for a non-converged iteration result"""
+
     length: float
     clearance: Optional[float]
     angle: Optional[float]
@@ -281,7 +274,7 @@ def _run_iteration_for_line_lengths(
 
     for line_length_percentage in LINE_LENGTHS_AS_PERCENTAGE_OF_WATER_DEPTH:
         line_length = line_length_percentage * water_depth
-        logger.info(f"Running iteration for line length: {line_length}")
+        logger.info(f'Running iteration for line length: {line_length}')
         adjust_line_length(
             line=get_line(model=model),
             new_length=line_length,
@@ -292,23 +285,29 @@ def _run_iteration_for_line_lengths(
                 model=model,
             )
             model_results = dvc_model.GetResults()
-            results.append({
-                'converged': True,
-                'length': line_length,
-                'angle': model_results['vcm_rotation_2'],
-                'clearance': model_results['line_min_vertical_seabed_clearance'],
-            })
+            results.append(
+                {
+                    'converged': True,
+                    'length': line_length,
+                    'angle': model_results['vcm_rotation_2'],
+                    'clearance': model_results[
+                        'line_min_vertical_seabed_clearance'
+                    ],
+                }
+            )
 
         except Exception:
-            results.append({
-                'converged': False,
-                'length': line_length,
-                'angle': None,
-                'clearance': None,
-            })
+            results.append(
+                {
+                    'converged': False,
+                    'length': line_length,
+                    'angle': None,
+                    'clearance': None,
+                }
+            )
 
     return results
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     _main()

@@ -1,5 +1,3 @@
-
-
 # External imports
 import OrcFxAPI  # type: ignore
 import json
@@ -49,7 +47,6 @@ def set_static_results_tag(model: OrcFxAPI.Model, results: Results):
 
 def try_to_get_static_results_from_tag(model: OrcFxAPI.Model) -> Results:
     try:
-
         tag_val = model.general.tags[  # type: ignore
             STATIC_RESULTS_TAG_NAME
         ]

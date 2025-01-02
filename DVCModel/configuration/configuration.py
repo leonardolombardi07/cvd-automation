@@ -10,7 +10,7 @@ import logging
 from ..shared_types import (
     Configuration,
     ConfigurationBuoy,
-    ConfigurationDeadweight
+    ConfigurationDeadweight,
 )
 from ..utils import (
     get_line,
@@ -44,8 +44,7 @@ def get_model_configuration(
 
     return {
         'buoys': [
-            (buoy['position'], buoy['submerged_mass'])
-            for buoy in model_buoys
+            (buoy['position'], buoy['submerged_mass']) for buoy in model_buoys
         ],
         'deadweights': [
             (deadweight['position'], deadweight['mass'])
@@ -106,8 +105,9 @@ def set_model_to_configuration(
             )
 
         humpback_sling_A.EndBZ = humpback_start
-        humpback_sling_B.EndBZ = humpback_start + \
-            DEFAULT_DISTANCE_BETWEEN_HUMPBACK_SLINGS
+        humpback_sling_B.EndBZ = (
+            humpback_start + DEFAULT_DISTANCE_BETWEEN_HUMPBACK_SLINGS
+        )
 
     return model
 
@@ -146,8 +146,9 @@ def _reset_model(
     )
     if humpback_sling_A is not None and humpback_sling_B is not None:
         humpback_sling_A.EndBZ = DEFAULT_HUMPBACK_START
-        humpback_sling_B.EndBZ = DEFAULT_HUMPBACK_START + \
-            DEFAULT_DISTANCE_BETWEEN_HUMPBACK_SLINGS
+        humpback_sling_B.EndBZ = (
+            DEFAULT_HUMPBACK_START + DEFAULT_DISTANCE_BETWEEN_HUMPBACK_SLINGS
+        )
 
 
 def _reset_model_deadweights(
@@ -190,23 +191,20 @@ def _add_buoy(
         positions = [position]
     else:
         # Double grab
-        positions = [
-            position[0],
-            position[1]
-        ]
+        positions = [position[0], position[1]]
 
     for position in positions:
         cloned_link_obj = avaliable_buoy_link_obj.CreateClone()
         cloned_link_obj.EndAConnection = line.Name
         cloned_link_obj.EndBConnection = cloned_buoy_obj.Name
-        cloned_link_obj.EndAzRelativeTo = 'End B' if analysis_type == 'CVD1a' else 'End A'
+        cloned_link_obj.EndAzRelativeTo = (
+            'End B' if analysis_type == 'CVD1a' else 'End A'
+        )
         cloned_link_obj.EndAZ = position
 
 
 def _add_deadweight(
-    model: OrcFxAPI.Model,
-    deadweight: ConfigurationDeadweight,
-    index: int
+    model: OrcFxAPI.Model, deadweight: ConfigurationDeadweight, index: int
 ) -> None:
     analysis_type = get_analysis_type(model=model)
 
@@ -229,11 +227,13 @@ def _add_deadweight(
         ][0]  # This will raise an exception if the deadweight is not found
 
     except Exception as exception:
-        logger.error(f"Deadweight not found in model: {exception}")
-        logger.error(f"Mass: {mass}")
+        logger.error(f'Deadweight not found in model: {exception}')
+        logger.error(f'Mass: {mass}')
         raise exception
 
     clump_type_obj = avaliable_deadweight['clump_type_object']
     line.AttachmentType[index] = clump_type_obj.Name
-    line.AttachmentzRelativeTo[index] = 'End B' if analysis_type == 'CVD1a' else 'End A'
+    line.AttachmentzRelativeTo[index] = (
+        'End B' if analysis_type == 'CVD1a' else 'End A'
+    )
     line.Attachmentz[index] = position

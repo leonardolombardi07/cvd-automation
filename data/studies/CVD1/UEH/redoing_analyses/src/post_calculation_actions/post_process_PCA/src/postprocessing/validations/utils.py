@@ -2,7 +2,9 @@
 from utils.orcaflex import OrcaflexModel, OrcFxAPIType
 
 
-def get_period_to_validate_dynamic_model(model: OrcaflexModel, OrcFxAPI: OrcFxAPIType):
+def get_period_to_validate_dynamic_model(
+    model: OrcaflexModel, OrcFxAPI: OrcFxAPIType
+):
     if model.simulationComplete:
         return OrcFxAPI.PeriodNum.WholeSimulation
 

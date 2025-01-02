@@ -21,7 +21,11 @@ from .seabed import is_dredging, get_seabed_profile_type
 from .line import adjust_line_length  # type: ignore
 from .humpback import adjust_humpback_link_length  # type: ignore
 from .case import adjust_model_to_case  # type: ignore
-from .annulus import adjust_annulus_condition, get_annulus_condition, get_model_annulus_condition  # type: ignore
+from .annulus import (
+    adjust_annulus_condition,
+    get_annulus_condition,
+    get_model_annulus_condition,
+)  # type: ignore
 
 
 def get_model_data(model: OrcaflexModel, OrcFxAPI: Any) -> ModelData:
@@ -35,12 +39,22 @@ def get_model_data(model: OrcaflexModel, OrcFxAPI: Any) -> ModelData:
         'config_number': _get_config_number(model=model),
         'line': line,
         'line_type': line_type,
-        'annulus_condition': get_model_annulus_condition(model=model, OrcFxAPI=OrcFxAPI),
-        'line_types': get_line_types(model=model, line_type=line_type, OrcFxAPI=OrcFxAPI),
+        'annulus_condition': get_model_annulus_condition(
+            model=model, OrcFxAPI=OrcFxAPI
+        ),
+        'line_types': get_line_types(
+            model=model, line_type=line_type, OrcFxAPI=OrcFxAPI
+        ),
         'vcm_link': model['VCMLink'],
-        'humbpack_sling_A': safe_get_humpback_sling(model=model, object_name='HumpbackSlingA'),
-        'humpback_sling_B': safe_get_humpback_sling(model=model, object_name='HumpbackSlingB'),
-        'humpback_link': safe_get_humpback_link(model=model, object_name='HumpbackLink'),
+        'humbpack_sling_A': safe_get_humpback_sling(
+            model=model, object_name='HumpbackSlingA'
+        ),
+        'humpback_sling_B': safe_get_humpback_sling(
+            model=model, object_name='HumpbackSlingB'
+        ),
+        'humpback_link': safe_get_humpback_link(
+            model=model, object_name='HumpbackLink'
+        ),
         'vcm': model['VCM'],
         'bending_restrictor': get_bending_restrictor(
             model=model,
@@ -50,7 +64,9 @@ def get_model_data(model: OrcaflexModel, OrcFxAPI: Any) -> ModelData:
         'avaliable_deadweights': get_avaliable_deadweights(model=model),
         'used_buoys': get_used_buoys(model=model, OrcFxAPI=OrcFxAPI),
         'avaliable_buoys': get_avaliable_buoys(model=model, OrcFxAPI=OrcFxAPI),
-        'bending_stiffness': get_bending_stiffness_data(model=model, line_type=line_type, OrcFxAPI=OrcFxAPI),
+        'bending_stiffness': get_bending_stiffness_data(
+            model=model, line_type=line_type, OrcFxAPI=OrcFxAPI
+        ),
         'is_dredging': is_dredging(model=model),
         'seabed_profile_type': get_seabed_profile_type(model=model),
         'parsed_model_general_tags': get_parsed_model_general_tags(model=model),
@@ -66,10 +82,10 @@ def _get_config_number(model: OrcaflexModel) -> ConfigurationNumber:
     basename = os.path.basename(modelFileName)
 
     # first_part = ['CA', 'ANA', 'CVD2', '550T']
-    _first_part = basename.split("-")[0:-1]
+    _first_part = basename.split('-')[0:-1]
 
     # second_part = ['0724', 'CVD2a', 'C1', 'pos1.sim']
-    second_part = basename.split("-")[-1].split("_")
+    second_part = basename.split('-')[-1].split('_')
 
     config_number = int(second_part[2][1])
 
@@ -78,7 +94,8 @@ def _get_config_number(model: OrcaflexModel) -> ConfigurationNumber:
 
 def _get_model_analysis_type(model: OrcaflexModel) -> AnalysisType:
     humpback_sling_a = safe_get_humpback_sling(
-        model=model, object_name='HumpbackSlingA')
+        model=model, object_name='HumpbackSlingA'
+    )
     if humpback_sling_a is None:
         return 'CVD1a'
     else:

@@ -1,7 +1,17 @@
 [project]
 name = "cvd-automation"
 version = "0.1.0"
-description = "Add your description here"
+description = "Tools to support and automate the CVD analysis."
 readme = "README.md"
 requires-python = ">=3.8"
-dependencies = []
+dependencies = [
+    "dash==2.17.1",
+    "natsort==8.4.0",
+    "numpy==1.24.4",
+    "pandas==1.5.3",
+    "plotly==5.23.0",
+    "pydantic==2.10.4",
+    "pygad>=3.3.1",
+    "typing-extensions==4.12.2",
+    "xlwings==0.31.1",
+]

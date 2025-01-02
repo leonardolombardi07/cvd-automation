@@ -1,5 +1,4 @@
 # External imports
-import os
 from dash import Dash  # type: ignore
 
 # Internal imports

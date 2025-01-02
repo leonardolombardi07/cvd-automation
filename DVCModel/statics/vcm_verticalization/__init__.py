@@ -13,45 +13,45 @@ from ...utils import (
 )
 from ...results import (
     get_line_min_vertical_seabed_clearance,
-    get_vcm_rotation_2
+    get_vcm_rotation_2,
 )
 from ..convergence import (
     try_to_calculate_statics_until_convergence,
-    smart_calculate_statics
+    smart_calculate_statics,
 )
 
 
 # Constants
 
 MINIMUM_LENGTH_AS_PERCENTAGE_OF_WATER_DEPTH = 0.85
-'''We assume that the length corresponding to the minimum allowed distance 
+"""We assume that the length corresponding to the minimum allowed distance 
 to seabed is at least this percentage of the water depth.
 26/08/2024: A study with a sample of 250 CVDs showed that the minimum length
 was 89% of the water depth.
-'''
+"""
 
 OPTIMAL_LENGTH_AS_PERCENTAGE_OF_WATER_DEPTH = 0.98
-'''This is our best initial guess.
+"""This is our best initial guess.
 26/08/2024: A study with a sample of 250 CVDs showed that the average length
 was 96% of the water depth. 
 
 We give a little margin because starting with a bigger length 
 will make it faster to identify CVDs that need dredging.
-'''
+"""
 
 MAXIMUM_LENGTH_AS_PERCENTAGE_OF_WATER_DEPTH = 1.0
-'''We assume that the length corresponding to the minimum allowed distance
+"""We assume that the length corresponding to the minimum allowed distance
 to seabed is at most this percentage of the water depth.
 26/08/2024: A study with a sample of 250 CVDs showed that the maximum length
 was 98% of the water depth.
-'''
+"""
 
 MIN_LENGTH_ADJUSTMENT = 0.1  # m
-'''From experience, adjustments to the length lower than this might not have
-a significant effect on the results.'''
+"""From experience, adjustments to the length lower than this might not have
+a significant effect on the results."""
 
 MAX_ITERATIONS = 100
-'''Maximum number of iterations to run before giving up.'''
+"""Maximum number of iterations to run before giving up."""
 
 
 logger = logging.getLogger(name=__name__)
@@ -59,12 +59,14 @@ logger = logging.getLogger(name=__name__)
 
 class SearchDirection(Enum):
     """Enum for tracking search direction during length adjustments"""
+
     INCREASING = 1
     DECREASING = -1
 
 
 class SearchBounds(TypedDict):
     """Type definition for search bounds parameters"""
+
     min_length: float  # Minimum allowed line length
     max_length: float  # Maximum allowed line length
     min_angle: float  # Minimum allowed VCM angle
@@ -74,6 +76,7 @@ class SearchBounds(TypedDict):
 
 class ConvergedIterationResult(TypedDict):
     """Type definition for a converged iteration result"""
+
     length: float
     angle: float
     clearance: float
@@ -82,6 +85,7 @@ class ConvergedIterationResult(TypedDict):
 
 class NotConvergedIterationResult(TypedDict):
     """Type definition for a non-converged iteration result"""
+
     length: float
     clearance: Optional[float]
     angle: Optional[float]
@@ -91,21 +95,20 @@ class NotConvergedIterationResult(TypedDict):
 IterationResult = Union[ConvergedIterationResult, NotConvergedIterationResult]
 
 VerticalizationResultStatus = Literal[
-    "success",
-    "needs_dredging",
-    "max_iterations_reached",
-    "unknown_error"
+    'success', 'needs_dredging', 'max_iterations_reached', 'unknown_error'
 ]
 
 
 class VerticalizationResult(TypedDict):
     """Type definition for the complete verticalization result"""
+
     status: VerticalizationResultStatus
     iterations: List[IterationResult]
 
 
 class FineTuneResult(TypedDict):
     """Type definition for fine-tuning results"""
+
     iterations: List[IterationResult]
 
 
@@ -157,11 +160,9 @@ def calculate_statics_until_vcm_verticalization(
         iterations.append(result)
 
         if _needs_dredging(result=result, bounds=bounds):
-            logger.info(
-                f'Verticalization search indicates dredging is needed.'
-            )
+            logger.info('Verticalization search indicates dredging is needed.')
             return {
-                'status': "needs_dredging",
+                'status': 'needs_dredging',
                 'iterations': iterations,
             }
 
@@ -176,18 +177,16 @@ def calculate_statics_until_vcm_verticalization(
                 seabed_profile_type=seabed_profile_type,
                 expected_VCM_A0=expected_VCM_A0,
                 initial_result=result,
-                bounds=bounds
+                bounds=bounds,
             )
             iterations.extend(fine_tune_result['iterations'])
 
             return {
-                'status': "success",
+                'status': 'success',
                 'iterations': iterations,
             }
 
-        logger.debug(
-            f'Iteration is not valid.'
-        )
+        logger.debug('Iteration is not valid.')
 
         # Update direction based on VCM angle
         if result['converged'] and result['angle'] is not None:
@@ -210,32 +209,34 @@ def calculate_statics_until_vcm_verticalization(
 
         # Get previous converged iteration if available
         previous = next(
-            (it for it in reversed(iterations[:-1]) if it['converged']),
-            None
+            (it for it in reversed(iterations[:-1]) if it['converged']), None
         )
 
         # Determine next length to try
         if (
-            previous and previous['converged'] and
-            result['converged'] and
-            previous['angle'] is not None and
-            result['angle'] is not None
+            previous
+            and previous['converged']
+            and result['converged']
+            and previous['angle'] is not None
+            and result['angle'] is not None
         ):
-
             if previous['angle'] * result['angle'] < 0:  # Sign change detected
                 # Switch to bisection-like approach
                 new_length = (previous['length'] + result['length']) / 2
 
                 if abs(new_length - current_length) < MIN_LENGTH_ADJUSTMENT:
                     # If adjustment would be too small, make minimum adjustment
-                    new_length = current_length + current_direction.value * MIN_LENGTH_ADJUSTMENT
+                    new_length = (
+                        current_length
+                        + current_direction.value * MIN_LENGTH_ADJUSTMENT
+                    )
 
             else:
                 new_length = _estimate_next_length(
                     current=result,
                     previous=previous,
                     direction=current_direction,
-                    bounds=bounds
+                    bounds=bounds,
                 )
 
         else:
@@ -243,55 +244,54 @@ def calculate_statics_until_vcm_verticalization(
                 current=result,
                 previous=previous,
                 direction=current_direction,
-                bounds=bounds
+                bounds=bounds,
             )
 
         # Ensure we stay within bounds
         current_length = max(
-            min(new_length, bounds['max_length']),
-            bounds['min_length']
+            min(new_length, bounds['max_length']), bounds['min_length']
         )
 
-    logger.debug(
-        f'Maximum number of iterations reached ({MAX_ITERATIONS})'
-    )
+    logger.debug(f'Maximum number of iterations reached ({MAX_ITERATIONS})')
     return {
-        'status': "max_iterations_reached",
+        'status': 'max_iterations_reached',
         'iterations': iterations,
     }
 
 
-def _is_valid_iteration(
-    result: IterationResult,
-    bounds: SearchBounds
-) -> bool:
+def _is_valid_iteration(result: IterationResult, bounds: SearchBounds) -> bool:
     """
     Check if an result result meets all constraints.
     """
 
-    if not result['converged'] or result['angle'] is None or result['clearance'] is None:
+    if (
+        not result['converged']
+        or result['angle'] is None
+        or result['clearance'] is None
+    ):
         return False
 
     return (
-        bounds['min_angle'] <= result['angle'] <= bounds['max_angle'] and
-        result['clearance'] >= bounds['min_clearance']
+        bounds['min_angle'] <= result['angle'] <= bounds['max_angle']
+        and result['clearance'] >= bounds['min_clearance']
     )
 
 
-def _needs_dredging(
-    result: IterationResult,
-    bounds: SearchBounds
-) -> bool:
+def _needs_dredging(result: IterationResult, bounds: SearchBounds) -> bool:
     """
     Check if the current state indicates dredging is needed.
     """
 
-    if not result['converged'] or result['angle'] is None or result['clearance'] is None:
+    if (
+        not result['converged']
+        or result['angle'] is None
+        or result['clearance'] is None
+    ):
         return False
 
     return (
-        result['angle'] > bounds['max_angle'] and
-        result['clearance'] < bounds['min_clearance']
+        result['angle'] > bounds['max_angle']
+        and result['clearance'] < bounds['min_clearance']
     )
 
 
@@ -299,16 +299,22 @@ def _estimate_next_length(
     current: IterationResult,
     previous: Optional[IterationResult],
     direction: SearchDirection,
-    bounds: SearchBounds
+    bounds: SearchBounds,
 ) -> float:
     """
     Estimate the next length to try based on current and previous results.
     """
 
     # Check for consecutive negative seabed clearances
-    if (previous and previous['converged'] and current['converged'] and
-        previous['clearance'] is not None and current['clearance'] is not None and
-            previous['clearance'] < 0 and current['clearance'] < 0):
+    if (
+        previous
+        and previous['converged']
+        and current['converged']
+        and previous['clearance'] is not None
+        and current['clearance'] is not None
+        and previous['clearance'] < 0
+        and current['clearance'] < 0
+    ):
         # Increase adjustment but maintain decreasing direction
         return current['length'] - 5
 
@@ -316,7 +322,11 @@ def _estimate_next_length(
         # If current iteration didn't converge, make a conservative adjustment
         return current['length'] + direction.value * MIN_LENGTH_ADJUSTMENT
 
-    if previous is None or not previous['converged'] or previous['angle'] is None:
+    if (
+        previous is None
+        or not previous['converged']
+        or previous['angle'] is None
+    ):
         # Without valid previous result, use basic adjustment
         adjustment = MIN_LENGTH_ADJUSTMENT
         if abs(current['angle']) > 2.0:
@@ -324,8 +334,9 @@ def _estimate_next_length(
         return current['length'] + direction.value * adjustment
 
     # Calculate rate of angle change with respect to length
-    angle_derivative = (current['angle'] - previous['angle']) / \
-        (current['length'] - previous['length'])
+    angle_derivative = (current['angle'] - previous['angle']) / (
+        current['length'] - previous['length']
+    )
 
     if abs(angle_derivative) < 1e-6:
         # If angle barely changing, make larger adjustment
@@ -353,14 +364,14 @@ def _run_iteration(
     model: OrcFxAPI.Model,
     seabed_profile_type: SeabedProfileType,
     analysis_type: AnalysisType,
-    length: float
+    length: float,
 ) -> IterationResult:
     """
     Execute a single iteration with the given length.
     """
 
     try:
-        logger.info(f"Running iteration with length {length}m")
+        logger.info(f'Running iteration with length {length}m')
 
         adjust_length(model=model, new_length=length)
         _try_to_calculate_statics_until_convergence_and_adjust_seabed(
@@ -379,20 +390,21 @@ def _run_iteration(
             'length': length,
             'angle': angle,
             'clearance': clearance,
-            'converged': True
+            'converged': True,
         }
         logger.info(
-            f"Iteration converged at length {length}m: angle={angle:.2f} deg, clearance={clearance:.2f}m")
+            f'Iteration converged at length {length}m: angle={angle:.2f} deg, clearance={clearance:.2f}m'
+        )
 
         return iteration
 
     except Exception as e:
-        logger.error(f"Iteration failed at length {length}m: {str(e)}")
+        logger.error(f'Iteration failed at length {length}m: {str(e)}')
         return {
             'length': length,
             'angle': None,
             'clearance': None,
-            'converged': False
+            'converged': False,
         }
 
 
@@ -403,7 +415,7 @@ def _fine_tune_solution(
     seabed_profile_type: SeabedProfileType,
     initial_result: IterationResult,
     bounds: SearchBounds,
-    max_fine_tune_iterations: int = 5
+    max_fine_tune_iterations: int = 5,
 ) -> FineTuneResult:
     """
     Fine-tune a valid solution to make sure the solution is valid while maintaining constraints.
@@ -420,7 +432,7 @@ def _fine_tune_solution(
         model=model,
         analysis_type=analysis_type,
         seabed_profile_type=seabed_profile_type,
-        length=adjusted['new_length']
+        length=adjusted['new_length'],
     )
     iterations.append(result)
 

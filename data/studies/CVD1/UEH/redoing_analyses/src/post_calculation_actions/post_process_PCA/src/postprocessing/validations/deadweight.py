@@ -9,8 +9,7 @@ from shared_types import ValidationCriteria
 
 
 def distance_between_deadweight_grabs_validation(
-        model_data: ModelData,
-        criteria: ValidationCriteria
+    model_data: ModelData, criteria: ValidationCriteria
 ) -> Validation:
     grab_positions = get_deadweight_grabs_distances_to_vcm_flange(
         model_data=model_data
@@ -32,8 +31,7 @@ def distance_between_deadweight_grabs_validation(
 
 
 def deadweights_weight_per_grab_validation(
-        model_data: ModelData,
-        criteria: ValidationCriteria
+    model_data: ModelData, criteria: ValidationCriteria
 ) -> Validation:
     deadweights = model_data['used_deadweights']
 
@@ -44,9 +42,12 @@ def deadweights_weight_per_grab_validation(
     # We have to sum the mass of deadweights in the same position
     weights_per_grab = [
         sum(
-            [deadweight['mass']
-             for deadweight in deadweights
-             if deadweight['distance_to_vcm_flange'] == distance_to_vcm_flange]
+            [
+                deadweight['mass']
+                for deadweight in deadweights
+                if deadweight['distance_to_vcm_flange']
+                == distance_to_vcm_flange
+            ]
         )
         for distance_to_vcm_flange in grab_positions
     ]
@@ -61,8 +62,7 @@ def deadweights_weight_per_grab_validation(
 
 
 def distance_between_deadweight_and_vcm_validation(
-        model_data: ModelData,
-        criteria: ValidationCriteria
+    model_data: ModelData, criteria: ValidationCriteria
 ) -> Validation:
     grab_positions = get_deadweight_grabs_distances_to_vcm_flange(
         model_data=model_data
@@ -78,8 +78,7 @@ def distance_between_deadweight_and_vcm_validation(
 
 
 def distance_between_deadweights_and_br_end_validation(
-        model_data: ModelData,
-        criteria: ValidationCriteria
+    model_data: ModelData, criteria: ValidationCriteria
 ) -> Validation:
     line = model_data['line']
     br = model_data['bending_restrictor']
@@ -90,8 +89,9 @@ def distance_between_deadweights_and_br_end_validation(
 
     if model_data['analysis_type'] == 'CVD1a':
         total_line_length = line.CumulativeLength[-1]
-        br_distance_to_vcm_flange = total_line_length - \
-            br['cumulative_length'] + br['length']
+        br_distance_to_vcm_flange = (
+            total_line_length - br['cumulative_length'] + br['length']
+        )
     else:
         br_distance_to_vcm_flange = br['cumulative_length']
 
@@ -109,11 +109,12 @@ def distance_between_deadweights_and_br_end_validation(
     )
 
 
-def get_deadweight_grabs_distances_to_vcm_flange(model_data: ModelData) -> List[float]:
+def get_deadweight_grabs_distances_to_vcm_flange(
+    model_data: ModelData,
+) -> List[float]:
     deadweights = model_data['used_deadweights']
     return list(
-        set([
-            deadweight['distance_to_vcm_flange']
-            for deadweight in deadweights
-        ])
+        set(
+            [deadweight['distance_to_vcm_flange'] for deadweight in deadweights]
+        )
     )

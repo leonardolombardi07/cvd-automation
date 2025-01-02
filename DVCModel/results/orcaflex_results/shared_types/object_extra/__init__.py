@@ -6,7 +6,4 @@ from .range_graph import *
 from .time_history import *
 
 
-ObjectExtra = Union[
-    RangeGraphObjectExtra,
-    TimeHistoryObjectExtra
-]
+ObjectExtra = Union[RangeGraphObjectExtra, TimeHistoryObjectExtra]

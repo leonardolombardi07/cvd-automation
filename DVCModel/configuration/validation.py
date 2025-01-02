@@ -1,9 +1,13 @@
 # External imports
 from typing import (
-    TypedDict, Literal,
-    Union, List, Any,
-    Optional, Dict,
-    Sequence
+    TypedDict,
+    Literal,
+    Union,
+    List,
+    Any,
+    Optional,
+    Dict,
+    Sequence,
 )
 
 # Internal imports
@@ -22,10 +26,7 @@ from ..shared_types import (
 ComponentMass = Union[float, int]
 Position = ConfigurationBuoyPosition
 PositionMap = Dict[
-    Position,
-    List[
-        Union[ConfigurationBuoy, ConfigurationDeadweight]
-    ]
+    Position, List[Union[ConfigurationBuoy, ConfigurationDeadweight]]
 ]
 
 # LLO: this is a duplication of the code from results
@@ -35,10 +36,7 @@ PositionMap = Dict[
 # If we find that this is a good API, we can move
 # validation logic and types to a shared module.
 
-Unit = Union[
-    Literal['m', 'kN', 'kN.m', 'te', 'deg'],
-    None
-]
+Unit = Union[Literal['m', 'kN', 'kN.m', 'te', 'deg'], None]
 ValidationType = Literal['exact', 'range']
 ValidationLimit = Optional[float]
 
@@ -102,19 +100,27 @@ def validate_configuration(
         'deadweight_position_types': validate_position_types(deadweights),
         'buoy_min_positions': validate_min_distances(
             components=buoys,
-            min_distance=validation_criteria['min_distance_between_buoys_and_vcm_flange'],
+            min_distance=validation_criteria[
+                'min_distance_between_buoys_and_vcm_flange'
+            ],
         ),
         'deadweight_min_positions': validate_min_distances(
             components=deadweights,
-            min_distance=validation_criteria['min_distance_between_deadweights_and_vcm_flange'],
+            min_distance=validation_criteria[
+                'min_distance_between_deadweights_and_vcm_flange'
+            ],
         ),
         'distance_between_buoys': validate_component_spacing(
             components=buoys,
-            min_spacing=validation_criteria['min_distance_between_buoy_positions'],
+            min_spacing=validation_criteria[
+                'min_distance_between_buoy_positions'
+            ],
         ),
         'distance_between_deadweights': validate_component_spacing(
             components=deadweights,
-            min_spacing=validation_criteria['min_distance_between_deadweight_positions'],
+            min_spacing=validation_criteria[
+                'min_distance_between_deadweight_positions'
+            ],
         ),
         'max_buoys_count_per_position': validate_count_per_position(
             components=buoys,
@@ -128,25 +134,28 @@ def validate_configuration(
         ),
         'max_buoy_submerged_mass_per_position': validate_mass_per_position(
             components=buoys,
-            max_mass_per_position=validation_criteria['max_buoys_submerged_mass_per_position'],
+            max_mass_per_position=validation_criteria[
+                'max_buoys_submerged_mass_per_position'
+            ],
             mass_key='submerged_mass',
         ),
         'max_deadweight_mass_per_position': validate_mass_per_position(
             components=deadweights,
-            max_mass_per_position=validation_criteria['max_deadweights_mass_per_position'],
+            max_mass_per_position=validation_criteria[
+                'max_deadweights_mass_per_position'
+            ],
             mass_key='mass',
         ),
         'position_on_top_of_bending_restrictor_end': [
             _get_exact_validation(
                 unit='m',
                 value=position,
-                expected_value=validation_criteria['bending_restrictor_end_position'],
+                expected_value=validation_criteria[
+                    'bending_restrictor_end_position'
+                ],
                 tolerance=0,
             )
-            for position in {
-                component[0]
-                for component in buoys + deadweights
-            }
+            for position in {component[0] for component in buoys + deadweights}
         ],
     }
 
@@ -158,30 +167,32 @@ def validate_configuration(
         deadweights, available_deadweights, 'mass'
     )
 
-    result['is_valid'] = all([
-        all(v['is_valid'] for v in result['buoy_position_types']),
-        all(v['is_valid'] for v in result['deadweight_position_types']),
-        all(v['is_valid'] for v in result['buoy_min_positions']),
-        all(v['is_valid'] for v in result['deadweight_min_positions']),
-        result['distance_between_buoys']['is_valid'],
-        result['distance_between_deadweights']['is_valid'],
-        result['max_buoys_count_per_position']['is_valid'],
-        result['max_deadweights_count_per_position']['is_valid'],
-        result['max_buoy_submerged_mass_per_position']['is_valid'],
-        result['max_deadweight_mass_per_position']['is_valid'],
-        all(
-            not v['is_valid']
-            for v in result['position_on_top_of_bending_restrictor_end']
-        ),
-        buoy_types_valid,
-        deadweight_types_valid,
-    ])
+    result['is_valid'] = all(
+        [
+            all(v['is_valid'] for v in result['buoy_position_types']),
+            all(v['is_valid'] for v in result['deadweight_position_types']),
+            all(v['is_valid'] for v in result['buoy_min_positions']),
+            all(v['is_valid'] for v in result['deadweight_min_positions']),
+            result['distance_between_buoys']['is_valid'],
+            result['distance_between_deadweights']['is_valid'],
+            result['max_buoys_count_per_position']['is_valid'],
+            result['max_deadweights_count_per_position']['is_valid'],
+            result['max_buoy_submerged_mass_per_position']['is_valid'],
+            result['max_deadweight_mass_per_position']['is_valid'],
+            all(
+                not v['is_valid']
+                for v in result['position_on_top_of_bending_restrictor_end']
+            ),
+            buoy_types_valid,
+            deadweight_types_valid,
+        ]
+    )
 
     return result
 
 
 def group_components_by_position(
-    components: Sequence[Union[ConfigurationBuoy, ConfigurationDeadweight]]
+    components: Sequence[Union[ConfigurationBuoy, ConfigurationDeadweight]],
 ) -> PositionMap:
     """Groups components by their position."""
 
@@ -198,12 +209,14 @@ def group_components_by_position(
 
 def get_max_component_count(position_map: PositionMap) -> int:
     """Returns the maximum number of components at any position."""
-    return max((len(components) for components in position_map.values()), default=0)
+    return max(
+        (len(components) for components in position_map.values()), default=0
+    )
 
 
 def get_max_mass_at_position(
     components: List[Union[ConfigurationBuoy, ConfigurationDeadweight]],
-    mass_key: Literal['mass', 'submerged_mass']
+    mass_key: Literal['mass', 'submerged_mass'],
 ) -> ComponentMass:
     """Calculates total mass for a group of components."""
     return sum(component[mass_key] for component in components)  # type: ignore
@@ -226,7 +239,7 @@ def validate_position_types(
 
 def validate_min_distances(
     components: Sequence[Union[ConfigurationBuoy, ConfigurationDeadweight]],
-    min_distance: float
+    min_distance: float,
 ) -> List[RangeValidation]:
     """Validates minimum distance requirements."""
 
@@ -243,17 +256,20 @@ def validate_min_distances(
 
 def validate_component_spacing(
     components: Sequence[Union[ConfigurationBuoy, ConfigurationDeadweight]],
-    min_spacing: float
+    min_spacing: float,
 ) -> RangeValidation:
     """Validates minimum spacing between components."""
     min_positions = sorted(
-        _get_min_buoy_position(position)
-        for position, _ in components
+        _get_min_buoy_position(position) for position, _ in components
     )
-    distances = [
-        min_positions[i + 1] - min_positions[i]
-        for i in range(len(min_positions) - 1)
-    ] if len(min_positions) > 1 else []
+    distances = (
+        [
+            min_positions[i + 1] - min_positions[i]
+            for i in range(len(min_positions) - 1)
+        ]
+        if len(min_positions) > 1
+        else []
+    )
 
     return _get_range_validation(
         unit='m',
@@ -263,16 +279,14 @@ def validate_component_spacing(
     )
 
 
-def _get_min_buoy_position(
-    position: ConfigurationBuoyPosition
-) -> int:
+def _get_min_buoy_position(position: ConfigurationBuoyPosition) -> int:
     return min(position) if isinstance(position, tuple) else position
 
 
 def validate_component_types(
     components: Sequence[Union[ConfigurationBuoy, ConfigurationDeadweight]],
     available_components: Sequence[Union[AvaliableBuoy, AvaliableDeadweight]],
-    mass_key: Literal['mass', 'submerged_mass']
+    mass_key: Literal['mass', 'submerged_mass'],
 ) -> bool:
     """Validates that components match available types."""
     available_masses: Dict[ComponentMass, None] = {
@@ -288,7 +302,7 @@ def validate_component_types(
 def validate_count_per_position(
     components: Sequence[Union[ConfigurationBuoy, ConfigurationDeadweight]],
     available_components: Sequence[Union[AvaliableBuoy, AvaliableDeadweight]],
-    mass_key: Literal['mass', 'submerged_mass']
+    mass_key: Literal['mass', 'submerged_mass'],
 ) -> RangeValidation:
     """Validates maximum components allowed per position."""
     position_map = group_components_by_position(components)
@@ -302,13 +316,13 @@ def validate_count_per_position(
             for comp in components_at_position
         }
         matching_types = [
-            avail_comp for avail_comp in available_components
+            avail_comp
+            for avail_comp in available_components
             if avail_comp[mass_key] in used_masses  # type: ignore
         ]
-        position_limits.append(min(
-            comp['max_per_position']
-            for comp in matching_types
-        ))
+        position_limits.append(
+            min(comp['max_per_position'] for comp in matching_types)
+        )
 
     return _get_range_validation(
         unit=None,
@@ -321,15 +335,17 @@ def validate_count_per_position(
 def validate_mass_per_position(
     components: Sequence[Union[ConfigurationBuoy, ConfigurationDeadweight]],
     max_mass_per_position: float,
-    mass_key: Literal['mass', 'submerged_mass']
+    mass_key: Literal['mass', 'submerged_mass'],
 ) -> RangeValidation:
     """Validates maximum total mass at any position."""
     position_map = group_components_by_position(components)
 
     max_mass = max(
-        (get_max_mass_at_position(components_at_position, mass_key)
-         for components_at_position in position_map.values()),
-        default=0.0
+        (
+            get_max_mass_at_position(components_at_position, mass_key)
+            for components_at_position in position_map.values()
+        ),
+        default=0.0,
     )
 
     return _get_range_validation(
@@ -348,8 +364,8 @@ def _get_range_validation(
 ) -> RangeValidation:
     """Creates a range validation result."""
     is_valid = bool(
-        (True if lower_limit is None else value >= lower_limit) and
-        (True if upper_limit is None else value <= upper_limit)
+        (True if lower_limit is None else value >= lower_limit)
+        and (True if upper_limit is None else value <= upper_limit)
     )
 
     return {
@@ -369,6 +385,7 @@ def _get_exact_validation(
     tolerance: float,
 ) -> ExactValidation:
     """Creates an exact validation result."""
+
     def _get_is_valid() -> bool:
         if isinstance(value, list) and isinstance(expected_value, list):
             return all(

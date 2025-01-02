@@ -19,7 +19,7 @@ def get_seabed_profile_type(model: OrcaflexModel) -> SeabedProfileType:
 
     if len(seabed_x) != 6:
         raise ValueError(
-            f"Expected 6 points in the seabed profile, but got {len(seabed_x)} points."
+            f'Expected 6 points in the seabed profile, but got {len(seabed_x)} points.'
         )
 
     vcm_flange_x = seabed_x[4]
@@ -42,5 +42,5 @@ def get_seabed_profile_type(model: OrcaflexModel) -> SeabedProfileType:
 
     else:
         raise ValueError(
-            f"Unexpected difference between the 4th and 5th points in the seabed profile: {diff}. Expected something close to 4 or 5 meters."
+            f'Unexpected difference between the 4th and 5th points in the seabed profile: {diff}. Expected something close to 4 or 5 meters.'
         )
