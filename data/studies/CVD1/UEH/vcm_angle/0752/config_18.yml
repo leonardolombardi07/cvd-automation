@@ -1,0 +1,840 @@
+﻿%YAML 1.1
+# Type: Model
+# Program: OrcaFlex 11.2d
+# File: C:\software\DVCModel\data\studies\CVD1\UEH\vcm_angle\config_18.yml
+# Created: 9:10 PM on 12/27/2024
+# User: S7U04466
+# Machine: S7-630666
+---
+General:
+  # Units
+  UnitsSystem: SI
+  # Statics
+  BuoysIncludedInStatics: Individually specified
+  LineStaticsStep1Policy: All lines included
+  LineStaticsStep2Policy: Solve coupled systems
+  WholeSystemStaticsEnabled: Yes
+  StaticsMaxIterations: 5000
+  StaticsTolerance: 25e-6
+  StaticsMinDamping: 10
+  StaticsMaxDamping: 100
+  # Dynamics
+  DynamicsSolutionMethod: Implicit time domain
+  ImplicitUseVariableTimeStep: Yes
+  ImplicitVariableMaxTimeStep: 0.005
+  ImplicitVariableMaxNumOfIterations: 100
+  ImplicitTolerance: 1e-6
+  LogPrecision: Single
+  TargetLogSampleInterval: 0.1
+  LogStartTime: ~
+  # Stages
+  StartTime: ~
+  FirstStage: ~
+  RampStartTime: ~
+  RampFinishTime: ~
+  StageDuration:
+    - 1
+    - 2.25
+    - 30
+  # Object tags
+  Tags:
+    inputs: ! '{"project": {"analysis_id": "CA-ANA-CVD1-550T-0752", "project_title": "CVD 1\u00aa, LAN\u00c7AMENTO E PULL-IN
+      2\u00aa UEH 7-JUB-62D-ESS FPSO MARIA QUIT\u00c9RIA ", "technical_report_tag": "-", "technical_report_rev": "-"}, "analysis":
+      {"analysis_type": "CVD1a", "vessel_buoys": "PLSV 550t", "vessel_to_issue_report": "PLSV 550t", "DPM": 35.0, "water_depth":
+      1345.0, "limiting_Hs": 3.0}, "VCM": {"document_tag": "SK-130684-25", "document_rev": "8.0", "alpha": 45.0, "seabed_profile_type":
+      "0, 4, 8, 12m from flange", "A0": 3907.0, "A45": 3867.0, "A810": 3957.0, "A12": 4237.0, "B": 568.0, "C": 566.0, "D":
+      611.0, "E": 776.0, "F": 1462.0, "G": 871.0, "H": null, "weight_in_water": 3418.0, "weight_in_air": 3929.0}, "line":
+      {"document_tag": "FDT-1313", "document_rev": "3.0", "type": "UEH", "manufacturer": "Prysmian", "internal_diameter":
+      null, "outside_diameter": 0.125, "weight_in_air_empty": 28.76, "weight_in_air_full": null, "weight_in_water_empty":
+      16.18, "weight_in_water_full": null, "bending_stiffness": 7.8, "axial_stiffness": 331130.0, "content_density": null,
+      "installation_condition": "full of hydraulic fluid"}, "bending_restrictor": {"document_tag": "9614-RC-00", "document_rev":
+      "6.0", "outside_diameter": 0.314, "weight_in_air": 378.6, "weight_in_water": 315.2, "total_free_length": 2.92, "locking_bending_radius":
+      3.63, "dry_annulus_bending_moment_at_locking_bending_radius": 2.1487603305785123, "flooded_annulus_bending_moment_at_locking_bending_radius":
+      2.1487603305785123}, "end_fitting": {"document_tag": "10198-FF-00", "document_rev": "0.0", "weight_in_air": 376.6, "weight_in_water":
+      316.256, "length": 0.72, "outside_diameter": 0.42}, "adapter": {"document_tag": "10262-FP-00", "document_rev": "0.0",
+      "weight_in_air": 452.0, "weight_in_water": 377.0, "length": 1.2, "outside_diameter": 0.42}, "bending_stiffness": null,
+      "validation_criteria": {"max_vcm_rotation_2_angle": 0.5, "max_vcm_flange_tension_force": null, "max_vcm_flange_shear_force":
+      null, "max_vcm_flange_bending_moment": null, "line_minimum_bending_radius": 2.5, "min_line_vertical_seabed_clearance":
+      0.5, "max_bending_restrictor_bending_moment": 10.0, "max_bending_restrictor_bending_moment_percentage": 0.8, "max_bending_restrictor_shear_force":
+      300.0, "bending_restrictor_end_position": 4.84, "min_distance_between_buoy_positions": 3, "max_buoys_submerged_mass_per_position":
+      2000, "min_distance_between_buoys_and_vcm_flange": 3, "min_distance_between_buoys_and_br_end": 0.1, "max_number_of_buoys_per_position":
+      2, "min_distance_between_deadweight_positions": 0.5, "max_deadweights_mass_per_position": 0.24, "min_distance_between_deadweights_and_vcm_flange":
+      3, "min_distance_between_deadweights_and_br_end": 0.1, "expected_distance_between_humpback_slings": 3, "min_distance_between_humpback_and_br_end":
+      0.2}, "available_buoys": [{"submerged_mass": 114, "max_per_position": 3}, {"submerged_mass": 754, "max_per_position":
+      2}, {"submerged_mass": 1154, "max_per_position": 2}], "available_deadweights": [{"mass": 0.12, "max_per_position": 3}]}'
+VariableData:
+  Bendingstiffness:
+    - Name: UEH_Datasheet&BR
+      IndependentValue, DependentValue:
+        - [0, 0]
+        - [0.001371395354714789, 0.010696883766775356]
+        - [0.002742790709429578, 0.021393767533550708]
+        - [0.0041141860641443675, 0.03209065130032607]
+        - [0.005485581418859156, 0.042787535067101416]
+        - [0.006856976773573945, 0.05348441883387677]
+        - [0.008228372128288735, 0.06418130260065213]
+        - [0.009599767483003525, 0.07487818636742749]
+        - [0.010971162837718314, 0.08557507013420285]
+        - [0.012342558192433104, 0.09627195390097822]
+        - [0.013713953547147894, 0.10696883766775357]
+        - [0.015085348901862684, 0.11766572143452893]
+        - [0.016456744256577473, 0.1283626052013043]
+        - [0.017828139611292263, 0.13905948896807965]
+        - [0.019199534966007053, 0.149756372734855]
+        - [0.020570930320721843, 0.16045325650163036]
+        - [0.021942325675436632, 0.17115014026840575]
+        - [0.023313721030151422, 0.18184702403518108]
+        - [0.024685116384866212, 0.19254390780195646]
+        - [0.026056511739581, 0.20324079156873182]
+        - [0.02742790709429579, 0.21393767533550717]
+        - [0.02879930244901058, 0.22463455910228253]
+        - [0.03017069780372537, 0.23533144286905788]
+        - [0.03154209315844016, 0.2460283266358332]
+        - [0.03291348851315495, 0.25672521040260854]
+        - [0.034284883867869737, 0.26742209416938395]
+        - [0.035656279222584526, 0.2781189779361593]
+        - [0.037027674577299316, 0.28881586170293466]
+        - [0.038399069932014106, 0.29951274546971]
+        - [0.039770465286728895, 0.3102096292364854]
+        - [0.041141860641443685, 0.32090651300326073]
+        - [0.042513255996158475, 0.3316033967700361]
+        - [0.043884651350873265, 0.3423002805368115]
+        - [0.045256046705588054, 0.3529971643035868]
+        - [0.046627442060302844, 0.3636940480703622]
+        - [0.047998837415017634, 0.37439093183713756]
+        - [0.049370232769732424, 0.3850878156039129]
+        - [0.05074162812444721, 0.3957846993706883]
+        - [0.052113023479162, 0.40648158313746363]
+        - [0.05348441883387679, 0.417178466904239]
+        - [0.05485581418859158, 0.42787535067101434]
+        - [0.05622720954330637, 0.4385722344377897]
+        - [0.05759860489802116, 0.44926911820456505]
+        - [0.05897000025273595, 0.4599660019713404]
+        - [0.06034139560745074, 0.47066288573811577]
+        - [0.06171279096216553, 0.4813597695048911]
+        - [0.06308418631688031, 0.4920566532716664]
+        - [0.0644555816715951, 0.5027535370384417]
+        - [0.06582697702630988, 0.513450420805217]
+        - [0.06719837238102466, 0.5241473045719923]
+        - [0.06856976773573945, 0.5348441883387677]
+        - [0.06994116309045423, 0.545541072105543]
+        - [0.07131255844516901, 0.5562379558723183]
+        - [0.0726839537998838, 0.5669348396390935]
+        - [0.07405534915459858, 0.5776317234058689]
+        - [0.07542674450931336, 0.5883286071726441]
+        - [0.07679813986402814, 0.5990254909394195]
+        - [0.07816953521874292, 0.6097223747061948]
+        - [0.07954093057345771, 0.6204192584729702]
+        - [0.08091232592817249, 0.6311161422397454]
+        - [0.08228372128288727, 0.6418130260065207]
+        - [0.08365511663760206, 0.652509909773296]
+        - [0.08502651199231684, 0.6632067935400713]
+        - [0.08639790734703162, 0.6739036773068466]
+        - [0.0877693027017464, 0.684600561073622]
+        - [0.08914069805646119, 0.6952974448403972]
+        - [0.09051209341117597, 0.7059943286071726]
+        - [0.09188348876589075, 0.7166912123739478]
+        - [0.09325488412060554, 0.7273880961407232]
+        - [0.09462627947532032, 0.7380849799074984]
+        - [0.0959976748300351, 0.7487818636742737]
+        - [0.09736907018474988, 0.7594787474410492]
+        - [0.09874046553946467, 0.7701756312078244]
+        - [0.10011186089417945, 0.7808725149745998]
+        - [0.10148325624889423, 0.791569398741375]
+        - [0.10285465160360902, 0.8022662825081502]
+        - [0.1042260469583238, 0.8129631662749256]
+        - [0.10559744231303858, 0.8236600500417008]
+        - [0.10696883766775336, 0.8343569338084762]
+        - [0.10834023302246815, 0.8450538175752516]
+        - [0.10971162837718293, 0.8557507013420268]
+        - [0.11108302373189771, 0.8664475851088022]
+        - [0.1124544190866125, 0.8771444688755774]
+        - [0.11382581444132728, 0.8878413526423528]
+        - [0.11519720979604206, 0.898538236409128]
+        - [0.11656860515075684, 0.9092351201759034]
+        - [0.11794000050547163, 0.9199320039426787]
+        - [0.11931139586018641, 0.930628887709454]
+        - [0.12068279121490119, 0.9413257714762293]
+        - [0.12205418656961597, 0.9520226552430046]
+        - [0.12342558192433076, 0.9627195390097798]
+        - [0.12479697727904554, 0.9734164227765552]
+        - [0.12616837263376032, 0.9841133065433305]
+        - [0.1275397679884751, 0.9948101903101059]
+        - [0.1289111633431899, 1.0055070740768812]
+        - [0.13028255869790467, 1.0162039578436564]
+        - [0.13165395405261945, 1.0269008416104317]
+        - [0.13302534940733424, 1.037597725377207]
+        - [0.13439674476204902, 1.0482946091439822]
+        - [0.1357681401167638, 1.0589914929107576]
+        - [0.13713953547147859, 1.069688376677533]
+        - [0.13851093082619337, 1.080385260444308]
+        - [0.13988232618090815, 1.0910821442110836]
+        - [0.14125372153562293, 1.101779027977859]
+        - [0.14262511689033772, 1.1124759117446343]
+        - [0.1439965122450525, 1.1231727955114095]
+        - [0.14536790759976728, 1.1338696792781848]
+        - [0.14673930295448206, 1.1445665630449602]
+        - [0.14811069830919685, 1.1552634468117353]
+        - [0.14948209366391202, 1.1659603305785138]
+        - [0.15268209366391203, 1.1909203305785137]
+        - [0.15588209366391204, 1.2158803305785137]
+        - [0.15908209366391204, 1.2408403305785138]
+        - [0.16228209366391205, 1.2658003305785142]
+        - [0.16548209366391206, 1.290760330578514]
+        - [0.16868209366391207, 1.3157203305785141]
+        - [0.17188209366391208, 1.3406803305785142]
+        - [0.1750820936639121, 1.365640330578514]
+        - [0.1782820936639121, 1.3906003305785144]
+        - [0.1814820936639121, 1.4155603305785145]
+        - [0.1846820936639121, 1.4405203305785146]
+        - [0.18788209366391212, 1.4654803305785145]
+        - [0.19108209366391213, 1.4904403305785145]
+        - [0.19428209366391214, 1.5154003305785146]
+        - [0.19748209366391214, 1.5403603305785145]
+        - [0.20068209366391215, 1.5653203305785148]
+        - [0.20388209366391216, 1.590280330578515]
+        - [0.20708209366391217, 1.6152403305785148]
+        - [0.21028209366391218, 1.6402003305785149]
+        - [0.2134820936639122, 1.665160330578515]
+        - [0.21508209366391218, 1.6776403305785148]
+        - [0.21668209366391217, 1.6901203305785149]
+        - [0.21828209366391216, 1.702600330578515]
+        - [0.21988209366391215, 1.7150803305785147]
+        - [0.22148209366391214, 1.7275603305785148]
+        - [0.22308209366391213, 1.7400403305785146]
+        - [0.22468209366391212, 1.7525203305785144]
+        - [0.2262820936639121, 1.7650003305785145]
+        - [0.2278820936639121, 1.7774803305785143]
+        - [0.2294820936639121, 1.7899603305785143]
+        - [0.23108209366391208, 1.8024403305785142]
+        - [0.23268209366391207, 1.814920330578514]
+        - [0.23428209366391206, 1.827400330578514]
+        - [0.23588209366391205, 1.8398803305785139]
+        - [0.23748209366391204, 1.852360330578514]
+        - [0.23908209366391203, 1.864840330578514]
+        - [0.24068209366391202, 1.8773203305785138]
+        - [0.242282093663912, 1.8898003305785136]
+        - [0.243882093663912, 1.9022803305785136]
+        - [0.245482093663912, 1.9147603305785135]
+        - [0.246282093663912, 1.9210003305785135]
+        - [0.24708209366391198, 1.9272403305785135]
+        - [0.24788209366391198, 1.9334803305785133]
+        - [0.24868209366391197, 1.9397203305785133]
+        - [0.24948209366391197, 1.9459603305785134]
+        - [0.25028209366391196, 1.9522003305785132]
+        - [0.251082093663912, 1.9584403305785134]
+        - [0.251882093663912, 1.9646803305785137]
+        - [0.25268209366391203, 1.9709203305785137]
+        - [0.25348209366391206, 1.977160330578514]
+        - [0.2542820936639121, 1.9834003305785142]
+        - [0.2550820936639121, 1.9896403305785142]
+        - [0.2558820936639121, 1.9958803305785144]
+        - [0.25668209366391215, 2.0021203305785145]
+        - [0.25748209366391217, 2.008360330578515]
+        - [0.2582820936639122, 2.014600330578515]
+        - [0.2590820936639122, 2.020840330578515]
+        - [0.25988209366391224, 2.0270803305785154]
+        - [0.26068209366391226, 2.0333203305785155]
+        - [0.2614820936639123, 2.0395603305785155]
+        - [0.2618820936639123, 2.0426803305785155]
+        - [0.2622820936639123, 2.045800330578516]
+        - [0.2626820936639123, 2.048920330578516]
+        - [0.26308209366391233, 2.052040330578516]
+        - [0.26348209366391234, 2.055160330578516]
+        - [0.26388209366391235, 2.0582803305785164]
+        - [0.26428209366391237, 2.0614003305785165]
+        - [0.2646820936639124, 2.0645203305785165]
+        - [0.2650820936639124, 2.067640330578517]
+        - [0.2654820936639124, 2.070760330578517]
+        - [0.2658820936639124, 2.073880330578517]
+        - [0.2662820936639124, 2.077000330578517]
+        - [0.26668209366391243, 2.080120330578517]
+        - [0.26708209366391245, 2.083240330578517]
+        - [0.26748209366391246, 2.086360330578517]
+        - [0.26788209366391247, 2.0894803305785175]
+        - [0.2682820936639125, 2.0926003305785175]
+        - [0.2686820936639125, 2.0957203305785175]
+        - [0.2690820936639125, 2.0988403305785175]
+        - [0.2694820936639125, 2.1019603305785175]
+        - [0.2696820936639125, 2.1035203305785175]
+        - [0.26988209366391247, 2.105080330578517]
+        - [0.27008209366391245, 2.106640330578517]
+        - [0.2702820936639124, 2.108200330578517]
+        - [0.2704820936639124, 2.1097603305785166]
+        - [0.2706820936639124, 2.1113203305785166]
+        - [0.27088209366391236, 2.112880330578516]
+        - [0.27108209366391234, 2.114440330578516]
+        - [0.2712820936639123, 2.116000330578516]
+        - [0.2714820936639123, 2.117560330578516]
+        - [0.27168209366391227, 2.119120330578516]
+        - [0.27188209366391225, 2.1206803305785153]
+        - [0.27208209366391223, 2.1222403305785154]
+        - [0.2722820936639122, 2.123800330578515]
+        - [0.2724820936639122, 2.125360330578515]
+        - [0.27268209366391216, 2.126920330578515]
+        - [0.27288209366391214, 2.1284803305785145]
+        - [0.2730820936639121, 2.1300403305785145]
+        - [0.2732820936639121, 2.1316003305785145]
+        - [0.2734820936639121, 2.133160330578514]
+        - [0.27358209366391206, 2.1339403305785143]
+        - [0.27368209366391205, 2.134720330578514]
+        - [0.27378209366391204, 2.135500330578514]
+        - [0.27388209366391203, 2.1362803305785136]
+        - [0.273982093663912, 2.137060330578514]
+        - [0.274082093663912, 2.1378403305785136]
+        - [0.274182093663912, 2.1386203305785134]
+        - [0.274282093663912, 2.139400330578513]
+        - [0.274382093663912, 2.1401803305785134]
+        - [0.27448209366391196, 2.140960330578513]
+        - [0.27458209366391195, 2.141740330578513]
+        - [0.27468209366391194, 2.1425203305785128]
+        - [0.27478209366391193, 2.143300330578513]
+        - [0.2748820936639119, 2.1440803305785128]
+        - [0.2749820936639119, 2.1448603305785126]
+        - [0.2750820936639119, 2.1456403305785128]
+        - [0.2751820936639119, 2.1464203305785126]
+        - [0.2752820936639119, 2.1472003305785123]
+        - [0.27538209366391186, 2.1479803305785126]
+        - [0.27548209366391185, 2.1487603305785123]
+        - [0.27558209366391184, 3.148760330578402]
+        - [0.27568209366391183, 4.148760330578292]
+        - [0.2757820936639118, 5.148760330578182]
+        - [0.2758820936639118, 6.148760330578072]
+        - [0.2759820936639118, 7.148760330577962]
+        - [0.2761820936639118, 9.14876033057774]
+        - [0.27638209366391175, 11.14876033057752]
+        - [0.27658209366391173, 13.1487603305773]
+        - [0.2767820936639117, 15.14876033057708]
+        - [0.2769820936639117, 17.14876033057686]
+        - [0.2777820936639117, 25.14876033057709]
+        - [0.27858209366391173, 33.14876033057732]
+        - [0.27938209366391176, 41.148760330577545]
+        - [0.2801820936639118, 49.14876033057777]
+        - [0.2809820936639118, 57.14876033057801]
+        - [0.2873820936639118, 121.14876033057817]
+        - [0.29378209366391184, 185.14876033057834]
+        - [0.30018209366391185, 249.1487603305785]
+        - [0.30658209366391187, 313.1487603305787]
+        - [0.3129820936639119, 377.14876033057885]
+      Hysteretic: No
+Environment:
+  # Sea
+  WaterSurfaceZ: 0
+  KinematicViscosity: 1.2e-6
+  SeaTemperature: 4
+  ReynoldsNumberCalculation: Cross flow
+  # Sea density
+  HorizontalWaterDensityFactor: ~
+  VerticalDensityVariation: Constant
+  Density: 1.025
+  # Seabed
+  SeabedType: Profile
+  SeabedOrigin: [0, 0]
+  SeabedSlopeDirection: 0
+  SeabedProfileInterpolation: Linear
+  SeabedProfileDistanceFromSeabedOrigin, SeabedProfileZ:
+    - [4.434, -1345]
+    - [-0.566, -1345]
+    - [-4.566, -1344.96]
+    - [-8.566, -1345.05]
+    - [-12.566, -1345.33]
+    - [-60.566, -1345.33]
+  SeabedModel: Elastic
+  SeabedNormalStiffness: 100
+  SeabedShearStiffness: 10e3
+  # Waves
+  SimulationTimeOrigin: 0
+  WaveTrains:
+    - Name: Wave1
+      WaveType: Dean stream
+      WaveDirection: 180
+      WaveHeight: 0
+      WavePeriod: 8
+      WaveOrigin: [0, 0]
+      WaveTimeOrigin: 0
+      WaveStreamFunctionOrder: 10
+  # Wave calculation
+  WaveKinematicsCutoffDepth: Infinity
+  WaveCalculationMethod: Instantaneous position (exact)
+  WaveCalculationTimeInterval: 0
+  WaveCalculationSpatialInterval: 0
+  # Current
+  MultipleCurrentDataCanBeDefined: No
+  CurrentRamped: No
+  HorizontalCurrentFactor: ~
+  CurrentApplyVerticalStretching: No
+  CurrentMethod: Interpolated
+  RefCurrentSpeed: 0
+  RefCurrentDirection: 180
+  CurrentDepth, CurrentFactor, CurrentRotation:
+    - [0, 1, 0]
+    - [100, 1, 0]
+  # Wind
+  IncludeVesselWindLoads: Yes
+  IncludeLineWindLoads: Yes
+  IncludeBuoyWindLoads: Yes
+  IncludeBuoyWingWindLoads: Yes
+  WindType: Constant
+  AirDensity: 0.00128
+  VerticalWindVariationFactor: ~
+  WindSpeed: 0
+  WindDirection: 0
+RayleighDampingCoefficients:
+  - Name: Damping1
+    Mode: Stiffness proportional
+    DampingRatio: 5
+    Period1: 8.6
+    ApplyToGeometricStiffness: Yes
+LineTypes:
+  - Name: UEH_Line
+    Category: General
+    # Geometry and mass
+    OD: 0.1250067450775995
+    ID: 0
+    CentreOfMass: [0, 0]
+    BulkModulus: Infinity
+    MassPerUnitLength: 0.02876
+    # Limits
+    CompressionIsLimited: No
+    AllowableTension: ~
+    MinRadius: [2.5, ~]
+    # Structure
+    EI: [7.8, ~]
+    EA: 331.13e3
+    PoissonRatio: 0.3
+    GJ: 70
+    TensionTorqueCoupling: 0
+    # Contact
+    OuterContactDiameter: ~
+    InnerContactDiameter: ~
+    ClashStiffness: 0
+    # Added mass, inertia and slam
+    Ca: [1, ~, 0]
+    Cm: [~, ~, ~]
+    Cs: 0
+    Ce: 0
+    # Drag and lift
+    Cd: [1, ~, 0.008]
+    Cl: 0
+    NormalDragLiftDiameter: 0.125
+    AxialDragLiftDiameter: 0.125
+    # Stress
+    StressOD: ~
+    StressID: ~
+    AllowableStress: ~
+    TensileStressLoadingFactor: 1
+    BendingStressLoadingFactor: 1
+    ShearStressLoadingFactor: 1
+    TorsionalStressLoadingFactor: 1
+    # Friction
+    SeabedLateralFrictionCoefficient: 0.9
+    SeabedAxialFrictionCoefficient: 0.35
+    # Structural damping
+    RayleighDampingCoefficients: Damping1
+    # Drawing
+    Pen: [3, Solid, Blue]
+  - Name: UEH_Line&BR
+    Category: General
+    # Geometry and mass
+    OD: 0.20639140903694178
+    ID: 0
+    CentreOfMass: [0, 0]
+    BulkModulus: Infinity
+    MassPerUnitLength: 0.15841753424657534
+    # Limits
+    CompressionIsLimited: No
+    AllowableTension: ~
+    MinRadius: [3.63, ~]
+    # Structure
+    EI: [UEH_Datasheet&BR, ~]
+    EA: 331.13e3
+    PoissonRatio: 0.3
+    GJ: 70
+    TensionTorqueCoupling: 0
+    # Contact
+    OuterContactDiameter: ~
+    InnerContactDiameter: ~
+    ClashStiffness: 0
+    # Added mass, inertia and slam
+    Ca: [1, ~, 0]
+    Cm: [~, ~, ~]
+    Cs: 0
+    Ce: 0
+    # Drag and lift
+    Cd: [1, ~, 0.008]
+    Cl: 0
+    NormalDragLiftDiameter: 0.314
+    AxialDragLiftDiameter: 0.314
+    # Stress
+    StressOD: ~
+    StressID: ~
+    AllowableStress: ~
+    TensileStressLoadingFactor: 1
+    BendingStressLoadingFactor: 1
+    ShearStressLoadingFactor: 1
+    TorsionalStressLoadingFactor: 1
+    # Friction
+    SeabedLateralFrictionCoefficient: 0.9
+    SeabedAxialFrictionCoefficient: 0.35
+    # Structural damping
+    RayleighDampingCoefficients: Damping1
+    # Drawing
+    Pen: [3, Solid, Yellow]
+  - Name: UEH_Connector
+    Category: General
+    # Geometry and mass
+    OD: 0.2959116176129813
+    ID: 0
+    CentreOfMass: [0, 0]
+    BulkModulus: Infinity
+    MassPerUnitLength: 0.4315625
+    # Limits
+    CompressionIsLimited: No
+    AllowableTension: ~
+    MinRadius: [3.63, ~]
+    # Structure
+    EI: [79.03823941859619e3, ~]
+    EA: 14.442195121951224e6
+    PoissonRatio: 0.3
+    GJ: 70
+    TensionTorqueCoupling: 0
+    # Contact
+    OuterContactDiameter: ~
+    InnerContactDiameter: ~
+    ClashStiffness: 0
+    # Added mass, inertia and slam
+    Ca: [1, ~, 0]
+    Cm: [~, ~, ~]
+    Cs: 0
+    Ce: 0
+    # Drag and lift
+    Cd: [1, ~, 0.008]
+    Cl: 0
+    NormalDragLiftDiameter: 0.2959116176129813
+    AxialDragLiftDiameter: 0.2959116176129813
+    # Stress
+    StressOD: ~
+    StressID: ~
+    AllowableStress: ~
+    TensileStressLoadingFactor: 1
+    BendingStressLoadingFactor: 1
+    ShearStressLoadingFactor: 1
+    TorsionalStressLoadingFactor: 1
+    # Friction
+    SeabedLateralFrictionCoefficient: 0.9
+    SeabedAxialFrictionCoefficient: 0.35
+    # Structural damping
+    RayleighDampingCoefficients: Damping1
+    # Drawing
+    Pen: [3, Solid, Silver]
+ClumpTypes:
+  - Name: DeadWeight
+    Mass: 0.12
+    Volume: 0.0152195121951219
+    Height: 1
+    Offset: 0
+    AlignWith: Global axes
+    DragArea: [0.6, ~, 0.6]
+    Cd: [0.9, ~, 0.9]
+    Ca: [1, ~, 1]
+6DBuoys:
+  - Name: VCM
+    BuoyType: Lumped buoy
+    Connection: Free
+    DegreesOfFreedomInStatics: All
+    DampingRelativeTo: Earth
+    DisturbanceVessel: (none)
+    WaveCalculationMethod: Specified by environment
+    InitialPosition: [0, 0, -1342.555]
+    InitialAttitude: [0, 0, 0]
+    # Inertia
+    Mass: 3.929
+    MomentsOfInertia: [2.8453857289999998, 3.018654629, 0.17326889999999998]
+    CentreOfMass: [0.21, 0, 0.851]
+    # Properties
+    LumpedBuoyAddedMassMethod: Diagonal values
+    Volume: 0.49853658536585366
+    BulkModulus: Infinity
+    Height: 2.03
+    CentreOfVolume: [0.21, 0, 0.851]
+    UnitDampingForce: [0, 0, 0]
+    UnitDampingMoment: [0, 0, 0]
+    DragArea: [0, 0, 0]
+    DragAreaMoment: [0, 0, 0]
+    DragForceCoefficient: [0, 0, 0]
+    DragMomentCoefficient: [0, 0, 0]
+    HydrodynamicMass: [~, ~, ~]
+    HydrodynamicInertia: [0, 0, 0]
+    AddedMassCoefficient: [0, 0, 0]
+    AddedInertiaCoefficient: [0, 0, 0]
+    FluidAccelerationForceCoefficient: [~, ~, ~]
+    LumpedBuoySlamArea: 0
+    LumpedBuoySlamForceDataEntry: 0
+    LumpedBuoySlamForceDataExit: 0
+    # Contact
+    SeabedFrictionCoefficient: 0
+    TotalContactArea: ~
+    # Drawing
+    Pen: [3, Solid, Red]
+    WireFrameOrigin: [0, 0, 0]
+    WireFrameSymmetry: None
+    WireFrameType: Edges
+    VertexX, VertexY, VertexZ:
+      - [0, 0.305, 0]
+      - [1.22, 0.305, 0]
+      - [1.22, 0.305, 0.6808000000000001]
+      - [0, 0.305, 0.6808000000000001]
+      - [0, -0.305, 0]
+      - [1.22, -0.305, 0]
+      - [1.22, -0.305, 0.6808000000000001]
+      - [0, -0.305, 0.6808000000000001]
+      - [0.61, 0, 0.6808000000000001]
+      - [0.61, 0, 2.03]
+      - [0, 0, 2.03]
+      - [-0.566, 0, 1.462]
+    EdgeFrom, EdgeTo, EdgeDiameter:
+      - [1, 2, ~]
+      - [2, 3, ~]
+      - [3, 4, ~]
+      - [4, 1, ~]
+      - [5, 6, ~]
+      - [6, 7, ~]
+      - [7, 8, ~]
+      - [8, 5, ~]
+      - [1, 5, ~]
+      - [2, 6, ~]
+      - [3, 7, ~]
+      - [4, 8, ~]
+      - [9, 10, ~]
+      - [10, 11, ~]
+      - [11, 12, ~]
+3DBuoys:
+  - Name: 0114kgf_Buoy
+    Connection: Free
+    IncludedInStatics: Yes
+    InitialPosition: [200, 0, -15]
+    Mass: 0.16285714285714287
+    Volume: 0.27010452961672476
+    BulkModulus: Infinity
+    Height: 0.9180679676847636
+    SeabedFrictionCoefficient: 0
+    ContactArea: ~
+    DisturbanceVessel: (none)
+    WaveCalculationMethod: Specified by environment
+    DragArea: [0.5618991955258882, 0.5618991955258882, 0.29420973078702417]
+    Cd: [1, 1, 0.88]
+    Ca: [0.657, 0.657, 0.637]
+    Pen: [4, Solid, Blue]
+  - Name: 0754kgf_Buoy
+    Connection: Free
+    IncludedInStatics: Yes
+    InitialPosition: [190, 0, -15]
+    Mass: 1.0771428571428572
+    Volume: 1.786480836236934
+    BulkModulus: Infinity
+    Height: 1.7233110239893736
+    SeabedFrictionCoefficient: 0
+    ContactArea: ~
+    DisturbanceVessel: (none)
+    WaveCalculationMethod: Specified by environment
+    DragArea: [1.9798672569355356, 1.9798672569355356, 1.0366560715786093]
+    Cd: [1, 1, 0.88]
+    Ca: [0.657, 0.657, 0.637]
+    Pen: [4, Solid, Blue]
+  - Name: 1154kgf_Buoy
+    Connection: Free
+    IncludedInStatics: Yes
+    InitialPosition: [180, 0, -15]
+    Mass: 1.6485714285714286
+    Volume: 2.7342160278745644
+    BulkModulus: Infinity
+    Height: 1.98598129535376
+    SeabedFrictionCoefficient: 0
+    ContactArea: ~
+    DisturbanceVessel: (none)
+    WaveCalculationMethod: Specified by environment
+    DragArea: [2.6294144703299986, 2.6294144703299986, 1.376758197205237]
+    Cd: [1, 1, 0.88]
+    Ca: [0.657, 0.657, 0.637]
+    Pen: [4, Solid, Blue]
+  - Name: 0114kgf_Buoy1
+    Connection: Free
+    IncludedInStatics: Yes
+    InitialPosition: [200, 0, -15]
+    Mass: 0.16285714285714287
+    Volume: 0.27010452961672476
+    BulkModulus: Infinity
+    Height: 0.9180679676847636
+    SeabedFrictionCoefficient: 0
+    ContactArea: ~
+    DisturbanceVessel: (none)
+    WaveCalculationMethod: Specified by environment
+    DragArea: [0.5618991955258882, 0.5618991955258882, 0.29420973078702417]
+    Cd: [1, 1, 0.88]
+    Ca: [0.657, 0.657, 0.637]
+    Pen: [4, Solid, Blue]
+Lines:
+  - Name: UEH
+    IncludeTorsion: No
+    TopEnd: End A
+    Representation: Finite element
+    PyModel: (none)
+    PreBendSpecifiedBy: Bend angle
+    DragFormulation: Standard
+    StaticsVIV: None
+    DynamicsVIV: None
+    WaveCalculationMethod: Specified by environment
+    # End connections
+    Connection, ConnectionX, ConnectionY, ConnectionZ, ConnectionAzimuth, ConnectionDeclination, ConnectionGamma, ConnectionReleaseStage, ConnectionzRelativeTo:
+      - [Free, -35, 0, -50, 180, 180, 0, ~]
+      - [VCM, -0.566, 0, 1.462, 360, 45, 0, ~]
+    # End connection stiffness
+    ConnectionxBendingStiffness, ConnectionyBendingStiffness:
+      - []
+      - [Infinity, ~]
+    # Feeding
+    ConnectionInitialArclength, ConnectionPayoutRate, ConnectionShortestViableSegmentFactor, ConnectionApplyRamp, ConnectionUseSmoothGrowth:
+      - [~, 0, 0.001]
+      - [~, 0, 0.001]
+    # Sections
+    LineType, Length, TargetSegmentLength:
+      - [UEH_Line, 25, 2]
+      - [UEH_Line, 1209.7951499853464, 8]
+      - [UEH_Line, 20, 2]
+      - [UEH_Line, 20, 0.5]
+      - [UEH_Line, 20, 0.2]
+      - [UEH_Line&BR, 2.92, 0.2]
+      - [UEH_Connector, 1.92, 0.96]
+    # Seabed
+    DecoupleLateralAndAxialSeabedFriction: No
+    # Contents
+    ContentsMethod: Uniform
+    IncludeAxialContentsInertia: Yes
+    ContentsDensity: 0
+    ContentsPressureRefZ: ~
+    ContentsPressure: 0
+    ContentsFlowRate: 0
+    # Statics
+    IncludedInStatics: Yes
+    StaticsStep1: Quick
+    StaticsStep2: None
+    StaticsSeabedFrictionPolicy: None
+Winches:
+  - Name: UEH_Winch
+    WinchType: Simple
+    Connection, ConnectionX, ConnectionY, ConnectionZ, ConnectionzRelativeTo:
+      - [Fixed, -35, 0, 0]
+      - [UEH, 0, 0, 0, End A]
+    Stiffness: 10e6
+    Damping: 0.01
+    ReleaseStage: ~
+    # Control
+    WinchControlType: By stage
+    StageMode, StageValue:
+      - [Specified length, 50]
+      - [Specified payout, 0]
+      - [Specified payout, -2.43]
+      - [Specified payout, 0]
+Links:
+  - Name: 0114kgf_BuoyLink
+    LinkType: Tether
+    Connection, ConnectionX, ConnectionY, ConnectionZ, ConnectionzRelativeTo:
+      - [Fixed, 200, 0, -20]
+      - [0114kgf_Buoy, 0, 0, 0]
+    ReleaseStage: ~
+    UnstretchedLength: 4
+    Stiffness: 6000
+    Pen: [2, Solid, Lime]
+  - Name: 0754kgf_BuoyLink
+    LinkType: Tether
+    Connection, ConnectionX, ConnectionY, ConnectionZ, ConnectionzRelativeTo:
+      - [Fixed, 190, 0, -20]
+      - [0754kgf_Buoy, 0, 0, 0]
+    ReleaseStage: ~
+    UnstretchedLength: 4
+    Stiffness: 6000
+    Pen: [2, Solid, Lime]
+  - Name: 1154kgf_BuoyLink
+    LinkType: Tether
+    Connection, ConnectionX, ConnectionY, ConnectionZ, ConnectionzRelativeTo:
+      - [Fixed, 180, 0, -20]
+      - [1154kgf_Buoy, 0, 0, 0]
+    ReleaseStage: ~
+    UnstretchedLength: 4
+    Stiffness: 6000
+    Pen: [2, Solid, Lime]
+  - Name: VCMLink
+    LinkType: Tether
+    Connection, ConnectionX, ConnectionY, ConnectionZ, ConnectionzRelativeTo:
+      - [Fixed, 0, 0, 0]
+      - [VCM, 0, 0, 2.03]
+    ReleaseStage: ~
+    UnstretchedLength: 1340.525
+    Stiffness: 1e6
+    Pen: [2, Solid, Lime]
+  - Name: 0114kgf_BuoyLink1
+    LinkType: Tether
+    Connection, ConnectionX, ConnectionY, ConnectionZ, ConnectionzRelativeTo:
+      - [UEH, 0, 0, 12, End B]
+      - [0114kgf_Buoy1, 0, 0, 0]
+    ReleaseStage: ~
+    UnstretchedLength: 4
+    Stiffness: 6000
+    Pen: [2, Solid, Lime]
+Shapes:
+  - Name: CG
+    ShapeType: Elastic solid
+    Shape: Cylinder
+    Connection: VCM
+    # Geometry
+    Origin: [0.21, -0.005, 0.851]
+    Azimuth: 90
+    Declination: 90
+    Length: 0.01
+    OuterDiameter: 0.05
+    InnerDiameter: 0
+    # Stiffness and damping
+    NormalStiffness: 100
+    ShearStiffness: ~
+    # Drawing
+    OutsidePen: [3, Solid, Lime]
+    InsidePen: [2, Solid, Lime]
+    NumberOfLines: 50
+  - Name: LiftPoint
+    ShapeType: Elastic solid
+    Shape: Cylinder
+    Connection: VCM
+    # Geometry
+    Origin: [0, -0.005, 2.03]
+    Azimuth: 90
+    Declination: 90
+    Length: 0.01
+    OuterDiameter: 0.05
+    InnerDiameter: 0
+    # Stiffness and damping
+    NormalStiffness: 100
+    ShearStiffness: ~
+    # Drawing
+    OutsidePen: [3, Solid, Lime]
+    InsidePen: [2, Solid, Lime]
+    NumberOfLines: 50
+Groups:
+  Structure:
+    VCM: Model
+    CG: Model
+    LiftPoint: Model
+    UEH: Model
+    0114kgf_Buoy: Model
+    0754kgf_Buoy: Model
+    1154kgf_Buoy: Model
+    UEH_Winch: Model
+    0114kgf_BuoyLink: Model
+    0754kgf_BuoyLink: Model
+    1154kgf_BuoyLink: Model
+    VCMLink: Model
+    0114kgf_Buoy1: Model
+    0114kgf_BuoyLink1: Model
+  State:
+    Collapsed:
+      - Variable data
+...

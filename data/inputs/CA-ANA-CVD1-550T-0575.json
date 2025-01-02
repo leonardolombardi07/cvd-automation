@@ -1,0 +1,115 @@
+{
+    "project": {
+        "analysis_id": "CA-ANA-CVD1-550T-0575",
+        "project_title": "CVD 1\u00aa, LAN\u00c7AMENTO E PULL-IN 2\u00aa UEH 7-MRL-237H-RJS FPSO ANNA NERY",
+        "technical_report_tag": null,
+        "technical_report_rev": ""
+    },
+    "analysis": {
+        "analysis_type": "CVD1a",
+        "DPM": 35.0,
+        "limiting_Hs": 3.0,
+        "vessel_buoys": "PLSV 550t",
+        "vessel_to_issue_report": "PLSV 550t",
+        "water_depth": 900.0
+    },
+    "line": {
+        "document_tag": "A00063",
+        "document_rev": "AC",
+        "type": "UEH",
+        "manufacturer": "Oceaneering",
+        "internal_diameter": null,
+        "outside_diameter": 0.129,
+        "weight_in_air_empty": 30.9,
+        "weight_in_air_full": null,
+        "weight_in_water_empty": 17.6,
+        "weight_in_water_full": null,
+        "bending_stiffness": 5.43,
+        "axial_stiffness": 156000.0,
+        "content_density": null,
+        "installation_condition": "full of hydraulic fluid"
+    },
+    "bending_restrictor": {
+        "document_tag": " 214118-11920 (0526544)",
+        "document_rev": "2.0",
+        "outside_diameter": 0.509,
+        "weight_in_air": 433.0,
+        "weight_in_water": 115.0,
+        "total_free_length": 2.48,
+        "locking_bending_radius": 2.604,
+        "dry_annulus_bending_moment_at_locking_bending_radius": 2.085253456221198,
+        "flooded_annulus_bending_moment_at_locking_bending_radius": 2.085253456221198
+    },
+    "end_fitting": {
+        "document_tag": 526502.0,
+        "document_rev": "C",
+        "weight_in_air": 155.0,
+        "weight_in_water": 134.85,
+        "length": 0.7462,
+        "outside_diameter": 0.33
+    },
+    "adapter": null,
+    "VCM": {
+        "document_tag": "SK-130684-16",
+        "document_rev": "22.0",
+        "alpha": 45.0,
+        "seabed_profile_type": "0, 4, 8, 12m from flange",
+        "A0": 4573.0,
+        "A45": 4763.0,
+        "A810": 4943.0,
+        "A12": 5043.0,
+        "B": 566.0,
+        "C": 563.0,
+        "D": 568.0,
+        "E": 785.0,
+        "F": 1390.0,
+        "G": 869.0,
+        "H": 9.0,
+        "weight_in_water": 3242.0,
+        "weight_in_air": 3721.0
+    },
+    "bending_stiffness": null,
+    "validation_criteria": {
+        "max_vcm_rotation_2_angle": 0.5,
+        "max_vcm_flange_tension_force": null,
+        "max_vcm_flange_shear_force": null,
+        "max_vcm_flange_bending_moment": null,
+        "line_minimum_bending_radius": 1.5,
+        "min_line_vertical_seabed_clearance": 0.5,
+        "max_bending_restrictor_bending_moment": 30.0,
+        "max_bending_restrictor_bending_moment_percentage": 0.8,
+        "max_bending_restrictor_shear_force": null,
+        "bending_restrictor_end_position": 3.2262,
+        "min_distance_between_buoy_positions": 3,
+        "max_number_of_buoys_per_position": 2,
+        "max_buoys_submerged_mass_per_position": 2000,
+        "min_distance_between_buoys_and_vcm_flange": 3,
+        "min_distance_between_buoys_and_br_end": 0.1,
+        "max_deadweights_mass_per_position": 0.24,
+        "min_distance_between_deadweight_positions": 0.5,
+        "min_distance_between_deadweights_and_vcm_flange": 3,
+        "min_distance_between_deadweights_and_br_end": 0.1,
+        "expected_distance_between_humpback_slings": 3,
+        "min_distance_between_humpback_and_br_end": 0.2
+    },
+    "available_buoys": [
+        {
+            "submerged_mass": 114,
+            "max_per_position": 3
+        },
+        {
+            "submerged_mass": 754,
+            "max_per_position": 2
+        },
+        {
+            "submerged_mass": 1154,
+            "max_per_position": 2
+        }
+    ],
+    "available_deadweights": [
+        {
+            "mass": 0.12,
+            "max_per_position": 3
+        }
+    ]
+}

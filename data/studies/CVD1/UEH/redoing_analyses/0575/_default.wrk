@@ -1,0 +1,16 @@
+﻿[OrcaFlex Workspace]
+LengthUnits=m
+TileMode=TileVertical
+
+[0]
+FormType=View
+Minimized=False
+CentreX=-20.296780631767973
+CentreY=0
+CentreZ=-900.8305093153929
+Azimuth=270
+Elevation=0
+Gamma=0
+Size=13.537397241007788
+Shaded=False
+

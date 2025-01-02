@@ -1,0 +1,122 @@
+{
+    "project": {
+        "analysis_id": "CA-ANA-CVD1-550T-0752",
+        "project_title": "CVD 1\u00aa, LAN\u00c7AMENTO E PULL-IN 2\u00aa UEH 7-JUB-62D-ESS FPSO MARIA QUIT\u00c9RIA ",
+        "technical_report_tag": "-",
+        "technical_report_rev": "-"
+    },
+    "analysis": {
+        "analysis_type": "CVD1a",
+        "DPM": 35.0,
+        "limiting_Hs": 3.0,
+        "vessel_buoys": "PLSV 550t",
+        "vessel_to_issue_report": "PLSV 550t",
+        "water_depth": 1345.0
+    },
+    "line": {
+        "document_tag": "FDT-1313",
+        "document_rev": "3.0",
+        "type": "UEH",
+        "manufacturer": "Prysmian",
+        "internal_diameter": null,
+        "outside_diameter": 0.125,
+        "weight_in_air_empty": 28.76,
+        "weight_in_air_full": null,
+        "weight_in_water_empty": 16.18,
+        "weight_in_water_full": null,
+        "bending_stiffness": 7.8,
+        "axial_stiffness": 331130.0,
+        "content_density": null,
+        "installation_condition": "full of hydraulic fluid"
+    },
+    "bending_restrictor": {
+        "document_tag": "9614-RC-00",
+        "document_rev": "6.0",
+        "outside_diameter": 0.314,
+        "weight_in_air": 378.6,
+        "weight_in_water": 315.2,
+        "total_free_length": 2.92,
+        "locking_bending_radius": 3.63,
+        "dry_annulus_bending_moment_at_locking_bending_radius": 2.1487603305785123,
+        "flooded_annulus_bending_moment_at_locking_bending_radius": 2.1487603305785123
+    },
+    "end_fitting": {
+        "document_tag": "10198-FF-00",
+        "document_rev": "0.0",
+        "weight_in_air": 376.6,
+        "weight_in_water": 316.256,
+        "length": 0.72,
+        "outside_diameter": 0.42
+    },
+    "adapter": {
+        "document_tag": "10262-FP-00",
+        "document_rev": "0.0",
+        "weight_in_air": 452.0,
+        "weight_in_water": 377.0,
+        "length": 1.2,
+        "outside_diameter": 0.42
+    },
+    "VCM": {
+        "document_tag": "SK-130684-25",
+        "document_rev": "8.0",
+        "alpha": 45.0,
+        "seabed_profile_type": "0, 4, 8, 12m from flange",
+        "A0": 3907.0,
+        "A45": 3867.0,
+        "A810": 3957.0,
+        "A12": 4237.0,
+        "B": 568.0,
+        "C": 566.0,
+        "D": 611.0,
+        "E": 776.0,
+        "F": 1462.0,
+        "G": 871.0,
+        "H": null,
+        "weight_in_water": 3418.0,
+        "weight_in_air": 3929.0
+    },
+    "bending_stiffness": null,
+    "validation_criteria": {
+        "max_vcm_rotation_2_angle": 0.5,
+        "max_vcm_flange_tension_force": null,
+        "max_vcm_flange_shear_force": null,
+        "max_vcm_flange_bending_moment": null,
+        "line_minimum_bending_radius": 2.5,
+        "min_line_vertical_seabed_clearance": 0.5,
+        "max_bending_restrictor_bending_moment": 10.0,
+        "max_bending_restrictor_bending_moment_percentage": 0.8,
+        "max_bending_restrictor_shear_force": 300.0,
+        "bending_restrictor_end_position": 4.84,
+        "min_distance_between_buoy_positions": 3,
+        "max_number_of_buoys_per_position": 2,
+        "max_buoys_submerged_mass_per_position": 2000,
+        "min_distance_between_buoys_and_vcm_flange": 3,
+        "min_distance_between_buoys_and_br_end": 0.1,
+        "max_deadweights_mass_per_position": 0.24,
+        "min_distance_between_deadweight_positions": 0.5,
+        "min_distance_between_deadweights_and_vcm_flange": 3,
+        "min_distance_between_deadweights_and_br_end": 0.1,
+        "expected_distance_between_humpback_slings": 3,
+        "min_distance_between_humpback_and_br_end": 0.2
+    },
+    "available_buoys": [
+        {
+            "submerged_mass": 114,
+            "max_per_position": 3
+        },
+        {
+            "submerged_mass": 754,
+            "max_per_position": 2
+        },
+        {
+            "submerged_mass": 1154,
+            "max_per_position": 2
+        }
+    ],
+    "available_deadweights": [
+        {
+            "mass": 0.12,
+            "max_per_position": 3
+        }
+    ]
+}
