@@ -21,7 +21,7 @@ def get_fitness_function(
     dvc_model: DVCModel,
 ):
     def fitness_function(
-        ga_instance: GA,
+        ga: GA,
         individuals: List[Individual],
         individual_indices: List[int],
     ) -> List[Fitness]:
@@ -57,7 +57,8 @@ def get_fitness_function(
         ) as executor:
             futures_to_fitness = {
                 executor.submit(
-                    calculate_results_fitness, DVCModel(filepath=model_path)
+                    fn=calculate_results_fitness,
+                    dvc_model=DVCModel(filepath=model_path),
                 ): model_path
                 for model_path in model_paths
             }
@@ -84,7 +85,10 @@ def _get_testing_fitness(individuals: List[Individual]) -> List[Fitness]:
     for individual in individuals:
         config = get_individual_as_configuration(individual)
         fitnesses.append(
-            (calculate_config_fitness(config), randint(-1000, -50))
+            (
+                calculate_config_fitness(config),
+                randint(-1000, -50),
+            )
         )
 
     return fitnesses

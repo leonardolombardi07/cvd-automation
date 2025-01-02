@@ -1,11 +1,21 @@
 # External imports
 import OrcFxAPI  # type: ignore
-from typing import TypedDict, List, Optional, cast, Union, Literal
+from typing import (
+    TypedDict,
+    List,
+    Optional,
+    cast,
+    Union,
+    Literal,
+)
 from enum import Enum
 import logging
 
 # Internal imports
-from ...shared_types import AnalysisType, SeabedProfileType
+from ...shared_types import (
+    AnalysisType,
+    SeabedProfileType,
+)
 from ...utils import (
     adjust_length,
     adjust_seabed,
@@ -77,25 +87,31 @@ class SearchBounds(TypedDict):
 class ConvergedIterationResult(TypedDict):
     """Type definition for a converged iteration result"""
 
+    converged: Literal[True]
     length: float
     angle: float
     clearance: float
-    converged: Literal[True]
 
 
 class NotConvergedIterationResult(TypedDict):
     """Type definition for a non-converged iteration result"""
 
+    converged: Literal[False]
     length: float
     clearance: Optional[float]
     angle: Optional[float]
-    converged: Literal[False]
 
 
-IterationResult = Union[ConvergedIterationResult, NotConvergedIterationResult]
+IterationResult = Union[
+    ConvergedIterationResult,
+    NotConvergedIterationResult,
+]
 
 VerticalizationResultStatus = Literal[
-    'success', 'needs_dredging', 'max_iterations_reached', 'unknown_error'
+    'success',
+    'needs_dredging',
+    'max_iterations_reached',
+    'unknown_error',
 ]
 
 
@@ -166,7 +182,7 @@ def calculate_statics_until_vcm_verticalization(
                 'iterations': iterations,
             }
 
-        if _is_valid_iteration(result=result, bounds=bounds):
+        if _is_valid_result(result=result, bounds=bounds):
             logger.info(
                 f'Verticalization search converged at length {current_length:.2f}m: '
                 f'angle={result["angle"]:.2f} deg, clearance={result["clearance"]:.2f}m'
@@ -188,8 +204,11 @@ def calculate_statics_until_vcm_verticalization(
 
         logger.debug('Iteration is not valid.')
 
-        # Update direction based on VCM angle
-        if result['converged'] and result['angle'] is not None:
+        if result['converged']:
+            # Update direction based on VCM angle
+
+            result = cast(ConvergedIterationResult, result)
+
             if result['angle'] > bounds['max_angle']:
                 new_direction = SearchDirection.INCREASING
 
@@ -207,22 +226,22 @@ def calculate_statics_until_vcm_verticalization(
                 )
                 current_direction = new_direction
 
-        # Get previous converged iteration if available
-        previous = next(
-            (it for it in reversed(iterations[:-1]) if it['converged']), None
+        # Get prev_result converged iteration if available
+        prev_result = next(
+            (it for it in reversed(iterations[:-1]) if it['converged']),
+            None,
         )
 
         # Determine next length to try
-        if (
-            previous
-            and previous['converged']
-            and result['converged']
-            and previous['angle'] is not None
-            and result['angle'] is not None
-        ):
-            if previous['angle'] * result['angle'] < 0:  # Sign change detected
+        if (prev_result and prev_result['converged']) and result['converged']:
+            prev_result = cast(ConvergedIterationResult, prev_result)
+            result = cast(ConvergedIterationResult, result)
+
+            if (
+                prev_result['angle'] * result['angle'] < 0
+            ):  # Sign change detected
                 # Switch to bisection-like approach
-                new_length = (previous['length'] + result['length']) / 2
+                new_length = (prev_result['length'] + result['length']) / 2
 
                 if abs(new_length - current_length) < MIN_LENGTH_ADJUSTMENT:
                     # If adjustment would be too small, make minimum adjustment
@@ -234,7 +253,7 @@ def calculate_statics_until_vcm_verticalization(
             else:
                 new_length = _estimate_next_length(
                     current=result,
-                    previous=previous,
+                    prev=prev_result,
                     direction=current_direction,
                     bounds=bounds,
                 )
@@ -242,14 +261,15 @@ def calculate_statics_until_vcm_verticalization(
         else:
             new_length = _estimate_next_length(
                 current=result,
-                previous=previous,
+                prev=prev_result,
                 direction=current_direction,
                 bounds=bounds,
             )
 
         # Ensure we stay within bounds
         current_length = max(
-            min(new_length, bounds['max_length']), bounds['min_length']
+            bounds['min_length'],
+            min(new_length, bounds['max_length']),
         )
 
     logger.debug(f'Maximum number of iterations reached ({MAX_ITERATIONS})')
@@ -259,17 +279,18 @@ def calculate_statics_until_vcm_verticalization(
     }
 
 
-def _is_valid_iteration(result: IterationResult, bounds: SearchBounds) -> bool:
+def _is_valid_result(
+    result: IterationResult,
+    bounds: SearchBounds,
+) -> bool:
     """
     Check if an result result meets all constraints.
     """
 
-    if (
-        not result['converged']
-        or result['angle'] is None
-        or result['clearance'] is None
-    ):
+    if not result['converged']:
         return False
+
+    result = cast(ConvergedIterationResult, result)
 
     return (
         bounds['min_angle'] <= result['angle'] <= bounds['max_angle']
@@ -277,17 +298,18 @@ def _is_valid_iteration(result: IterationResult, bounds: SearchBounds) -> bool:
     )
 
 
-def _needs_dredging(result: IterationResult, bounds: SearchBounds) -> bool:
+def _needs_dredging(
+    result: IterationResult,
+    bounds: SearchBounds,
+) -> bool:
     """
     Check if the current state indicates dredging is needed.
     """
 
-    if (
-        not result['converged']
-        or result['angle'] is None
-        or result['clearance'] is None
-    ):
+    if not result['converged']:
         return False
+
+    result = cast(ConvergedIterationResult, result)
 
     return (
         result['angle'] > bounds['max_angle']
@@ -297,22 +319,22 @@ def _needs_dredging(result: IterationResult, bounds: SearchBounds) -> bool:
 
 def _estimate_next_length(
     current: IterationResult,
-    previous: Optional[IterationResult],
+    prev: Union[IterationResult, None],
     direction: SearchDirection,
     bounds: SearchBounds,
 ) -> float:
     """
-    Estimate the next length to try based on current and previous results.
+    Estimate the next length to try based on current and prev results.
     """
 
     # Check for consecutive negative seabed clearances
     if (
-        previous
-        and previous['converged']
+        prev
+        and prev['converged']
         and current['converged']
-        and previous['clearance'] is not None
+        and prev['clearance'] is not None
         and current['clearance'] is not None
-        and previous['clearance'] < 0
+        and prev['clearance'] < 0
         and current['clearance'] < 0
     ):
         # Increase adjustment but maintain decreasing direction
@@ -322,20 +344,16 @@ def _estimate_next_length(
         # If current iteration didn't converge, make a conservative adjustment
         return current['length'] + direction.value * MIN_LENGTH_ADJUSTMENT
 
-    if (
-        previous is None
-        or not previous['converged']
-        or previous['angle'] is None
-    ):
-        # Without valid previous result, use basic adjustment
+    if prev is None or not prev['converged'] or prev['angle'] is None:
+        # Without valid prev result, use basic adjustment
         adjustment = MIN_LENGTH_ADJUSTMENT
         if abs(current['angle']) > 2.0:
             adjustment = MIN_LENGTH_ADJUSTMENT * 2
         return current['length'] + direction.value * adjustment
 
     # Calculate rate of angle change with respect to length
-    angle_derivative = (current['angle'] - previous['angle']) / (
-        current['length'] - previous['length']
+    angle_derivative = (current['angle'] - prev['angle']) / (
+        current['length'] - prev['length']
     )
 
     if abs(angle_derivative) < 1e-6:
@@ -349,11 +367,15 @@ def _estimate_next_length(
 
     # Limit the adjustment to reasonable bounds
     max_adjustment = MIN_LENGTH_ADJUSTMENT * 5
-    length_change = max(min(length_change, max_adjustment), -max_adjustment)
+    length_change = max(
+        min(length_change, max_adjustment),
+        -max_adjustment,
+    )
 
     # Always apply the direction to maintain consistent search direction
     if length_change > 0 and direction == SearchDirection.DECREASING:
         length_change = -length_change
+
     elif length_change < 0 and direction == SearchDirection.INCREASING:
         length_change = -length_change
 
@@ -387,10 +409,10 @@ def _run_iteration(
         angle = get_vcm_rotation_2(model=model)
 
         iteration: ConvergedIterationResult = {
+            'converged': True,
             'length': length,
             'angle': angle,
             'clearance': clearance,
-            'converged': True,
         }
         logger.info(
             f'Iteration converged at length {length}m: angle={angle:.2f} deg, clearance={clearance:.2f}m'
@@ -401,10 +423,10 @@ def _run_iteration(
     except Exception as e:
         logger.error(f'Iteration failed at length {length}m: {str(e)}')
         return {
+            'converged': False,
             'length': length,
             'angle': None,
             'clearance': None,
-            'converged': False,
         }
 
 

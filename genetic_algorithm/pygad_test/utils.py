@@ -1,3 +1,6 @@
+# External imports
+from typing import Tuple
+
 # Internal imports
 from DVCModel import Configuration
 from .constants import (
@@ -48,3 +51,44 @@ def get_individual_as_configuration(ind: Individual) -> Configuration:
         'buoys': filtered_buoys,  # type: ignore - we are currently not using double grab
         'deadweights': filtered_deadweights,
     }
+
+
+def get_configuration_as_individual(
+    configuration: Configuration,
+) -> Individual:
+    buoys = configuration['buoys']
+    deadweights = configuration['deadweights']
+
+    def _safe_get_buoy(index: int) -> Tuple[int, float]:
+        try:
+            buoy = buoys[index]
+            position, submerged_mass = buoy[0], buoy[1]
+
+            if type(position) is not int:
+                raise TypeError(f'Invalid position type: {type(position)}')
+
+            position_as_int = position
+            return position_as_int, submerged_mass
+
+        except IndexError:
+            return (NON_EXISTENT_POSITION, NON_EXISTENT_BUOY_SUBMERGED_MASS)
+
+    def _safe_get_deadweight(index: int) -> Tuple[int, float]:
+        try:
+            return deadweights[index]
+
+        except IndexError:
+            return (NON_EXISTENT_POSITION, NON_EXISTENT_DEADWEIGHT_MASS)
+
+    return (
+        # Buoy 1
+        *_safe_get_buoy(0),
+        # Buoy 2
+        *_safe_get_buoy(1),
+        # Buoy 3
+        *_safe_get_buoy(2),
+        # Deadweight 1
+        *_safe_get_deadweight(0),
+        # Deadweight 2
+        *_safe_get_deadweight(1),
+    )

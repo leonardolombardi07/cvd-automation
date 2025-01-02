@@ -7,26 +7,38 @@ import logging
 # Internal imports
 from ...utils import get_line, get_vcm
 
-# Constants
-
-SECONDS_TO_FALLBACK_TO_QUICK = 5
-'''After this time, the line StaticsStep1 will be set to "Quick"'''
-
-SECONDS_TO_ABORT_QUICK = 140
-"""After this time, the simulation will be aborted"""
-
-X_TO_MOVE_VCM_ON_QUICK_STATICS = 50  # m
-Z_AMOUNT_TO_MOVE_VCM_ON_QUICK_STATICS = -50  # m
-"""Amount to move the VCM on the X and Z axis when falling back to "Quick" statics.
-This greatly diminishes the time to converge the statics"""
-
 
 logger = logging.getLogger(name=__name__)
 
 
 def try_to_calculate_statics_until_convergence(
     model: OrcFxAPI.Model,
+    seconds_to_fallback_to_quick: int = 5,
+    seconds_to_abort_quick: int = 140,
+    x_to_move_vcm_on_quick_statics: int = 50,
+    z_below_seabed_amount_to_move_vcm_on_quick_statics: int = -50,
 ) -> None:
+    """Calculates statics until convergence, falling back to "Quick" and isolating the
+    VCM if it does not converge.
+    Default parameters are based on experience and should be adjusted if necessary.
+
+    --- Parameters ---
+    model
+        The model that is being simulated
+
+    seconds_to_fallback_to_quick
+        After this time, the line StaticsStep1 will be set to "Quick"
+
+    seconds_to_abort_quick
+        After this time, the simulation will be aborted if it does not converge
+
+    x_to_move_vcm_on_quick_statics
+        Amount to move the VCM on the X axis when falling back to "Quick" statics
+
+    z_below_seabed_amount_to_move_vcm_on_quick_statics
+        Amount to move the VCM below the seabed when falling back to "Quick" statics
+    """
+
     logger.debug('Trying to calculate statics until convergence...')
 
     line = get_line(model=model)
@@ -34,10 +46,10 @@ def try_to_calculate_statics_until_convergence(
     try:
         logger.debug(
             f"""Calculating statics with "{line.StaticsStep1}" StaticsStep1 
-                    (will fallback to "Quick" after {SECONDS_TO_FALLBACK_TO_QUICK}s if it does not converge)..."""
+                    (will fallback to "Quick" after {seconds_to_fallback_to_quick}s if it does not converge)..."""
         )
         model.staticsProgressHandler = _create_timeout_progress_handler(
-            timeout=SECONDS_TO_FALLBACK_TO_QUICK
+            timeout=seconds_to_fallback_to_quick,
         )
         smart_calculate_statics(model=model)
 
@@ -45,35 +57,45 @@ def try_to_calculate_statics_until_convergence(
         Exception
     ) as exception:  # Simulation cancelled by model.staticsProgressHandler
         logger.debug(
-            f'Could not converge after {SECONDS_TO_FALLBACK_TO_QUICK}s'
+            f'Could not converge after {seconds_to_fallback_to_quick}s'
         )
         logger.debug(exception)
 
         try:
+            logger.debug(f"""Setting line StaticsStep1 to "Quick", moving the VCM > \\/ 
+                        to ({x_to_move_vcm_on_quick_statics}, {z_below_seabed_amount_to_move_vcm_on_quick_statics} below seabed)m coordinates
+                        and calculating statics
+                        (will abort after {seconds_to_abort_quick}s if it does not converge)...""")
+
             model.staticsProgressHandler = _create_timeout_progress_handler(
-                timeout=SECONDS_TO_ABORT_QUICK
+                timeout=seconds_to_abort_quick,
             )
-            _fallback_to_quick_statics(model=model)
+
+            _fallback_to_quick_statics(
+                model=model,
+                x_to_move_vcm_on_quick_statics=x_to_move_vcm_on_quick_statics,
+                z_below_seabed_amount_to_move_vcm_on_quick_statics=z_below_seabed_amount_to_move_vcm_on_quick_statics,
+            )
 
         except (
             Exception
         ):  # Simulation cancelled by model.staticsProgressHandler
-            logger.error(f'Could not converge after {SECONDS_TO_ABORT_QUICK}s')
+            logger.error(f'Could not converge after {seconds_to_abort_quick}s')
             raise TimeoutError
-
-
-STATIC_PROGRESS_HANDLER_RETURN = {
-    'CANCEL_SIMULATION': True,  # This raises an exception
-    'CONTINUE_SIMULATION': False,
-}
 
 
 def _create_timeout_progress_handler(
     timeout: int,  # seconds
 ):
+    CANCEL_SIMULATION = True  # This raises an exception
+    CONTINUE_SIMULATION = False
+
     start_time = time.time()
 
-    def _statics_progress_handler(model: OrcFxAPI.Model, progress: str):
+    def _statics_progress_handler(
+        model: OrcFxAPI.Model,
+        progress: str,
+    ):
         """
 
         --- Parameters ---
@@ -87,28 +109,28 @@ def _create_timeout_progress_handler(
         now = time.time()
         elapsed_time = now - start_time
         if elapsed_time > timeout:
-            return STATIC_PROGRESS_HANDLER_RETURN['CANCEL_SIMULATION']
-
-        return STATIC_PROGRESS_HANDLER_RETURN['CONTINUE_SIMULATION']
+            return CANCEL_SIMULATION
+        else:
+            return CONTINUE_SIMULATION
 
     return _statics_progress_handler
 
 
-def _fallback_to_quick_statics(model: OrcFxAPI.Model):
+def _fallback_to_quick_statics(
+    model: OrcFxAPI.Model,
+    x_to_move_vcm_on_quick_statics: int,
+    z_below_seabed_amount_to_move_vcm_on_quick_statics: int,
+):
     line = get_line(model=model)
     vcm = get_vcm(model=model)
 
     z_to_move_vcm = (
         -1 * model.environment.WaterDepth
-        + Z_AMOUNT_TO_MOVE_VCM_ON_QUICK_STATICS
+        + z_below_seabed_amount_to_move_vcm_on_quick_statics
     )
-    logger.debug(f"""Setting line StaticsStep1 to "Quick", moving the VCM > \\/ 
-                        to ({X_TO_MOVE_VCM_ON_QUICK_STATICS}, {z_to_move_vcm})m coordinates
-                        and calculating statics
-                        (will abort after {SECONDS_TO_ABORT_QUICK}s if it does not converge)...""")
 
     line.StaticsStep1 = 'Quick'
-    vcm.InitialX = X_TO_MOVE_VCM_ON_QUICK_STATICS
+    vcm.InitialX = x_to_move_vcm_on_quick_statics
     vcm.InitialZ = z_to_move_vcm
     smart_calculate_statics(model=model)
 
