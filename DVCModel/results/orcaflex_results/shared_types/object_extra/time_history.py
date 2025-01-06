@@ -1,5 +1,5 @@
 # External imports
-from typing import TypedDict, Union, Tuple, Literal
+from typing import Union, Tuple, Literal
 from typing_extensions import TypedDict, NotRequired
 
 

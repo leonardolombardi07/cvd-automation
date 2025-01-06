@@ -1,7 +1,7 @@
 # External imports
 import os
 import json
-from typing import Literal
+from typing import List
 from pydantic import TypeAdapter
 
 # Internal imports
@@ -10,8 +10,7 @@ from DVCModel import Inputs
 
 DIR_PATH_OF_THIS_FILE = os.path.dirname(__file__)
 
-
-AnalysisId = Literal[
+ALL_ANALYSIS_IDS: List[str] = [
     '0361',
     '0393',
     '0425',
@@ -36,7 +35,7 @@ AnalysisId = Literal[
 ]
 
 
-def get_inputs(id: AnalysisId) -> Inputs:
+def get_inputs(id: str) -> Inputs:
     # Search .json that containts the id
     for filename in os.listdir(DIR_PATH_OF_THIS_FILE):
         if not filename.endswith('.json'):
@@ -55,3 +54,5 @@ def get_inputs(id: AnalysisId) -> Inputs:
 
 def _get_validated_inputs(inputs: Inputs) -> Inputs:
     return TypeAdapter(Inputs).validate_python(inputs)
+
+

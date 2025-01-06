@@ -162,8 +162,8 @@ class ValidationCriteria(TypedDict):
     """This could be inferred from the bending restrictor data, but it's better to have it here."""
 
     # Buoys
-    min_distance_between_buoy_positions: Number  # m
-    max_buoys_submerged_mass_per_position: Number  # Kgf
+    min_distance_between_buoy_positions: int  # m
+    max_buoys_submerged_mass_per_position: int  # Kgf
     min_distance_between_buoys_and_vcm_flange: int  # m
     min_distance_between_buoys_and_br_end: Number  # m
     max_number_of_buoys_per_position: int
@@ -171,7 +171,7 @@ class ValidationCriteria(TypedDict):
     # Deadweights
     min_distance_between_deadweight_positions: Number  # m
     max_deadweights_mass_per_position: Number  # kg
-    min_distance_between_deadweights_and_vcm_flange: Number  # m
+    min_distance_between_deadweights_and_vcm_flange: int  # m
     min_distance_between_deadweights_and_br_end: Number  # m
 
     # Humpback

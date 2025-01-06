@@ -58,6 +58,7 @@ class DVCModel:
                     )
 
             self._inputs = inputs
+
             self._model = create_base_model(
                 inputs=inputs,
             )

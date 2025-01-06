@@ -67,9 +67,10 @@ that can be applied to the fitness score."""
 
 
 def calculate_results_fitness(
-    dvc_model: DVCModel,
+    model_path: str,
 ) -> Number:
     fitness_sum = 0
+    dvc_model = DVCModel(filepath=model_path)
 
     def _calculate_load_contribution(
         result_type: ResultType,

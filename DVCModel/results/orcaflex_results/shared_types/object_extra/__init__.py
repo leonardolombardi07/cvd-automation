@@ -1,3 +1,5 @@
+# ruff: noqa: F403
+
 # External imports
 from typing import Union
 
@@ -5,5 +7,7 @@ from typing import Union
 from .range_graph import *
 from .time_history import *
 
+from .range_graph import RangeGraphObjectExtra
+from .time_history import TimeHistoryObjectExtra
 
 ObjectExtra = Union[RangeGraphObjectExtra, TimeHistoryObjectExtra]

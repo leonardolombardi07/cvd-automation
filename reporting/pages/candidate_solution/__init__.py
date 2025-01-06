@@ -3,7 +3,10 @@ from dash import html  # type: ignore
 
 # Internal imports
 from DVCModel import DVCModel
-from .config_graph import config_graph, get_config_figure  # type: ignore
+from .config_graph import (
+    config_graph,
+    get_config_figure as get_config_figure,
+)
 from .validations_table import validations_table
 from .config_table import config_table
 

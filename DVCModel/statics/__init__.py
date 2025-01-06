@@ -9,7 +9,9 @@ from .adjust_model import adjust_model
 from .convergence import try_to_calculate_statics_until_convergence
 from .vcm_verticalization import (
     calculate_statics_until_vcm_verticalization,
-    VerticalizationResult,  # type: ignore (reexport)
+    VerticalizationResult as VerticalizationResult,
+    VerticalizationResultStatus as VerticalizationResultStatus,
+    ALL_VERTICALIZATION_RESULT_STATUS as ALL_VERTICALIZATION_RESULT_STATUS,
 )
 
 

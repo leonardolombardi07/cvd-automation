@@ -3,7 +3,7 @@ line-length = 80
 [format]
 quote-style = "single"
 docstring-code-format = true
-exclude = ["data/*.py", "typings/*.pyi"]
+exclude = ["typings/*.pyi"]
 
 [lint]
 exclude = ["data/*.py", "typings/*.pyi"]

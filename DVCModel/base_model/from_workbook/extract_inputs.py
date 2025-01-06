@@ -79,10 +79,10 @@ def extract_inputs_from_workbook(
         def _safe_get_adapter_od() -> float:
             try:
                 val = input_sht_v(f'{line_type}_Adap_OD')
-            except:  # Old spreadsheet
+            except Exception:  # Old spreadsheet
                 return end_fitting_od
 
-            if type(val) == float or type(val) == int:
+            if type(val) is float or type(val) is int:
                 return float(val)
 
             raise ValueError(f'Unexpected value for adapter OD: {val}')
@@ -341,7 +341,7 @@ def _safe_get_br_max_shear_force(input_sht: xw.Sheet):
     try:
         # New spreadsheet
         return sht_v(f'{line_type}_BR_AllowSF')
-    except:
+    except Exception:
         return sht_v('N30')
 
 

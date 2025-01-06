@@ -17,7 +17,7 @@ from DVCModel import (
 )
 from DVCModel.statics import try_to_calculate_statics_until_convergence
 from setup_logging import setup_logging
-from data.inputs import get_inputs, AnalysisId
+from data.inputs import get_inputs
 
 
 logger = multiprocessing.get_logger()
@@ -25,7 +25,7 @@ logger = multiprocessing.get_logger()
 OUTPUT_DIRPATH = r'C:\software\DVCModel\data\studies\CVD1\UEH\vcm_angle'
 
 
-LIST_OF_ANALYSIS_IDS: List[AnalysisId] = [
+LIST_OF_ANALYSIS_IDS: List[str] = [
     '0361',
     '0393',
     '0425',
@@ -132,7 +132,9 @@ def _main():
             with cf.ProcessPoolExecutor(max_workers=max_workers) as executor:
                 futures = [
                     executor.submit(
-                        process_single_config, config_path, json_filepath
+                        process_single_config,
+                        config_path,
+                        json_filepath,
                     )
                     for config_path in config_yml_paths
                 ]

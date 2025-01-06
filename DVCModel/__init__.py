@@ -1,4 +1,8 @@
-from .DVCModel import DVCModel  # type: ignore
+# ruff: noqa: F403
+
+from .DVCModel import (
+    DVCModel as DVCModel,
+)
 from .base_model import *
 from .configuration import *
 from .dynamics import *

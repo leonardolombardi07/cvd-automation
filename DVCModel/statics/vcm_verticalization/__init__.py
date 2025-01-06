@@ -114,6 +114,13 @@ VerticalizationResultStatus = Literal[
     'unknown_error',
 ]
 
+ALL_VERTICALIZATION_RESULT_STATUS: List[VerticalizationResultStatus] = [
+    'success',
+    'needs_dredging',
+    'max_iterations_reached',
+    'unknown_error',
+]
+
 
 class VerticalizationResult(TypedDict):
     """Type definition for the complete verticalization result"""
