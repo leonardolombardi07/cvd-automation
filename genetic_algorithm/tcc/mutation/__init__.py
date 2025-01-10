@@ -6,6 +6,7 @@ from copy import deepcopy
 # Internal imports
 from ..shared_types import (
     Population,
+    Offspring,
     Chromosome,
     Number,
 )
@@ -58,11 +59,11 @@ OperationName = Literal[
 
 
 def mutation(
-    offspring: Population,
+    offspring: Offspring,
     mutation_config: MutationConfig,
     mutation_probability: float,
     previous_populations: List[Population],
-) -> Population:
+) -> Offspring:
     """
     Main mutation function that applies mutation operators to a population.
 
@@ -82,7 +83,7 @@ def mutation(
     Returns:
         New population with mutated individuals
     """
-    mutated_offspring: Population = []
+    mutated_offspring: Offspring = []
 
     seen_configurations: Set[str] = set()
     last_population = previous_populations[-1] if previous_populations else []

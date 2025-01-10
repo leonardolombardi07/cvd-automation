@@ -1,0 +1,934 @@
+{
+    "0361": {
+        "config_2.yml": {
+            "length_to_angle": -0.7485419849937499,
+            "length_to_clearance": -0.8632224376767444
+        },
+        "config_3.yml": {
+            "length_to_angle": -0.7315694736070681,
+            "length_to_clearance": -0.8634192067050743
+        },
+        "config_1.yml": {
+            "length_to_angle": -0.7256460896243943,
+            "length_to_clearance": -0.8632187681769092
+        },
+        "config_4.yml": {
+            "length_to_angle": -0.7075046914485175,
+            "length_to_clearance": -0.8633784079336086
+        },
+        "config_5.yml": {
+            "length_to_angle": -0.7130918943805771,
+            "length_to_clearance": -0.86361916948162
+        },
+        "config_7.yml": {
+            "length_to_angle": -0.697373078726616,
+            "length_to_clearance": -0.8637563753648998
+        },
+        "config_6.yml": {
+            "length_to_angle": -0.6979518250721874,
+            "length_to_clearance": -0.8635021432278631
+        },
+        "config_8.yml": {
+            "length_to_angle": -0.6985120086835822,
+            "length_to_clearance": -0.8634319117712144
+        },
+        "config_11.yml": {
+            "length_to_angle": -0.6627656359296781,
+            "length_to_clearance": -0.8633298655165018
+        },
+        "config_12.yml": {
+            "length_to_angle": -0.6187230899512951,
+            "length_to_clearance": -0.8634105056112236
+        },
+        "config_9.yml": {
+            "length_to_angle": -0.698493012182664,
+            "length_to_clearance": -0.8637019971328347
+        },
+        "config_10.yml": {
+            "length_to_angle": -0.6985279373193279,
+            "length_to_clearance": -0.8632524629924814
+        },
+        "config_15.yml": {
+            "length_to_angle": -0.648221413586509,
+            "length_to_clearance": -0.8633648716863658
+        },
+        "config_14.yml": {
+            "length_to_angle": -0.679881026454662,
+            "length_to_clearance": -0.8633495780596012
+        },
+        "config_13.yml": {
+            "length_to_angle": -0.6355134278862434,
+            "length_to_clearance": -0.8634115214745586
+        },
+        "config_16.yml": {
+            "length_to_angle": -0.699154407233875,
+            "length_to_clearance": -0.8631342043921436
+        },
+        "config_18.yml": {
+            "length_to_angle": -0.6989852120128061,
+            "length_to_clearance": -0.8633369092375881
+        },
+        "config_17.yml": {
+            "length_to_angle": -0.6978206672447272,
+            "length_to_clearance": -0.8629998797162516
+        },
+        "config_19.yml": {
+            "length_to_angle": -0.7038610813851931,
+            "length_to_clearance": -0.8632904402014581
+        }
+    },
+    "0432": {
+        "config_4.yml": {
+            "length_to_angle": -0.7095080660501085,
+            "length_to_clearance": -0.8915879643178724
+        },
+        "config_1.yml": {
+            "length_to_angle": -0.722769099444067,
+            "length_to_clearance": -0.8913695181190535
+        },
+        "config_3.yml": {
+            "length_to_angle": -0.7250969906497284,
+            "length_to_clearance": -0.8916115948361188
+        },
+        "config_2.yml": {
+            "length_to_angle": 6.383711948753553e-07,
+            "length_to_clearance": -1.0007874572538382
+        },
+        "config_6.yml": {
+            "length_to_angle": -0.7055222140673986,
+            "length_to_clearance": -0.8917356268675634
+        },
+        "config_7.yml": {
+            "length_to_angle": -0.7052435833690583,
+            "length_to_clearance": -0.8920666463583375
+        },
+        "config_5.yml": {
+            "length_to_angle": -0.7114938743429703,
+            "length_to_clearance": -0.8919101397459169
+        },
+        "config_8.yml": {
+            "length_to_angle": -0.7057574446871306,
+            "length_to_clearance": -0.8914206160707876
+        },
+        "config_9.yml": {
+            "length_to_angle": -0.7057385506482293,
+            "length_to_clearance": -0.8915283900472436
+        },
+        "config_10.yml": {
+            "length_to_angle": -0.7058104344321943,
+            "length_to_clearance": -0.8914329609637024
+        },
+        "config_11.yml": {
+            "length_to_angle": -0.684841072909431,
+            "length_to_clearance": -0.8915061824941399
+        },
+        "config_12.yml": {
+            "length_to_angle": -0.6607135410026858,
+            "length_to_clearance": -0.8915653549942357
+        },
+        "config_13.yml": {
+            "length_to_angle": -0.6718503290142137,
+            "length_to_clearance": -0.8914465828778398
+        },
+        "config_14.yml": {
+            "length_to_angle": -0.6964882648086811,
+            "length_to_clearance": -0.8914455526007475
+        },
+        "config_15.yml": {
+            "length_to_angle": -0.680495096325104,
+            "length_to_clearance": -0.8898500607346747
+        },
+        "config_16.yml": {
+            "length_to_angle": -0.7064806878634349,
+            "length_to_clearance": -0.8913103325983953
+        },
+        "config_17.yml": {
+            "length_to_angle": -0.6988674762148708,
+            "length_to_clearance": -0.8811115064807533
+        },
+        "config_18.yml": {
+            "length_to_angle": -0.7063223726575082,
+            "length_to_clearance": -0.8915122383052287
+        },
+        "config_19.yml": {
+            "length_to_angle": -0.709672493206582,
+            "length_to_clearance": -0.8913234785310401
+        }
+    },
+    "0512": {
+        "config_4.yml": {
+            "length_to_angle": -1.2821938189638804,
+            "length_to_clearance": -0.42622113909919646
+        },
+        "config_2.yml": {
+            "length_to_angle": -1.3453436950685236,
+            "length_to_clearance": -0.4258154079477401
+        },
+        "config_1.yml": {
+            "length_to_angle": -1.3117353125782678,
+            "length_to_clearance": -0.42576609943616833
+        },
+        "config_3.yml": {
+            "length_to_angle": -1.3170340938521563,
+            "length_to_clearance": -0.42629981841806025
+        },
+        "config_5.yml": {
+            "length_to_angle": -1.2876222427279675,
+            "length_to_clearance": -0.42676082934102183
+        },
+        "config_7.yml": {
+            "length_to_angle": -1.2728312524185943,
+            "length_to_clearance": -0.42676522083475416
+        },
+        "config_6.yml": {
+            "length_to_angle": -1.2732247427909777,
+            "length_to_clearance": -0.4262077171738817
+        },
+        "config_8.yml": {
+            "length_to_angle": -1.2737385454236587,
+            "length_to_clearance": -0.4259587808440001
+        },
+        "config_9.yml": {
+            "length_to_angle": -1.2739157956747544,
+            "length_to_clearance": -0.4265047754081337
+        },
+        "config_11.yml": {
+            "length_to_angle": -1.2250349665682203,
+            "length_to_clearance": -0.4259565905335298
+        },
+        "config_10.yml": {
+            "length_to_angle": -1.2735649166755911,
+            "length_to_clearance": -0.4258481352339991
+        },
+        "config_12.yml": {
+            "length_to_angle": -1.1660068157575934,
+            "length_to_clearance": -0.42606622870361777
+        },
+        "config_13.yml": {
+            "length_to_angle": -1.1820185817684306,
+            "length_to_clearance": -0.4260651570037373
+        },
+        "config_16.yml": {
+            "length_to_angle": -1.2749614282233683,
+            "length_to_clearance": -0.4259538853249222
+        },
+        "config_14.yml": {
+            "length_to_angle": -1.246151436063068,
+            "length_to_clearance": -0.42595537555987845
+        },
+        "config_15.yml": {
+            "length_to_angle": -1.1863251916198607,
+            "length_to_clearance": -0.42606379731824917
+        },
+        "config_17.yml": {
+            "length_to_angle": -1.2313096716832614,
+            "length_to_clearance": -0.4260612120081729
+        },
+        "config_18.yml": {
+            "length_to_angle": -1.2736611660039985,
+            "length_to_clearance": -0.42595630055836686
+        },
+        "config_19.yml": {
+            "length_to_angle": -1.2778398089114653,
+            "length_to_clearance": -0.4260585972405549
+        }
+    },
+    "0523": {
+        "config_4.yml": {
+            "length_to_angle": -1.2466306271202998,
+            "length_to_clearance": -0.44928271310780776
+        },
+        "config_3.yml": {
+            "length_to_angle": -1.3105414679209422,
+            "length_to_clearance": -0.4494470556805885
+        },
+        "config_1.yml": {
+            "length_to_angle": -1.308568295488173,
+            "length_to_clearance": -0.44862128652894806
+        },
+        "config_2.yml": {
+            "length_to_angle": -1.364686376985396,
+            "length_to_clearance": -0.44880625630037907
+        },
+        "config_5.yml": {
+            "length_to_angle": -1.2506413419788525,
+            "length_to_clearance": -0.45012001372617805
+        },
+        "config_7.yml": {
+            "length_to_angle": -1.2341536018547314,
+            "length_to_clearance": -0.44981181426285305
+        },
+        "config_8.yml": {
+            "length_to_angle": -1.2366647031521851,
+            "length_to_clearance": -0.4489773294789455
+        },
+        "config_6.yml": {
+            "length_to_angle": -1.2354365859270784,
+            "length_to_clearance": -0.4490618695232967
+        },
+        "config_12.yml": {
+            "length_to_angle": -0.9827751605370288,
+            "length_to_clearance": -0.4486794524882463
+        },
+        "config_10.yml": {
+            "length_to_angle": -1.23660337741941,
+            "length_to_clearance": -0.4485713188331934
+        },
+        "config_9.yml": {
+            "length_to_angle": -1.2367249689683248,
+            "length_to_clearance": -0.4497200934989019
+        },
+        "config_11.yml": {
+            "length_to_angle": -1.1297413371063916,
+            "length_to_clearance": -0.448625486422469
+        },
+        "config_13.yml": {
+            "length_to_angle": -1.0154573640836646,
+            "length_to_clearance": -0.4486792091424523
+        },
+        "config_14.yml": {
+            "length_to_angle": -1.1749117389064865,
+            "length_to_clearance": -0.4486254071704199
+        },
+        "config_16.yml": {
+            "length_to_angle": -1.2387846591523666,
+            "length_to_clearance": -0.4486246237817181
+        },
+        "config_15.yml": {
+            "length_to_angle": -1.0296742503069933,
+            "length_to_clearance": -0.44867757554511034
+        },
+        "config_17.yml": {
+            "length_to_angle": -1.1193306887757275,
+            "length_to_clearance": -0.4486755319397371
+        },
+        "config_18.yml": {
+            "length_to_angle": -1.2383820743698262,
+            "length_to_clearance": -0.4487242956181046
+        },
+        "config_19.yml": {
+            "length_to_angle": -1.206533905815508,
+            "length_to_clearance": -0.44866850420565596
+        }
+    },
+    "0529": {
+        "config_1.yml": {
+            "length_to_angle": -1.308754750379152,
+            "length_to_clearance": -0.4485649415607601
+        },
+        "config_3.yml": {
+            "length_to_angle": -1.3107817655124039,
+            "length_to_clearance": -0.4493840520257164
+        },
+        "config_4.yml": {
+            "length_to_angle": -1.2473654047846923,
+            "length_to_clearance": -0.4492208076887167
+        },
+        "config_2.yml": {
+            "length_to_angle": -1.3645228839615333,
+            "length_to_clearance": -0.44874754456621097
+        },
+        "config_5.yml": {
+            "length_to_angle": -1.2513798622677499,
+            "length_to_clearance": -0.4500504411187977
+        },
+        "config_7.yml": {
+            "length_to_angle": -1.2350910704778968,
+            "length_to_clearance": -0.4497358079030135
+        },
+        "config_6.yml": {
+            "length_to_angle": -1.2363330945256954,
+            "length_to_clearance": -0.4489919255588955
+        },
+        "config_8.yml": {
+            "length_to_angle": -1.3711387173907454,
+            "length_to_clearance": -0.4987818812824054
+        },
+        "config_9.yml": {
+            "length_to_angle": -1.2376250525647616,
+            "length_to_clearance": -0.4496443333242524
+        },
+        "config_10.yml": {
+            "length_to_angle": -1.2375007189776701,
+            "length_to_clearance": -0.4485131412817878
+        },
+        "config_11.yml": {
+            "length_to_angle": -1.1323983926388064,
+            "length_to_clearance": -0.44856587451390456
+        },
+        "config_12.yml": {
+            "length_to_angle": -0.9885284564910884,
+            "length_to_clearance": -0.4486183757833579
+        },
+        "config_13.yml": {
+            "length_to_angle": -1.0230909913637087,
+            "length_to_clearance": -0.44861818700157163
+        },
+        "config_14.yml": {
+            "length_to_angle": -1.1792369666190885,
+            "length_to_clearance": -0.4485657976314243
+        },
+        "config_15.yml": {
+            "length_to_angle": -1.038661450964369,
+            "length_to_clearance": -0.44861651186166746
+        },
+        "config_16.yml": {
+            "length_to_angle": -1.2434606881554529,
+            "length_to_clearance": -0.4485648717142074
+        },
+        "config_18.yml": {
+            "length_to_angle": -1.238721610908434,
+            "length_to_clearance": -0.4486748253561809
+        },
+        "config_17.yml": {
+            "length_to_angle": -1.1308956780618566,
+            "length_to_clearance": -0.4486143055571401
+        },
+        "config_19.yml": {
+            "length_to_angle": -1.3494204475290947,
+            "length_to_clearance": -0.4988375160730177
+        }
+    },
+    "0553": {
+        "config_4.yml": {
+            "length_to_angle": -1.2473653132437243,
+            "length_to_clearance": -0.44922080681215315
+        },
+        "config_2.yml": {
+            "length_to_angle": -1.364522669647799,
+            "length_to_clearance": -0.44874754228432545
+        },
+        "config_1.yml": {
+            "length_to_angle": -1.3087547905278616,
+            "length_to_clearance": -0.4485649418312524
+        },
+        "config_3.yml": {
+            "length_to_angle": -1.3107815872332202,
+            "length_to_clearance": -0.44938405054628566
+        },
+        "config_5.yml": {
+            "length_to_angle": -1.2513798761835329,
+            "length_to_clearance": -0.450050441580214
+        },
+        "config_7.yml": {
+            "length_to_angle": -1.2350913361524614,
+            "length_to_clearance": -0.44973580716648714
+        },
+        "config_6.yml": {
+            "length_to_angle": -1.2363330712163672,
+            "length_to_clearance": -0.4489919252928003
+        },
+        "config_8.yml": {
+            "length_to_angle": -1.237563493866595,
+            "length_to_clearance": -0.448906223046121
+        },
+        "config_10.yml": {
+            "length_to_angle": -1.2375006673824454,
+            "length_to_clearance": -0.4485131394422023
+        },
+        "config_12.yml": {
+            "length_to_angle": -0.98852845170077,
+            "length_to_clearance": -0.44861837419101824
+        },
+        "config_11.yml": {
+            "length_to_angle": -1.1323982522182188,
+            "length_to_clearance": -0.44856586895182116
+        },
+        "config_9.yml": {
+            "length_to_angle": -1.2376252171643904,
+            "length_to_clearance": -0.4496443332366593
+        },
+        "config_14.yml": {
+            "length_to_angle": -1.179236637991567,
+            "length_to_clearance": -0.448565790244707
+        },
+        "config_13.yml": {
+            "length_to_angle": -1.0230909945093234,
+            "length_to_clearance": -0.44861818760195427
+        },
+        "config_15.yml": {
+            "length_to_angle": -1.0386613084872525,
+            "length_to_clearance": -0.4486165117803683
+        },
+        "config_16.yml": {
+            "length_to_angle": -1.2434606494620593,
+            "length_to_clearance": -0.4485648722911171
+        },
+        "config_19.yml": {
+            "length_to_angle": -1.2193052290191704,
+            "length_to_clearance": -0.44861009012597175
+        },
+        "config_17.yml": {
+            "length_to_angle": -1.1308967991831251,
+            "length_to_clearance": -0.4486143054046494
+        },
+        "config_18.yml": {
+            "length_to_angle": -1.2387216026962304,
+            "length_to_clearance": -0.448674825159631
+        }
+    },
+    "0563": {
+        "config_2.yml": {
+            "length_to_angle": -0.6612050117160954,
+            "length_to_clearance": -0.9096720335415894
+        },
+        "config_4.yml": {
+            "length_to_angle": -0.6434568847834126,
+            "length_to_clearance": -0.9099197301790735
+        },
+        "config_3.yml": {
+            "length_to_angle": -0.1795721930273775,
+            "length_to_clearance": -0.9623481138353487
+        },
+        "config_1.yml": {
+            "length_to_angle": -0.6517102640838728,
+            "length_to_clearance": -0.9096537460135425
+        },
+        "config_5.yml": {
+            "length_to_angle": -0.1795900799844994,
+            "length_to_clearance": -0.9623357732000661
+        },
+        "config_7.yml": {
+            "length_to_angle": -0.6380583136686301,
+            "length_to_clearance": -0.9099568592061168
+        },
+        "config_6.yml": {
+            "length_to_angle": -0.6389751550259893,
+            "length_to_clearance": -0.9098136684873707
+        },
+        "config_8.yml": {
+            "length_to_angle": -0.6393241854263421,
+            "length_to_clearance": -0.9096587319564702
+        },
+        "config_9.yml": {
+            "length_to_angle": -0.6386409730975612,
+            "length_to_clearance": -0.9096382239887184
+        },
+        "config_11.yml": {
+            "length_to_angle": -0.6266144733635568,
+            "length_to_clearance": -0.9096400782221825
+        },
+        "config_10.yml": {
+            "length_to_angle": -0.6405323284471731,
+            "length_to_clearance": -0.9096499260721351
+        },
+        "config_12.yml": {
+            "length_to_angle": -0.6109148088332306,
+            "length_to_clearance": -0.9096284029196481
+        },
+        "config_13.yml": {
+            "length_to_angle": -0.6189762825681954,
+            "length_to_clearance": -0.9085117225957087
+        },
+        "config_15.yml": {
+            "length_to_angle": -0.6135045054091737,
+            "length_to_clearance": -0.9029475286462044
+        },
+        "config_14.yml": {
+            "length_to_angle": -0.635788277842348,
+            "length_to_clearance": -0.9092425403157149
+        },
+        "config_16.yml": {
+            "length_to_angle": -0.6425422588188597,
+            "length_to_clearance": -0.9088739619183454
+        },
+        "config_17.yml": {
+            "length_to_angle": -0.6212270463815948,
+            "length_to_clearance": -0.9028737108553903
+        },
+        "config_18.yml": {
+            "length_to_angle": -0.6432872388292504,
+            "length_to_clearance": -0.9095053105014717
+        },
+        "config_19.yml": {
+            "length_to_angle": -0.6362255735167347,
+            "length_to_clearance": -0.9055114434202365
+        }
+    },
+    "0614": {
+        "config_3.yml": {
+            "length_to_angle": -1.2734448001976826,
+            "length_to_clearance": -0.4456494290667555
+        },
+        "config_4.yml": {
+            "length_to_angle": -1.214751557827803,
+            "length_to_clearance": -0.44557763644828535
+        },
+        "config_1.yml": {
+            "length_to_angle": -1.2709590100024182,
+            "length_to_clearance": -0.4450622394910639
+        },
+        "config_2.yml": {
+            "length_to_angle": -1.322697024900312,
+            "length_to_clearance": -0.44515009127768473
+        },
+        "config_7.yml": {
+            "length_to_angle": -1.2038776005299319,
+            "length_to_clearance": -0.44580353504860054
+        },
+        "config_5.yml": {
+            "length_to_angle": -1.2188256294341788,
+            "length_to_clearance": -0.446167432363403
+        },
+        "config_6.yml": {
+            "length_to_angle": -1.2050313109762343,
+            "length_to_clearance": -0.44528548380724203
+        },
+        "config_8.yml": {
+            "length_to_angle": -1.2062486284713612,
+            "length_to_clearance": -0.4452060301590231
+        },
+        "config_9.yml": {
+            "length_to_angle": -1.2063138838342238,
+            "length_to_clearance": -0.44572691522284086
+        },
+        "config_12.yml": {
+            "length_to_angle": -0.9934122855237657,
+            "length_to_clearance": -0.44527154400316343
+        },
+        "config_11.yml": {
+            "length_to_angle": -1.114736504191094,
+            "length_to_clearance": -0.4451612445432216
+        },
+        "config_10.yml": {
+            "length_to_angle": -1.2061807269949694,
+            "length_to_clearance": -0.44505092847739236
+        },
+        "config_13.yml": {
+            "length_to_angle": -1.034834797625377,
+            "length_to_clearance": -0.4452713231258105
+        },
+        "config_14.yml": {
+            "length_to_angle": -1.1661327815361502,
+            "length_to_clearance": -0.4451607859073158
+        },
+        "config_15.yml": {
+            "length_to_angle": -1.0510738076624417,
+            "length_to_clearance": -0.44527054254326454
+        },
+        "config_16.yml": {
+            "length_to_angle": -1.209777663123647,
+            "length_to_clearance": -0.4451597068174285
+        },
+        "config_17.yml": {
+            "length_to_angle": -1.1462299328984453,
+            "length_to_clearance": -0.44526810180949816
+        },
+        "config_18.yml": {
+            "length_to_angle": -1.206391904873463,
+            "length_to_clearance": -0.4452502406429572
+        },
+        "config_19.yml": {
+            "length_to_angle": -1.2283709058141976,
+            "length_to_clearance": -0.4452655298143425
+        }
+    },
+    "0662": {
+        "config_1.yml": {
+            "length_to_angle": -2.052572449217444,
+            "length_to_clearance": -0.4219838644823164
+        },
+        "config_4.yml": {
+            "length_to_angle": -2.0425734399457265,
+            "length_to_clearance": -0.421310979783445
+        },
+        "config_2.yml": {
+            "length_to_angle": -2.0589126137913847,
+            "length_to_clearance": -0.4224341365032789
+        },
+        "config_5.yml": {
+            "length_to_angle": -0.4884625737745988,
+            "length_to_clearance": -0.9816593351363649
+        },
+        "config_8.yml": {
+            "length_to_angle": -2.043525392452662,
+            "length_to_clearance": -0.4213154703707993
+        },
+        "config_6.yml": {
+            "length_to_angle": -2.0435666330983993,
+            "length_to_clearance": -0.42131539424634806
+        },
+        "config_7.yml": {
+            "length_to_angle": -2.0436031766869163,
+            "length_to_clearance": -0.4221064014168937
+        },
+        "config_9.yml": {
+            "length_to_angle": -2.0435205697567533,
+            "length_to_clearance": -0.4221136070243327
+        },
+        "config_12.yml": {
+            "length_to_angle": -1.8243454770625376,
+            "length_to_clearance": -0.42086153566218015
+        },
+        "config_11.yml": {
+            "length_to_angle": -2.01298556307392,
+            "length_to_clearance": -0.420744632679503
+        },
+        "config_10.yml": {
+            "length_to_angle": -2.043528525060689,
+            "length_to_clearance": -0.4214210349807613
+        },
+        "config_13.yml": {
+            "length_to_angle": -2.1062369844820634,
+            "length_to_clearance": -0.4675595843330679
+        },
+        "config_14.yml": {
+            "length_to_angle": -2.061074938976828,
+            "length_to_clearance": -0.4207440242623725
+        },
+        "config_16.yml": {
+            "length_to_angle": -2.0439511049879293,
+            "length_to_clearance": -0.4217218732685426
+        },
+        "config_15.yml": {
+            "length_to_angle": NaN,
+            "length_to_clearance": NaN
+        },
+        "config_17.yml": {
+            "length_to_angle": NaN,
+            "length_to_clearance": NaN
+        },
+        "config_18.yml": {
+            "length_to_angle": -2.0427626443629427,
+            "length_to_clearance": -0.4215471832984158
+        },
+        "config_19.yml": {
+            "length_to_angle": NaN,
+            "length_to_clearance": NaN
+        }
+    },
+    "0679": {
+        "config_2.yml": {
+            "length_to_angle": -2.9052101449061474,
+            "length_to_clearance": -0.14303878119673993
+        },
+        "config_1.yml": {
+            "length_to_angle": -2.908914746785781,
+            "length_to_clearance": -0.14236834897946204
+        },
+        "config_4.yml": {
+            "length_to_angle": -2.894861561652355,
+            "length_to_clearance": -0.141352442546577
+        },
+        "config_3.yml": {
+            "length_to_angle": -2.8982857197167995,
+            "length_to_clearance": -0.14225110054158785
+        },
+        "config_5.yml": {
+            "length_to_angle": -2.039497033780337,
+            "length_to_clearance": -0.42224933409326193
+        },
+        "config_8.yml": {
+            "length_to_angle": -2.8964895647592312,
+            "length_to_clearance": -0.14139177110968937
+        },
+        "config_6.yml": {
+            "length_to_angle": -2.040544312918303,
+            "length_to_clearance": -0.4215742081438972
+        },
+        "config_7.yml": {
+            "length_to_angle": -2.8865655599576496,
+            "length_to_clearance": -0.1423295413794037
+        },
+        "config_12.yml": {
+            "length_to_angle": -1.831884928504697,
+            "length_to_clearance": -0.42105512985137744
+        },
+        "config_11.yml": {
+            "length_to_angle": -2.018920851235447,
+            "length_to_clearance": -0.42093334701890517
+        },
+        "config_9.yml": {
+            "length_to_angle": -2.040511010715925,
+            "length_to_clearance": -0.4221536608474343
+        },
+        "config_10.yml": {
+            "length_to_angle": -2.040517199182987,
+            "length_to_clearance": -0.42167957382954
+        },
+        "config_13.yml": {
+            "length_to_angle": -1.9040875082873225,
+            "length_to_clearance": -0.4210514638132314
+        },
+        "config_15.yml": {
+            "length_to_angle": -1.8628010313243109,
+            "length_to_clearance": -0.42104153182491655
+        },
+        "config_14.yml": {
+            "length_to_angle": -2.0536584850877673,
+            "length_to_clearance": -0.4209964343048024
+        },
+        "config_16.yml": {
+            "length_to_angle": -2.0418917945593864,
+            "length_to_clearance": -0.4219383311810558
+        },
+        "config_17.yml": {
+            "length_to_angle": -2.0090852663316325,
+            "length_to_clearance": -0.4210011416336232
+        },
+        "config_18.yml": {
+            "length_to_angle": -2.039820782860588,
+            "length_to_clearance": -0.4218052807115325
+        },
+        "config_19.yml": {
+            "length_to_angle": -2.0542257845893372,
+            "length_to_clearance": -0.42109682838309315
+        }
+    },
+    "0692": {
+        "config_3.yml": {
+            "length_to_angle": -0.007438818536969276,
+            "length_to_clearance": -0.00027802496288556076
+        },
+        "config_4.yml": {
+            "length_to_angle": -0.009756057791849005,
+            "length_to_clearance": -0.0003470463373808799
+        },
+        "config_1.yml": {
+            "length_to_angle": -1.1483132377797425,
+            "length_to_clearance": -0.08213972003284965
+        },
+        "config_2.yml": {
+            "length_to_angle": -1.1317199688374833,
+            "length_to_clearance": -0.08190465792720618
+        },
+        "config_5.yml": {
+            "length_to_angle": -0.011018301484658596,
+            "length_to_clearance": -3.118796988457392e-05
+        },
+        "config_6.yml": {
+            "length_to_angle": -0.008468668325051571,
+            "length_to_clearance": -0.000304002706113957
+        },
+        "config_7.yml": {
+            "length_to_angle": -0.008413934259404836,
+            "length_to_clearance": -9.126942267646884e-05
+        },
+        "config_8.yml": {
+            "length_to_angle": -0.008521507179203061,
+            "length_to_clearance": -0.00016671141033287523
+        },
+        "config_9.yml": {
+            "length_to_angle": -0.00852174152352106,
+            "length_to_clearance": 0.000831868036994665
+        },
+        "config_10.yml": {
+            "length_to_angle": -0.008516614616115017,
+            "length_to_clearance": -0.0003059886240069436
+        },
+        "config_11.yml": {
+            "length_to_angle": -0.0011138483156048285,
+            "length_to_clearance": -1.0006829140459301
+        },
+        "config_12.yml": {
+            "length_to_angle": 0.0002937389897242996,
+            "length_to_clearance": -1.0006752947889028
+        },
+        "config_13.yml": {
+            "length_to_angle": -0.0002667029155350597,
+            "length_to_clearance": -1.0006752959443672
+        },
+        "config_14.yml": {
+            "length_to_angle": -0.000881749853792992,
+            "length_to_clearance": -1.000682914415863
+        },
+        "config_15.yml": {
+            "length_to_angle": 0.004333801176365663,
+            "length_to_clearance": -1.0006752948076185
+        },
+        "config_16.yml": {
+            "length_to_angle": -0.0009089212942357817,
+            "length_to_clearance": -1.000682914036418
+        },
+        "config_17.yml": {
+            "length_to_angle": -0.4132133366903883,
+            "length_to_clearance": -1.0006752932734688
+        },
+        "config_18.yml": {
+            "length_to_angle": -6.8158019283445944e-06,
+            "length_to_clearance": -1.0006829140447644
+        },
+        "config_19.yml": {
+            "length_to_angle": -0.4166044105204999,
+            "length_to_clearance": -1.00067529318473
+        }
+    },
+    "0752": {
+        "config_4.yml": {
+            "length_to_angle": -0.8844824852196148,
+            "length_to_clearance": -0.7131854186912211
+        },
+        "config_3.yml": {
+            "length_to_angle": -0.9036951865072766,
+            "length_to_clearance": -0.7132295660602463
+        },
+        "config_2.yml": {
+            "length_to_angle": -0.9161034672134345,
+            "length_to_clearance": -0.7129323261839194
+        },
+        "config_1.yml": {
+            "length_to_angle": -0.8977608249936527,
+            "length_to_clearance": -0.7129082614828601
+        },
+        "config_7.yml": {
+            "length_to_angle": -0.8764469404832723,
+            "length_to_clearance": -0.71340114385824
+        },
+        "config_8.yml": {
+            "length_to_angle": -0.8771108822560346,
+            "length_to_clearance": -0.7128966390527204
+        },
+        "config_6.yml": {
+            "length_to_angle": -0.9750521060127534,
+            "length_to_clearance": -0.7925405096398063
+        },
+        "config_5.yml": {
+            "length_to_angle": -0.9922519400922065,
+            "length_to_clearance": -0.7927217646509402
+        },
+        "config_9.yml": {
+            "length_to_angle": -0.8770847618985721,
+            "length_to_clearance": -0.7132547324174184
+        },
+        "config_10.yml": {
+            "length_to_angle": -0.8771375962589483,
+            "length_to_clearance": -0.7128901098586315
+        },
+        "config_12.yml": {
+            "length_to_angle": -0.8250071196352362,
+            "length_to_clearance": -0.712871660037519
+        },
+        "config_11.yml": {
+            "length_to_angle": -0.8524104517655927,
+            "length_to_clearance": -0.7128604107983143
+        },
+        "config_13.yml": {
+            "length_to_angle": -0.8364352819321508,
+            "length_to_clearance": -0.7128696671329188
+        },
+        "config_14.yml": {
+            "length_to_angle": -0.8649879720034269,
+            "length_to_clearance": -0.7128175029235524
+        },
+        "config_15.yml": {
+            "length_to_angle": -0.839196815330535,
+            "length_to_clearance": -0.7128676887419692
+        },
+        "config_16.yml": {
+            "length_to_angle": -0.8776682310693724,
+            "length_to_clearance": -0.7128169081331905
+        },
+        "config_17.yml": {
+            "length_to_angle": -0.8627445658793563,
+            "length_to_clearance": -0.7129675870356904
+        },
+        "config_18.yml": {
+            "length_to_angle": -0.8775322587442584,
+            "length_to_clearance": -0.7129969855908891
+        },
+        "config_19.yml": {
+            "length_to_angle": -0.8839989979578536,
+            "length_to_clearance": -0.7129525953668531
+        }
+    }
+}

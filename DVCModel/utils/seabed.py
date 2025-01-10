@@ -13,8 +13,6 @@ logger = logging.getLogger(name=__name__)
 def adjust_seabed(
     model: OrcFxAPI.Model, seabed_profile_type: SeabedProfileType
 ):
-    logger.info('Adjusting seabed...')
-
     VCM_flange_x: float = get_VCM_flange_position(model=model)[0]
 
     if is_dredging(model=model):

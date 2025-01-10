@@ -15,12 +15,20 @@ from DVCModel import (
 )
 from data.inputs import (
     get_inputs,
+    AnalysisId,
     ALL_ANALYSIS_IDS,
+)
+from logger import ParallelLoggerManager
+
+
+file_writable_now = datetime.now().strftime('%Y-%m-%d_%H-%M-%S')
+logger_manager = ParallelLoggerManager(
+    log_files_dirpath=f'logs\\verticalization_benchmark\\{file_writable_now}',
 )
 
 
 class BenchmarkInputs(TypedDict):
-    pass
+    analysis_ids: List[AnalysisId]
 
 
 class AnalysisOutput(TypedDict):
@@ -53,7 +61,6 @@ class BenchmarkRun(TypedDict):
 def run_verticalization_benchmark(
     inputs: BenchmarkInputs,
     output_dirpath: str,
-    analysis_ids: List[str],
 ):
     output_filepath = os.path.join(
         output_dirpath,
@@ -65,7 +72,7 @@ def run_verticalization_benchmark(
         json.dump({}, f)
 
     # Validate analysis_ids
-    for analysis_id in analysis_ids:
+    for analysis_id in inputs['analysis_ids']:
         if analysis_id not in ALL_ANALYSIS_IDS:
             raise ValueError(f'Analysis id "{analysis_id}" has no JSON.')
 
@@ -77,7 +84,7 @@ def run_verticalization_benchmark(
                 fn=_run_analysis,
                 analysis_id=analysis_id,
             )
-            for analysis_id in analysis_ids
+            for analysis_id in inputs['analysis_ids']
         }
 
         for analysis_id, future in futures.items():
@@ -115,19 +122,27 @@ def run_verticalization_benchmark(
         json.dump(benchmark_run, f, indent=4)
 
 
-def _run_analysis(analysis_id: str) -> AnalysisOutput:
-    dvc_model = DVCModel(
-        inputs=get_inputs(analysis_id),
+def _run_analysis(analysis_id: AnalysisId) -> AnalysisOutput:
+    cleanup_logging = logger_manager.start_logging(
+        filename=f'{analysis_id}.log',
     )
 
-    start = time.time()
+    try:
+        dvc_model = DVCModel(
+            inputs=get_inputs(analysis_id),
+        )
 
-    vert_result = dvc_model.Verticalize()
+        start = time.time()
 
-    return {
-        'verticalization_result': vert_result,
-        'seconds_to_run': time.time() - start,
-    }
+        vert_result = dvc_model.Verticalize()
+
+        return {
+            'verticalization_result': vert_result,
+            'seconds_to_run': time.time() - start,
+        }
+
+    finally:
+        cleanup_logging()
 
 
 def _get_benchmark_filename():

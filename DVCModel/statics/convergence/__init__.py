@@ -5,18 +5,28 @@ import logging
 
 
 # Internal imports
-from ...utils import get_line, get_vcm
+from ...utils import (
+    get_line,
+    get_vcm,
+    get_model_used_buoys,
+)
 
 
 logger = logging.getLogger(name=__name__)
 
 
+DEFAULT_SECONDS_TO_FALLBACK_TO_QUICK = 5
+DEFAULT_SECONDS_TO_ABORT_QUICK = 140
+DEFAULT_X_TO_MOVE_VCM_ON_QUICK = 50  # meters
+DEFAULT_Z_BELOW_SEABED_AMOUNT_TO_MOVE_VCM_ON_QUICK = -50  # meters
+
+
 def try_to_calculate_statics_until_convergence(
     model: OrcFxAPI.Model,
-    seconds_to_fallback_to_quick: int = 5,
-    seconds_to_abort_quick: int = 140,
-    x_to_move_vcm_on_quick_statics: int = 50,
-    z_below_seabed_amount_to_move_vcm_on_quick_statics: int = -50,
+    seconds_to_fallback_to_quick: int = DEFAULT_SECONDS_TO_FALLBACK_TO_QUICK,
+    seconds_to_abort_quick: int = DEFAULT_SECONDS_TO_ABORT_QUICK,
+    x_to_move_vcm_on_quick: int = DEFAULT_X_TO_MOVE_VCM_ON_QUICK,
+    z_below_seabed_amount_to_move_vcm_on_quick: int = DEFAULT_Z_BELOW_SEABED_AMOUNT_TO_MOVE_VCM_ON_QUICK,
 ) -> None:
     """Calculates statics until convergence, falling back to "Quick" and isolating the
     VCM if it does not converge.
@@ -32,10 +42,10 @@ def try_to_calculate_statics_until_convergence(
     seconds_to_abort_quick
         After this time, the simulation will be aborted if it does not converge
 
-    x_to_move_vcm_on_quick_statics
+    x_to_move_vcm_on_quick
         Amount to move the VCM on the X axis when falling back to "Quick" statics
 
-    z_below_seabed_amount_to_move_vcm_on_quick_statics
+    z_below_seabed_amount_to_move_vcm_on_quick
         Amount to move the VCM below the seabed when falling back to "Quick" statics
     """
 
@@ -43,8 +53,16 @@ def try_to_calculate_statics_until_convergence(
 
     line = get_line(model=model)
 
+    logger.debug(
+        'Moving 3D buoys up (if any) to avoid slack links and improve convergence...'
+    )
+    _avoid_slack_buoy_links(
+        model=model,
+        meters_to_move_up=1,
+    )
+
     try:
-        logger.debug(
+        logger.info(
             f"""Calculating statics with "{line.StaticsStep1}" StaticsStep1 
                     (will fallback to "Quick" after {seconds_to_fallback_to_quick}s if it does not converge)..."""
         )
@@ -56,14 +74,12 @@ def try_to_calculate_statics_until_convergence(
     except (
         Exception
     ) as exception:  # Simulation cancelled by model.staticsProgressHandler
-        logger.debug(
-            f'Could not converge after {seconds_to_fallback_to_quick}s'
-        )
+        logger.info(f'Could not converge after {seconds_to_fallback_to_quick}s')
         logger.debug(exception)
 
         try:
-            logger.debug(f"""Setting line StaticsStep1 to "Quick", moving the VCM > \\/ 
-                        to ({x_to_move_vcm_on_quick_statics}, {z_below_seabed_amount_to_move_vcm_on_quick_statics} below seabed)m coordinates
+            logger.info(f"""Setting line StaticsStep1 to "Quick", moving the VCM > \\/ 
+                        to ({x_to_move_vcm_on_quick}, {z_below_seabed_amount_to_move_vcm_on_quick} below seabed)m coordinates
                         and calculating statics
                         (will abort after {seconds_to_abort_quick}s if it does not converge)...""")
 
@@ -73,8 +89,8 @@ def try_to_calculate_statics_until_convergence(
 
             _fallback_to_quick_statics(
                 model=model,
-                x_to_move_vcm_on_quick_statics=x_to_move_vcm_on_quick_statics,
-                z_below_seabed_amount_to_move_vcm_on_quick_statics=z_below_seabed_amount_to_move_vcm_on_quick_statics,
+                x_to_move_vcm_on_quick=x_to_move_vcm_on_quick,
+                z_below_seabed_amount_to_move_vcm_on_quick=z_below_seabed_amount_to_move_vcm_on_quick,
             )
 
         except (
@@ -82,6 +98,30 @@ def try_to_calculate_statics_until_convergence(
         ):  # Simulation cancelled by model.staticsProgressHandler
             logger.error(f'Could not converge after {seconds_to_abort_quick}s')
             raise TimeoutError
+
+
+def _avoid_slack_buoy_links(
+    model: OrcFxAPI.Model,
+    meters_to_move_up: float = 1,
+) -> None:
+    """
+    LLO: this was an advice from Orcina support.
+
+    The idea is to avoid Singular Jacobian errors (if we were using Orcaflex 11.4+,
+    we could twek the "Jacobian perturbation factor" instead).
+
+    As the line/humpback length reduces through iterations, the “link” objects connecting the
+    line to the two 3D buoys become slack - and slack lines or links are known to occasionally
+    cause singular Jacobian errors as they have an infinite number of static solutions.
+
+    One way to fix this is to make sure that the links are under tension in the reset state -
+    to do this, we can move the two 3D buoys vertically up from the position they had adopted
+    in the previous iteration by X meters before solving statics.
+    """
+
+    buoys = get_model_used_buoys(model=model)
+    for buoy in buoys:
+        buoy['buoy_3D_object'].InitialZ += meters_to_move_up
 
 
 def _create_timeout_progress_handler(
@@ -118,19 +158,19 @@ def _create_timeout_progress_handler(
 
 def _fallback_to_quick_statics(
     model: OrcFxAPI.Model,
-    x_to_move_vcm_on_quick_statics: int,
-    z_below_seabed_amount_to_move_vcm_on_quick_statics: int,
+    x_to_move_vcm_on_quick: int,
+    z_below_seabed_amount_to_move_vcm_on_quick: int,
 ):
     line = get_line(model=model)
     vcm = get_vcm(model=model)
 
     z_to_move_vcm = (
         -1 * model.environment.WaterDepth
-        + z_below_seabed_amount_to_move_vcm_on_quick_statics
+        + z_below_seabed_amount_to_move_vcm_on_quick
     )
 
     line.StaticsStep1 = 'Quick'
-    vcm.InitialX = x_to_move_vcm_on_quick_statics
+    vcm.InitialX = x_to_move_vcm_on_quick
     vcm.InitialZ = z_to_move_vcm
     smart_calculate_statics(model=model)
 

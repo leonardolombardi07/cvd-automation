@@ -15,7 +15,7 @@ from .shared_types import *
 from .bending_stiffness import *
 from .tags import *
 from .seabed import *
-from .adjust_length import *
+from .length import *
 from .adapter import *
 from .end_fitting import *
 from .vessel_data import *

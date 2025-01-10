@@ -1,0 +1,88 @@
+{
+    "inputs": {
+        "analysis_ids": [
+            "0361"
+        ]
+    },
+    "outputs": {
+        "0361": {
+            "verticalization_result": {
+                "status": "success",
+                "iterations": [
+                    {
+                        "converged": true,
+                        "length": 1753.22,
+                        "angle": -11.127827344069354,
+                        "clearance": -0.048094101342485374
+                    },
+                    {
+                        "converged": true,
+                        "length": 1753.02,
+                        "angle": -11.118932784870152,
+                        "clearance": -0.05018724432102317
+                    },
+                    {
+                        "converged": true,
+                        "length": 1748.02,
+                        "angle": -12.396124545939653,
+                        "clearance": -0.04287551755965069
+                    },
+                    {
+                        "converged": true,
+                        "length": 1743.02,
+                        "angle": -6.861700119356312,
+                        "clearance": 1.8529408009389954
+                    },
+                    {
+                        "converged": true,
+                        "length": 1742.52,
+                        "angle": -5.827191864445183,
+                        "clearance": 2.0441807975753363
+                    },
+                    {
+                        "converged": true,
+                        "length": 1742.02,
+                        "angle": -4.685401116691559,
+                        "clearance": 2.228591054415574
+                    },
+                    {
+                        "converged": true,
+                        "length": 1741.52,
+                        "angle": -3.418356237843982,
+                        "clearance": 2.4087234900462136
+                    },
+                    {
+                        "converged": true,
+                        "length": 1741.02,
+                        "angle": -2.0025558284151903,
+                        "clearance": 2.586124634212638
+                    },
+                    {
+                        "converged": true,
+                        "length": 1740.52,
+                        "angle": -0.4087685919883978,
+                        "clearance": 2.757556856127394
+                    },
+                    {
+                        "converged": true,
+                        "length": 1740.6144872427863,
+                        "angle": -0.40966004208814266,
+                        "clearance": 2.6630149234356395
+                    }
+                ]
+            },
+            "seconds_to_run": 52.40798783302307
+        }
+    },
+    "statistics": {
+        "average_seconds_to_run": 52.40798783302307,
+        "min_seconds_to_run": 52.40798783302307,
+        "max_seconds_to_run": 52.40798783302307,
+        "status_count": {
+            "success": 1,
+            "needs_dredging": 0,
+            "max_iterations_reached": 0,
+            "unknown_error": 0
+        }
+    }
+}

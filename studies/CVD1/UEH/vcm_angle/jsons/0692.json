@@ -1,0 +1,1652 @@
+{
+    "config_3.yml": {
+        "configuration": {
+            "buoys": [],
+            "deadweights": [
+                [
+                    3.0,
+                    0.12
+                ],
+                [
+                    6.0,
+                    0.12
+                ]
+            ]
+        },
+        "results": [
+            {
+                "converged": false,
+                "length": 915.4000000000001,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 935.3,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 945.25,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 955.1999999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 957.1899999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 959.18,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": true,
+                "length": 961.17,
+                "angle": -32.43254169956809,
+                "clearance": -0.10918020303427056
+            },
+            {
+                "converged": true,
+                "length": 963.16,
+                "angle": -32.40966781102041,
+                "clearance": -0.10983859957798359
+            },
+            {
+                "converged": true,
+                "length": 965.15,
+                "angle": -32.399837617649865,
+                "clearance": -0.11045696045346176
+            },
+            {
+                "converged": true,
+                "length": 967.14,
+                "angle": -32.40282002601149,
+                "clearance": -0.1110401978792197
+            },
+            {
+                "converged": true,
+                "length": 969.13,
+                "angle": -32.41830813389055,
+                "clearance": -0.11159009739162684
+            },
+            {
+                "converged": true,
+                "length": 975.1,
+                "angle": -32.536164441788074,
+                "clearance": -0.11305309076726644
+            }
+        ]
+    },
+    "config_4.yml": {
+        "configuration": {
+            "buoys": [],
+            "deadweights": [
+                [
+                    6.0,
+                    0.12
+                ]
+            ]
+        },
+        "results": [
+            {
+                "converged": false,
+                "length": 915.4000000000001,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 935.3,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 945.25,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 955.1999999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 957.1899999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 959.18,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": true,
+                "length": 961.17,
+                "angle": -31.884966459326552,
+                "clearance": -0.07189466424938473
+            },
+            {
+                "converged": true,
+                "length": 963.16,
+                "angle": -31.88430337487239,
+                "clearance": -0.07332958988638438
+            },
+            {
+                "converged": true,
+                "length": 965.15,
+                "angle": -31.885271694349207,
+                "clearance": -0.07430438038727516
+            },
+            {
+                "converged": true,
+                "length": 967.14,
+                "angle": -31.88817389691583,
+                "clearance": -0.07484544742567323
+            },
+            {
+                "converged": true,
+                "length": 969.13,
+                "angle": -31.90352853591663,
+                "clearance": -0.0753574086207891
+            },
+            {
+                "converged": true,
+                "length": 975.1,
+                "angle": -32.02086834436701,
+                "clearance": -0.0767290197291004
+            }
+        ]
+    },
+    "config_1.yml": {
+        "configuration": {
+            "buoys": [],
+            "deadweights": [
+                [
+                    3.0,
+                    0.12
+                ]
+            ]
+        },
+        "results": [
+            {
+                "converged": false,
+                "length": 915.4000000000001,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 935.3,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": true,
+                "length": 945.25,
+                "angle": 1.7137083206549655,
+                "clearance": 2.337486918960167
+            },
+            {
+                "converged": false,
+                "length": 955.1999999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 957.1899999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 959.18,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 961.17,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 963.16,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 965.15,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 967.14,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": true,
+                "length": 969.13,
+                "angle": -32.445580510467586,
+                "clearance": -0.11287257652611515
+            },
+            {
+                "converged": true,
+                "length": 975.1,
+                "angle": -32.56344182707041,
+                "clearance": -0.11438372402039931
+            }
+        ]
+    },
+    "config_2.yml": {
+        "configuration": {
+            "buoys": [],
+            "deadweights": [
+                [
+                    3.0,
+                    0.12
+                ],
+                [
+                    3.0,
+                    0.12
+                ]
+            ]
+        },
+        "results": [
+            {
+                "converged": false,
+                "length": 915.4000000000001,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 935.3,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": true,
+                "length": 945.25,
+                "angle": 0.9669600682200729,
+                "clearance": 2.3025421449199257
+            },
+            {
+                "converged": false,
+                "length": 955.1999999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 957.1899999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 959.18,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 961.17,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 963.16,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 965.15,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 967.14,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": true,
+                "length": 969.13,
+                "angle": -32.738922757431,
+                "clearance": -0.14157917744387305
+            },
+            {
+                "converged": true,
+                "length": 975.1,
+                "angle": -32.81488100157886,
+                "clearance": -0.14231189420718238
+            }
+        ]
+    },
+    "config_5.yml": {
+        "configuration": {
+            "buoys": [],
+            "deadweights": [
+                [
+                    6.0,
+                    0.12
+                ],
+                [
+                    6.0,
+                    0.12
+                ]
+            ]
+        },
+        "results": [
+            {
+                "converged": false,
+                "length": 915.4000000000001,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 935.3,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 945.25,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 955.1999999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 957.1899999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 959.18,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": true,
+                "length": 961.17,
+                "angle": -31.8392847250641,
+                "clearance": -0.1209211101213441
+            },
+            {
+                "converged": true,
+                "length": 963.16,
+                "angle": -31.83840811619792,
+                "clearance": -0.12092767915294189
+            },
+            {
+                "converged": true,
+                "length": 965.15,
+                "angle": -31.84887305125089,
+                "clearance": -0.12096187638064748
+            },
+            {
+                "converged": true,
+                "length": 967.14,
+                "angle": -31.86008298485304,
+                "clearance": -0.12102165026794864
+            },
+            {
+                "converged": true,
+                "length": 969.13,
+                "angle": -31.875424148221512,
+                "clearance": -0.121099856198839
+            },
+            {
+                "converged": true,
+                "length": 975.1,
+                "angle": -31.992769664745396,
+                "clearance": -0.12135555854183622
+            }
+        ]
+    },
+    "config_6.yml": {
+        "configuration": {
+            "buoys": [],
+            "deadweights": [
+                [
+                    9.0,
+                    0.12
+                ]
+            ]
+        },
+        "results": [
+            {
+                "converged": false,
+                "length": 915.4000000000001,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 935.3,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 945.25,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 955.1999999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 957.1899999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 959.18,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": true,
+                "length": 961.17,
+                "angle": -31.93268143051117,
+                "clearance": -0.07372834433044773
+            },
+            {
+                "converged": true,
+                "length": 963.16,
+                "angle": -31.92459782390471,
+                "clearance": -0.07490658393749072
+            },
+            {
+                "converged": true,
+                "length": 965.15,
+                "angle": -31.914823169381535,
+                "clearance": -0.07548473150632162
+            },
+            {
+                "converged": true,
+                "length": 967.14,
+                "angle": -31.917797757344747,
+                "clearance": -0.0760302080313977
+            },
+            {
+                "converged": true,
+                "length": 969.13,
+                "angle": -31.933256467419696,
+                "clearance": -0.07655013215048712
+            },
+            {
+                "converged": true,
+                "length": 975.1,
+                "angle": -32.05064998027914,
+                "clearance": -0.07796310202661516
+            }
+        ]
+    },
+    "config_7.yml": {
+        "configuration": {
+            "buoys": [],
+            "deadweights": [
+                [
+                    9.0,
+                    0.12
+                ],
+                [
+                    9.0,
+                    0.12
+                ]
+            ]
+        },
+        "results": [
+            {
+                "converged": false,
+                "length": 915.4000000000001,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 935.3,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 945.25,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 955.1999999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 957.1899999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 959.18,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": true,
+                "length": 961.17,
+                "angle": -31.934874234004624,
+                "clearance": -0.11444983828289423
+            },
+            {
+                "converged": true,
+                "length": 963.16,
+                "angle": -31.92614360080935,
+                "clearance": -0.11505797865277145
+            },
+            {
+                "converged": true,
+                "length": 965.15,
+                "angle": -31.91637871121236,
+                "clearance": -0.11516643436243612
+            },
+            {
+                "converged": true,
+                "length": 967.14,
+                "angle": -31.919373976321015,
+                "clearance": -0.11527431813249223
+            },
+            {
+                "converged": true,
+                "length": 969.13,
+                "angle": -31.934776257424375,
+                "clearance": -0.11538830841539038
+            },
+            {
+                "converged": true,
+                "length": 975.1,
+                "angle": -32.052080338238135,
+                "clearance": -0.11572122134077745
+            }
+        ]
+    },
+    "config_8.yml": {
+        "configuration": {
+            "buoys": [],
+            "deadweights": [
+                [
+                    12.0,
+                    0.12
+                ]
+            ]
+        },
+        "results": [
+            {
+                "converged": false,
+                "length": 915.4000000000001,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 935.3,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 945.25,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 955.1999999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 957.1899999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 959.18,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": true,
+                "length": 961.17,
+                "angle": -31.930324075844645,
+                "clearance": -0.07560856654299641
+            },
+            {
+                "converged": true,
+                "length": 963.16,
+                "angle": -31.923009060377616,
+                "clearance": -0.07487264701944696
+            },
+            {
+                "converged": true,
+                "length": 965.15,
+                "angle": -31.913202334913084,
+                "clearance": -0.07546044626394632
+            },
+            {
+                "converged": true,
+                "length": 967.14,
+                "angle": -31.916204726901437,
+                "clearance": -0.0760051219607476
+            },
+            {
+                "converged": true,
+                "length": 969.13,
+                "angle": -31.93163168634128,
+                "clearance": -0.07652280908428111
+            },
+            {
+                "converged": true,
+                "length": 975.1,
+                "angle": -32.049028670850944,
+                "clearance": -0.07793085648893339
+            }
+        ]
+    },
+    "config_9.yml": {
+        "configuration": {
+            "buoys": [],
+            "deadweights": [
+                [
+                    12.0,
+                    0.12
+                ],
+                [
+                    12.0,
+                    0.12
+                ]
+            ]
+        },
+        "results": [
+            {
+                "converged": false,
+                "length": 915.4000000000001,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 935.3,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 945.25,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 955.1999999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 957.1899999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 959.18,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": true,
+                "length": 961.17,
+                "angle": -31.930126104633906,
+                "clearance": -0.12756859571470613
+            },
+            {
+                "converged": true,
+                "length": 963.16,
+                "angle": -31.922909283766632,
+                "clearance": -0.11503609844999119
+            },
+            {
+                "converged": true,
+                "length": 965.15,
+                "angle": -31.913133280554256,
+                "clearance": -0.1153190539392881
+            },
+            {
+                "converged": true,
+                "length": 967.14,
+                "angle": -31.916128974081513,
+                "clearance": -0.1155553857548739
+            },
+            {
+                "converged": true,
+                "length": 969.13,
+                "angle": -31.931509191196984,
+                "clearance": -0.11564799209077137
+            },
+            {
+                "converged": true,
+                "length": 975.1,
+                "angle": -32.048833964056556,
+                "clearance": -0.1159806739593705
+            }
+        ]
+    },
+    "config_10.yml": {
+        "configuration": {
+            "buoys": [],
+            "deadweights": []
+        },
+        "results": [
+            {
+                "converged": false,
+                "length": 915.4000000000001,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 935.3,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 945.25,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 955.1999999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 957.1899999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 959.18,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": true,
+                "length": 961.17,
+                "angle": -31.93050928892272,
+                "clearance": -0.07366948096625947
+            },
+            {
+                "converged": true,
+                "length": 963.16,
+                "angle": -31.923123839163967,
+                "clearance": -0.07487189053097154
+            },
+            {
+                "converged": true,
+                "length": 965.15,
+                "angle": -31.913276358962847,
+                "clearance": -0.07546138566942773
+            },
+            {
+                "converged": true,
+                "length": 967.14,
+                "angle": -31.916298752362888,
+                "clearance": -0.07600577386460827
+            },
+            {
+                "converged": true,
+                "length": 969.13,
+                "angle": -31.931712425214283,
+                "clearance": -0.07652357345568817
+            },
+            {
+                "converged": true,
+                "length": 975.1,
+                "angle": -32.049145730525204,
+                "clearance": -0.07793190249867621
+            }
+        ]
+    },
+    "config_11.yml": {
+        "configuration": {
+            "buoys": [
+                [
+                    3.0,
+                    113.99999999999999
+                ]
+            ],
+            "deadweights": []
+        },
+        "results": [
+            {
+                "converged": true,
+                "length": 915.4000000000001,
+                "angle": 80.53306801973868,
+                "clearance": 29.159701833430063
+            },
+            {
+                "converged": true,
+                "length": 935.3,
+                "angle": 80.51090243825814,
+                "clearance": 9.246111843916196
+            },
+            {
+                "converged": false,
+                "length": 945.25,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 955.1999999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 957.1899999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 959.18,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 961.17,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 963.16,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 965.15,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 967.14,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 969.13,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 975.1,
+                "angle": null,
+                "clearance": null
+            }
+        ]
+    },
+    "config_12.yml": {
+        "configuration": {
+            "buoys": [
+                [
+                    3.0,
+                    113.99999999999999
+                ],
+                [
+                    3.0,
+                    113.99999999999999
+                ]
+            ],
+            "deadweights": []
+        },
+        "results": [
+            {
+                "converged": true,
+                "length": 915.4000000000001,
+                "angle": 80.52709199390549,
+                "clearance": 29.16665963333662
+            },
+            {
+                "converged": true,
+                "length": 935.3,
+                "angle": 80.532937399801,
+                "clearance": 9.253221267037588
+            },
+            {
+                "converged": false,
+                "length": 945.25,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 955.1999999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 957.1899999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 959.18,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 961.17,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 963.16,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 965.15,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 967.14,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 969.13,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 975.1,
+                "angle": null,
+                "clearance": null
+            }
+        ]
+    },
+    "config_13.yml": {
+        "configuration": {
+            "buoys": [
+                [
+                    3.0,
+                    113.99999999999999
+                ],
+                [
+                    6.0,
+                    113.99999999999999
+                ]
+            ],
+            "deadweights": []
+        },
+        "results": [
+            {
+                "converged": true,
+                "length": 915.4000000000001,
+                "angle": 80.4738364550796,
+                "clearance": 29.166636739784053
+            },
+            {
+                "converged": true,
+                "length": 935.3,
+                "angle": 80.46852906706046,
+                "clearance": 9.253198350491289
+            },
+            {
+                "converged": false,
+                "length": 945.25,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 955.1999999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 957.1899999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 959.18,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 961.17,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 963.16,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 965.15,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 967.14,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 969.13,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 975.1,
+                "angle": null,
+                "clearance": null
+            }
+        ]
+    },
+    "config_14.yml": {
+        "configuration": {
+            "buoys": [
+                [
+                    6.0,
+                    113.99999999999999
+                ]
+            ],
+            "deadweights": []
+        },
+        "results": [
+            {
+                "converged": true,
+                "length": 915.4000000000001,
+                "angle": 80.53306777287038,
+                "clearance": 29.159678916942767
+            },
+            {
+                "converged": true,
+                "length": 935.3,
+                "angle": 80.5155209507799,
+                "clearance": 9.246088920067223
+            },
+            {
+                "converged": false,
+                "length": 945.25,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 955.1999999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 957.1899999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 959.18,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 961.17,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 963.16,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 965.15,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 967.14,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 969.13,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 975.1,
+                "angle": null,
+                "clearance": null
+            }
+        ]
+    },
+    "config_15.yml": {
+        "configuration": {
+            "buoys": [
+                [
+                    6.0,
+                    113.99999999999999
+                ],
+                [
+                    6.0,
+                    113.99999999999999
+                ]
+            ],
+            "deadweights": []
+        },
+        "results": [
+            {
+                "converged": true,
+                "length": 915.4000000000001,
+                "angle": 80.43886499103257,
+                "clearance": 29.166613801205017
+            },
+            {
+                "converged": true,
+                "length": 935.3,
+                "angle": 80.52510763444225,
+                "clearance": 9.253175434533546
+            },
+            {
+                "converged": false,
+                "length": 945.25,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 955.1999999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 957.1899999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 959.18,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 961.17,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 963.16,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 965.15,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 967.14,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 969.13,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 975.1,
+                "angle": null,
+                "clearance": null
+            }
+        ]
+    },
+    "config_16.yml": {
+        "configuration": {
+            "buoys": [
+                [
+                    9.0,
+                    113.99999999999999
+                ]
+            ],
+            "deadweights": []
+        },
+        "results": [
+            {
+                "converged": true,
+                "length": 915.4000000000001,
+                "angle": 80.5330677741075,
+                "clearance": 29.159656055047094
+            },
+            {
+                "converged": true,
+                "length": 935.3,
+                "angle": 80.5149802403522,
+                "clearance": 9.246066065722516
+            },
+            {
+                "converged": false,
+                "length": 945.25,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 955.1999999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 957.1899999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 959.18,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 961.17,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 963.16,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 965.15,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 967.14,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 969.13,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 975.1,
+                "angle": null,
+                "clearance": null
+            }
+        ]
+    },
+    "config_17.yml": {
+        "configuration": {
+            "buoys": [
+                [
+                    9.0,
+                    113.99999999999999
+                ],
+                [
+                    9.0,
+                    113.99999999999999
+                ]
+            ],
+            "deadweights": []
+        },
+        "results": [
+            {
+                "converged": true,
+                "length": 915.4000000000001,
+                "angle": 80.08674465922249,
+                "clearance": 29.166568093124056
+            },
+            {
+                "converged": true,
+                "length": 935.3,
+                "angle": 71.86379925908382,
+                "clearance": 9.253129756982162
+            },
+            {
+                "converged": false,
+                "length": 945.25,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 955.1999999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 957.1899999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 959.18,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 961.17,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 963.16,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 965.15,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 967.14,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 969.13,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 975.1,
+                "angle": null,
+                "clearance": null
+            }
+        ]
+    },
+    "config_18.yml": {
+        "configuration": {
+            "buoys": [
+                [
+                    12.0,
+                    113.99999999999999
+                ]
+            ],
+            "deadweights": []
+        },
+        "results": [
+            {
+                "converged": true,
+                "length": 915.4000000000001,
+                "angle": 80.53306777533986,
+                "clearance": 29.15963319316677
+            },
+            {
+                "converged": true,
+                "length": 935.3,
+                "angle": 80.53293214088148,
+                "clearance": 9.246043203676095
+            },
+            {
+                "converged": false,
+                "length": 945.25,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 955.1999999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 957.1899999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 959.18,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 961.17,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 963.16,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 965.15,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 967.14,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 969.13,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 975.1,
+                "angle": null,
+                "clearance": null
+            }
+        ]
+    },
+    "config_19.yml": {
+        "configuration": {
+            "buoys": [
+                [
+                    12.0,
+                    113.99999999999999
+                ],
+                [
+                    12.0,
+                    113.99999999999999
+                ]
+            ],
+            "deadweights": []
+        },
+        "results": [
+            {
+                "converged": true,
+                "length": 915.4000000000001,
+                "angle": 80.05944047689529,
+                "clearance": 29.166522364055936
+            },
+            {
+                "converged": true,
+                "length": 935.3,
+                "angle": 71.7690127075374,
+                "clearance": 9.25308402967994
+            },
+            {
+                "converged": false,
+                "length": 945.25,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 955.1999999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 957.1899999999999,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 959.18,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 961.17,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 963.16,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 965.15,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 967.14,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 969.13,
+                "angle": null,
+                "clearance": null
+            },
+            {
+                "converged": false,
+                "length": 975.1,
+                "angle": null,
+                "clearance": null
+            }
+        ]
+    }
+}

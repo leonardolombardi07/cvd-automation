@@ -2,6 +2,7 @@
 import os
 import threading
 import logging
+import time
 from typing import Callable, Dict, Union
 
 
@@ -17,7 +18,7 @@ class ParallelLoggerManager:
         os.makedirs(self.log_files_dirpath, exist_ok=True)
 
         root_logger = logging.getLogger()
-        root_logger.setLevel(logging.DEBUG)
+        root_logger.setLevel(logging.INFO)
 
         # Store handlers per process/thread
         self._handlers: Dict[
@@ -31,19 +32,20 @@ class ParallelLoggerManager:
     ) -> Callable[[], None]:
         current_id = self._get_current_id()
         if filename is None:
-            filename = current_id
+            filename = f'{current_id}.log'
 
         handler = logging.FileHandler(
             filename=os.path.join(
                 self.log_files_dirpath,
                 f'{filename}',
             ),
+            mode='w',
         )
 
         handler.setFormatter(
-            fmt=logging.Formatter(
-                '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-            )
+            fmt=RelativeTimeFormatter(
+                start_time=time.time(),
+            ),
         )
 
         self._handlers[current_id] = handler
@@ -64,3 +66,16 @@ class ParallelLoggerManager:
     def _get_current_id() -> str:
         """Get unique identifier for current process/thread."""
         return f'p{os.getpid()}_t{threading.get_ident()}'
+
+
+class RelativeTimeFormatter(logging.Formatter):
+    """Custom formatter to log elapsed time since logger creation."""
+
+    def __init__(self, start_time: float):
+        super().__init__()
+        self.start_time = start_time
+
+    def format(self, record: logging.LogRecord) -> str:
+        elapsed_time = time.time() - self.start_time
+        relative_time = f'{int(elapsed_time)}s'
+        return f'{relative_time} - {record.getMessage()}'

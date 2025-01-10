@@ -26,7 +26,8 @@ def get_line_type(line: OrcFxAPI.OrcaFlexLineObject) -> LineType:
 
 
 def adjust_line_length(
-    line: OrcFxAPI.OrcaFlexLineObject, new_length: float
+    line: OrcFxAPI.OrcaFlexLineObject,
+    new_length: float,
 ) -> None:
     current_line_length = line.CumulativeLength[-1]
 

@@ -1,6 +1,6 @@
 # External imports
 import OrcFxAPI  # type: ignore
-from typing import Union
+from typing import Union, List
 
 # Internal imports
 from .shared_types import (
@@ -30,8 +30,15 @@ from .configuration import (
 from .dynamics import run_dynamic_heave_up_simulation, DynamicHeaveUpOptions
 from .statics import (
     run_statics,
-    VerticalizationResult,
+    run_verticalization_study,
+    VerticalizationStudyResult,
     verticalize,
+    VerticalizationResult,
+    VerticalizationIteration,
+    DEFAULT_VERTICALIZATION_STUDY_LENGTH_STEP,
+    DEFAULT_VERTICALIZATION_TIMEOUT,
+    DEFAULT_SECONDS_TO_FALLBACK_TO_QUICK,
+    DEFAULT_SECONDS_TO_ABORT_QUICK,
 )
 
 
@@ -107,7 +114,26 @@ class DVCModel:
             available_deadweights=self._inputs['available_deadweights'],
         )
 
-    def Verticalize(self) -> VerticalizationResult:
+    def RunVerticalizationStudy(
+        self,
+        length_step: int = DEFAULT_VERTICALIZATION_STUDY_LENGTH_STEP,
+        seconds_to_fallback_to_quick: int = DEFAULT_SECONDS_TO_FALLBACK_TO_QUICK,
+        seconds_to_abort_quick: int = DEFAULT_SECONDS_TO_ABORT_QUICK,
+    ) -> VerticalizationStudyResult:
+        return run_verticalization_study(
+            model=self._model,
+            analysis_type=self._inputs['analysis']['analysis_type'],
+            seabed_profile_type=self._inputs['VCM']['seabed_profile_type'],
+            length_step=length_step,
+            seconds_to_fallback_to_quick=seconds_to_fallback_to_quick,
+            seconds_to_abort_quick=seconds_to_abort_quick,
+        )
+
+    def Verticalize(
+        self,
+        timeout: int = DEFAULT_VERTICALIZATION_TIMEOUT,
+        historical_data: Union[List[VerticalizationIteration], None] = None,
+    ) -> VerticalizationResult:
         inputs = self._inputs
         validation_criteria = inputs['validation_criteria']
 
@@ -122,6 +148,8 @@ class DVCModel:
             min_line_vertical_seabed_clearance=validation_criteria[
                 'min_line_vertical_seabed_clearance'
             ],
+            timeout=timeout,
+            historical_data=historical_data,
         )
 
         set_static_results_tag(
@@ -134,7 +162,10 @@ class DVCModel:
 
         return verticalization_result
 
-    def RunDynamicHeaveUp(self, options: DynamicHeaveUpOptions = {}) -> None:
+    def RunDynamicHeaveUp(
+        self,
+        options: DynamicHeaveUpOptions = {},
+    ) -> None:
         def _validate_model() -> bool:
             results = self.GetResults()
             validations = self.ValidateResults(results=results)

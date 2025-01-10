@@ -1,0 +1,212 @@
+[
+    {
+        "converged": true,
+        "length": 800,
+        "angle": 69.66863941482201,
+        "clearance": 94.8208640097572,
+        "seconds_to_run": 5.2932820320129395
+    },
+    {
+        "converged": true,
+        "length": 805,
+        "angle": 69.66864343510866,
+        "clearance": 89.81923803355801,
+        "seconds_to_run": 7.6291725635528564
+    },
+    {
+        "converged": true,
+        "length": 810,
+        "angle": 69.6686182687769,
+        "clearance": 84.81761392850274,
+        "seconds_to_run": 1.208993911743164
+    },
+    {
+        "converged": true,
+        "length": 815,
+        "angle": 69.6686521228449,
+        "clearance": 79.81596039898477,
+        "seconds_to_run": 3.6368188858032227
+    },
+    {
+        "converged": true,
+        "length": 820,
+        "angle": 69.66865732517986,
+        "clearance": 74.81430875504464,
+        "seconds_to_run": 3.5514392852783203
+    },
+    {
+        "converged": true,
+        "length": 825,
+        "angle": 69.66863039090485,
+        "clearance": 69.81265894257467,
+        "seconds_to_run": 1.0795316696166992
+    },
+    {
+        "converged": true,
+        "length": 830,
+        "angle": 69.66866406966697,
+        "clearance": 64.81097972565249,
+        "seconds_to_run": 3.433465003967285
+    },
+    {
+        "converged": true,
+        "length": 835,
+        "angle": 69.66866932353734,
+        "clearance": 59.809302387097205,
+        "seconds_to_run": 3.7475171089172363
+    },
+    {
+        "converged": true,
+        "length": 840,
+        "angle": 69.66864251312546,
+        "clearance": 54.807626908156976,
+        "seconds_to_run": 1.153444766998291
+    },
+    {
+        "converged": true,
+        "length": 845,
+        "angle": 69.66867681259056,
+        "clearance": 49.805922011270354,
+        "seconds_to_run": 3.9595844745635986
+    },
+    {
+        "converged": true,
+        "length": 850,
+        "angle": 69.66865059465246,
+        "clearance": 44.804230590707334,
+        "seconds_to_run": 1.33097243309021
+    },
+    {
+        "converged": true,
+        "length": 855,
+        "angle": 69.66868826262268,
+        "clearance": 39.80250741312602,
+        "seconds_to_run": 3.294736623764038
+    },
+    {
+        "converged": true,
+        "length": 860,
+        "angle": 69.66869174113982,
+        "clearance": 34.80078726091165,
+        "seconds_to_run": 3.76655912399292
+    },
+    {
+        "converged": true,
+        "length": 865,
+        "angle": 69.66866271704103,
+        "clearance": 29.799070142787627,
+        "seconds_to_run": 1.1534266471862793
+    },
+    {
+        "converged": true,
+        "length": 870,
+        "angle": 69.66870055098721,
+        "clearance": 24.797321283619226,
+        "seconds_to_run": 3.5732555389404297
+    },
+    {
+        "converged": true,
+        "length": 875,
+        "angle": 69.66861856704469,
+        "clearance": 19.795575448194995,
+        "seconds_to_run": 9.195043802261353
+    },
+    {
+        "converged": true,
+        "length": 880,
+        "angle": 69.66858905655639,
+        "clearance": 14.793832647162162,
+        "seconds_to_run": 1.3930225372314453
+    },
+    {
+        "converged": true,
+        "length": 885,
+        "angle": 69.66862501927554,
+        "clearance": 9.792058096082314,
+        "seconds_to_run": 4.368246555328369
+    },
+    {
+        "converged": true,
+        "length": 890,
+        "angle": 75.82600897663893,
+        "clearance": 5.232064840856992,
+        "seconds_to_run": 4.712335586547852
+    },
+    {
+        "converged": true,
+        "length": 895,
+        "angle": 13.748911087500145,
+        "clearance": 3.0709556272762484,
+        "seconds_to_run": 6.6716554164886475
+    },
+    {
+        "converged": true,
+        "length": 900,
+        "angle": 2.836209546803447,
+        "clearance": 1.6605399941055339,
+        "seconds_to_run": 9.600693941116333
+    },
+    {
+        "converged": true,
+        "length": 905,
+        "angle": -0.26961104722965384,
+        "clearance": -0.03640045512076995,
+        "seconds_to_run": 6.113485097885132
+    },
+    {
+        "converged": true,
+        "length": 910,
+        "angle": 0.03299521749204986,
+        "clearance": -0.02919709017794503,
+        "seconds_to_run": 8.66653561592102
+    },
+    {
+        "converged": true,
+        "length": 915,
+        "angle": -0.11740126319665345,
+        "clearance": -0.03099770446567618,
+        "seconds_to_run": 5.475215673446655
+    },
+    {
+        "converged": true,
+        "length": 920,
+        "angle": -0.2818764134996828,
+        "clearance": -0.03173678387156542,
+        "seconds_to_run": 3.8412790298461914
+    },
+    {
+        "converged": true,
+        "length": 925,
+        "angle": -0.45680794099194644,
+        "clearance": -0.03359448642527241,
+        "seconds_to_run": 13.473331451416016
+    },
+    {
+        "converged": true,
+        "length": 930,
+        "angle": -0.6483506367579119,
+        "clearance": -0.034108270585988976,
+        "seconds_to_run": 4.068140745162964
+    },
+    {
+        "converged": true,
+        "length": 935,
+        "angle": -0.8481033010200607,
+        "clearance": -0.03740330273683412,
+        "seconds_to_run": 5.561960935592651
+    },
+    {
+        "converged": false,
+        "length": 940,
+        "angle": null,
+        "clearance": null,
+        "seconds_to_run": 90.03975296020508
+    },
+    {
+        "converged": true,
+        "length": 945,
+        "angle": -1.283896578056232,
+        "clearance": -0.03418600636939573,
+        "seconds_to_run": 7.356595039367676
+    }
+]

@@ -7,7 +7,7 @@ import logging
 from .line import get_line
 from .analysis_type import get_analysis_type
 from .humpback import safe_get_humpback_link
-from .adjust_length import adjust_length
+from .length import adjust_length
 
 logger = logging.getLogger(name=__name__)
 
@@ -47,7 +47,8 @@ AdjustVCMA0Output = TypedDict(
 
 
 def adjust_VCM_A0(
-    model: OrcFxAPI.Model, expected_VCM_A0: float
+    model: OrcFxAPI.Model,
+    expected_VCM_A0: float,
 ) -> AdjustVCMA0Output:
     vcm_link = get_vcm_link(model=model)
     humpback_link = safe_get_humpback_link(model=model)

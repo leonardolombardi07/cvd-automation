@@ -625,7 +625,6 @@ def line_cvd(model: OrcFxAPI.Model, data: Data):
     line_handle = model.CreateObject(OrcFxAPI.otLine)
 
     line_handle.name = data[4]['Name_line']
-    logger.debug('Now creating...', data[4]['Name_line'])
     line_handle.IncludeTorsion = 'No'
     line_handle.TopEnd = 'End A'
     line_handle.PyModel = '(none)'
@@ -721,7 +720,6 @@ def vcm_3d_buoys(model: OrcFxAPI.Model, data: Data):
 
             vcm_3d_buoy.Name = data[k]['Name_buoy']
 
-            logger.debug('Now creating...', data[k]['Name_buoy'])
             vcm_3d_buoy.IncludedInStatics = 'Yes'
             vcm_3d_buoy.InitialX = data[k]['InitialPositionX']
             vcm_3d_buoy.InitialY = data[k]['InitialPositionY']
@@ -770,7 +768,6 @@ def vcm_3d_buoys(model: OrcFxAPI.Model, data: Data):
 
             vcm_3d_buoy.Name = data[k]['Name_buoy']
 
-            logger.debug('Now creating...', data[k]['Name_buoy'])
             vcm_3d_buoy.IncludedInStatics = 'Yes'
             vcm_3d_buoy.InitialX = data[k]['InitialPositionX']
             vcm_3d_buoy.InitialY = data[k]['InitialPositionY']
@@ -812,8 +809,6 @@ def winch_cvd(model: OrcFxAPI.Model, data: Data):
 
         winch_handle.Name = data[25]['Name_winch']
 
-        logger.debug('Now creating...', data[25]['Name_winch'])
-
         winch_handle.WinchType = 'Simple'
         winch_handle.Connection[0] = data[25]['WinchType_Connection1']
         winch_handle.ConnectionX[0] = data[25]['Connection_X_Fixed']
@@ -845,8 +840,6 @@ def winch_cvd(model: OrcFxAPI.Model, data: Data):
         winch_handle = model.CreateObject(OrcFxAPI.otWinch)
 
         winch_handle.Name = data[20]['Name_winch']
-
-        logger.debug('Now creating...', data[20]['Name_winch'])
 
         winch_handle.WinchType = 'Simple'
         winch_handle.Connection[0] = data[20]['WinchType_Connection1']
@@ -886,8 +879,6 @@ def links_cvd(model: OrcFxAPI.Model, data: Data):
             links_handle = model.CreateObject(OrcFxAPI.otLink)
 
             links_handle.Name = data[n]['Name_link']
-
-            logger.debug('Now creating...', data[n]['Name_link'])
 
             links_handle.LinkType = 'Tether'
 
@@ -931,8 +922,6 @@ def links_cvd(model: OrcFxAPI.Model, data: Data):
             links_handle = model.CreateObject(OrcFxAPI.otLink)
 
             links_handle.Name = data[n]['Name_link']
-
-            logger.debug('Now creating...', data[n]['Name_link'])
 
             links_handle.LinkType = 'Tether'
 
