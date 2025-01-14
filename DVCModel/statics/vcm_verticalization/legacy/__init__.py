@@ -137,7 +137,7 @@ class FineTuneResult(TypedDict):
     iterations: List[IterationResult]
 
 
-def calculate_statics_until_vcm_verticalization(
+def verticalize(
     model: OrcFxAPI.Model,
     analysis_type: AnalysisType,
     max_vcm_rotation_2_angle: float,

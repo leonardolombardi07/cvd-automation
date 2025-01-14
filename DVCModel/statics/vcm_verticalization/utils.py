@@ -4,7 +4,6 @@ import time
 import logging
 from typing import (
     cast,
-    List,
 )
 
 # Internal imports
@@ -20,7 +19,7 @@ from ...shared_types import (
 from ...utils import (
     adjust_length,
     adjust_seabed,
-    adjust_VCM_A0,
+    adjust_VCM_A0 as _adjust_VCM_A0,
 )
 from ...results import (
     get_line_min_vertical_seabed_clearance,
@@ -78,18 +77,27 @@ def run_iteration(
     length: float,
     analysis_type: AnalysisType,
     seabed_profile_type: SeabedProfileType,
+    expected_VCM_A0: float,
+    adjust_VCM_A0: bool,
 ) -> VerticalizationIteration:
     """
     Execute a single iteration with the given length.
     """
 
-    def _try_to_calculate_statics_until_convergence_and_adjust_seabed(
-        model: OrcFxAPI.Model,
-        seabed_profile_type: SeabedProfileType,
-    ) -> None:
+    def _run_statics() -> None:
         try_to_calculate_statics_until_convergence(
             model=model,
         )
+
+        if adjust_VCM_A0:
+            _adjust_VCM_A0(
+                model=model,
+                expected_VCM_A0=expected_VCM_A0,
+            )
+            smart_calculate_statics(
+                model=model,
+            )
+
         adjust_seabed(
             model=model,
             seabed_profile_type=seabed_profile_type,
@@ -102,13 +110,12 @@ def run_iteration(
 
     try:
         logger.info('')
-        logger.info(f'Running iteration with length {length}m')
+        logger.info(
+            f'Running iteration with length {length}m, tolerance={model.general.StaticsTolerance}'
+        )
 
         adjust_length(model=model, new_length=length)
-        _try_to_calculate_statics_until_convergence_and_adjust_seabed(
-            model=model,
-            seabed_profile_type=seabed_profile_type,
-        )
+        _run_statics()
 
         clearance = get_line_min_vertical_seabed_clearance(
             model=model,
@@ -137,6 +144,7 @@ def run_iteration(
         logger.error(
             f'Iteration failed at length {length}m: {str(e)}, seconds_to_run={seconds_to_run:.2f}s'
         )
+        logger.error(e)
         return {
             'converged': False,
             'length': length,
@@ -144,36 +152,3 @@ def run_iteration(
             'clearance': None,
             'seconds_to_run': seconds_to_run,
         }
-
-
-def adjusted_VCM_A0_verticalization(
-    model: OrcFxAPI.Model,
-    initial_length: float,
-    analysis_type: AnalysisType,
-    seabed_profile_type: SeabedProfileType,
-    expected_VCM_A0: float,
-    bounds: SearchBounds,
-) -> List[VerticalizationIteration]:
-    iterations: List[VerticalizationIteration] = []
-
-    first_iteration = run_iteration(
-        model=model,
-        analysis_type=analysis_type,
-        seabed_profile_type=seabed_profile_type,
-        length=initial_length,
-    )
-
-    adjusted = adjust_VCM_A0(
-        model=model,
-        expected_VCM_A0=expected_VCM_A0,
-    )
-    last_iteration = run_iteration(
-        model=model,
-        analysis_type=analysis_type,
-        seabed_profile_type=seabed_profile_type,
-        length=adjusted['new_length'],
-    )
-
-    iterations.extend([first_iteration, last_iteration])
-
-    return iterations

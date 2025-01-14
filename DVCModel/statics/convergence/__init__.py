@@ -15,10 +15,10 @@ from ...utils import (
 logger = logging.getLogger(name=__name__)
 
 
-DEFAULT_SECONDS_TO_FALLBACK_TO_QUICK = 5
+DEFAULT_SECONDS_TO_FALLBACK_TO_QUICK = 10
 DEFAULT_SECONDS_TO_ABORT_QUICK = 140
-DEFAULT_X_TO_MOVE_VCM_ON_QUICK = 50  # meters
-DEFAULT_Z_BELOW_SEABED_AMOUNT_TO_MOVE_VCM_ON_QUICK = -50  # meters
+DEFAULT_X_TO_MOVE_VCM_ON_QUICK = 200  # meters
+DEFAULT_Z_BELOW_SEABED_AMOUNT_TO_MOVE_VCM_ON_QUICK = -200  # meters
 
 
 def try_to_calculate_statics_until_convergence(

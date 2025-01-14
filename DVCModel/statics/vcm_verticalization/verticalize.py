@@ -28,7 +28,6 @@ from .utils import (
     needs_dredging,
     is_valid_iteration,
     run_iteration,
-    adjusted_VCM_A0_verticalization,
 )
 from ...utils import (
     adjust_model_to_case,
@@ -62,6 +61,8 @@ def verticalize(
             model=model,
             target_case='static',
         )
+
+        model.general.StaticsTolerance = tolerance
 
         water_depth: float = model.environment.WaterDepth
 
@@ -97,14 +98,14 @@ def verticalize(
         elapsed_seconds = 0
 
         while elapsed_seconds < timeout:
-            model.general.StaticsTolerance = INCREASED_STATICS_TOLERANCE
             iteration = run_iteration(
                 model=model,
                 length=length,
                 analysis_type=analysis_type,
                 seabed_profile_type=seabed_profile_type,
+                expected_VCM_A0=expected_VCM_A0,
+                adjust_VCM_A0=False,
             )
-            model.general.StaticsTolerance = default_statics_tolerance
 
             iterations.append(iteration)
 
@@ -126,15 +127,15 @@ def verticalize(
 
                 model.general.StaticsTolerance = default_statics_tolerance
 
-                adjusted_VCM_A0_iterations = adjusted_VCM_A0_verticalization(
-                    model=model,
-                    initial_length=length,
-                    analysis_type=analysis_type,
-                    seabed_profile_type=seabed_profile_type,
-                    expected_VCM_A0=expected_VCM_A0,
-                    bounds=bounds,
-                )
-                iterations.extend(adjusted_VCM_A0_iterations)
+                # adjusted_VCM_A0_iterations = adjusted_VCM_A0_verticalization(
+                #     model=model,
+                #     initial_length=length,
+                #     analysis_type=analysis_type,
+                #     seabed_profile_type=seabed_profile_type,
+                #     expected_VCM_A0=expected_VCM_A0,
+                #     bounds=bounds,
+                # )
+                # iterations.extend(adjusted_VCM_A0_iterations)
 
                 return {
                     'status': 'success',
@@ -159,16 +160,20 @@ def verticalize(
             'iterations': iterations,
         }
 
-    initial_verticalization = _verticalize_with_tolerance(
-        tolerance=INCREASED_STATICS_TOLERANCE,
-    )
-
-    if initial_verticalization['status'] == 'success':
-        return _verticalize_with_tolerance(
-            tolerance=default_statics_tolerance,
+    try:
+        increased_statics_verticalization = _verticalize_with_tolerance(
+            tolerance=INCREASED_STATICS_TOLERANCE,
         )
 
-    return initial_verticalization
+        if increased_statics_verticalization['status'] == 'success':
+            return _verticalize_with_tolerance(
+                tolerance=default_statics_tolerance,
+            )
+
+        return increased_statics_verticalization
+
+    finally:
+        model.general.StaticsTolerance = default_statics_tolerance
 
 
 def _get_initial_length(
@@ -306,45 +311,48 @@ def _predict_next_length(
         [it for it in iterations if it['converged']],
     )
 
-    if len(converged_iterations) < 2:
-        if not historical_data:
-            """
-                k = final_angle - initial_angle / final_length - initial_length
-                We have initial angle and length, the final angle is the target angle
-                so we can calculate the final length.
+    # If len(converged_iterations) > 5 and it has positive and negative angles, use historical data
+    if (
+        len(converged_iterations) > 5
+        and any(it['angle'] < 0 for it in converged_iterations)
+        and any(it['angle'] > 0 for it in converged_iterations)
+    ):
+        logger.info(
+            'Predicted with interpolation: using converged iterations to predict next length'
+        )
+        return _predict_length_from_interpolation(
+            current_length=current_length,
+            data=converged_iterations,
+            bounds=bounds,
+        )
 
-                Considering k = x (every increase of 1 meters in length, the angle decreases by 1 degree)
+    if historical_data:
+        logger.info(
+            'Predicted with interpolation: using historical data to predict next length'
+        )
+        return _predict_length_from_interpolation(
+            current_length=current_length,
+            data=cast(
+                List[ConvergedVerticalizationIteration],
+                [it for it in historical_data if it['converged']],
+            ),
+            bounds=bounds,
+        )
 
-                final_length = initial_length + (target_angle - initial_angle) / x
-            """
+    """
+        k = final_angle - initial_angle / final_length - initial_length
+        We have initial angle and length, the final angle is the target angle
+        so we can calculate the final length.
 
-            logger.info(
-                'Predicted with formula: initial_length + (target_angle - initial_angle) / -1'
-            )
+        Considering k = x (every increase of 1 meters in length, the angle decreases by 1 degree)
 
-            return current_length + (target_angle - current_angle) / -1
-
-        else:
-            logger.info(
-                'Predicted with interpolation: no converged iterations, using historical data'
-            )
-            return _predict_length_from_interpolation(
-                current_length=current_length,
-                data=cast(
-                    List[ConvergedVerticalizationIteration],
-                    [it for it in historical_data if it['converged']],
-                ),
-                bounds=bounds,
-            )
-
+        final_length = initial_length + (target_angle - initial_angle) / x
+    """
     logger.info(
-        'Predicted with interpolation: using converged iterations to predict next length'
+        'Predicted with formula: current_length + (target_angle - current_angle) / -1'
     )
-    return _predict_length_from_interpolation(
-        current_length=current_length,
-        data=converged_iterations,
-        bounds=bounds,
-    )
+
+    return current_length + (target_angle - current_angle) / -1
 
 
 def _predict_length_from_interpolation(

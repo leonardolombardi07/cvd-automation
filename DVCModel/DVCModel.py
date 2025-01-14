@@ -1,6 +1,6 @@
 # External imports
 import OrcFxAPI  # type: ignore
-from typing import Union, List
+from typing import Union
 
 # Internal imports
 from .shared_types import (
@@ -32,14 +32,16 @@ from .statics import (
     run_statics,
     run_verticalization_study,
     VerticalizationStudyResult,
-    verticalize,
+    # verticalize,
     VerticalizationResult,
-    VerticalizationIteration,
     DEFAULT_VERTICALIZATION_STUDY_LENGTH_STEP,
     DEFAULT_VERTICALIZATION_TIMEOUT,
     DEFAULT_SECONDS_TO_FALLBACK_TO_QUICK,
     DEFAULT_SECONDS_TO_ABORT_QUICK,
 )
+
+# TODO: delete later
+from .statics.vcm_verticalization.test import verticalize
 
 
 class DVCModel:
@@ -131,8 +133,8 @@ class DVCModel:
 
     def Verticalize(
         self,
+        initial_length: Union[float, None] = None,
         timeout: int = DEFAULT_VERTICALIZATION_TIMEOUT,
-        historical_data: Union[List[VerticalizationIteration], None] = None,
     ) -> VerticalizationResult:
         inputs = self._inputs
         validation_criteria = inputs['validation_criteria']
@@ -148,8 +150,8 @@ class DVCModel:
             min_line_vertical_seabed_clearance=validation_criteria[
                 'min_line_vertical_seabed_clearance'
             ],
+            initial_length=initial_length,
             timeout=timeout,
-            historical_data=historical_data,
         )
 
         set_static_results_tag(
