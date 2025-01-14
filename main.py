@@ -101,7 +101,7 @@ def _get_configuration_length_adjustment(
     # L0 = length of base configuration
     # We are returning -c/a
 
-    a = -1
+    a = -1  # This is a rough estimate
 
     buoys = config['buoys']
     deadweights = config['deadweights']
