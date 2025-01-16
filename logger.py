@@ -34,11 +34,17 @@ class ParallelLoggerManager:
         if filename is None:
             filename = f'{current_id}.log'
 
+        filepath = os.path.join(
+            self.log_files_dirpath,
+            f'{filename}',
+        )
+        os.makedirs(
+            os.path.dirname(filepath),
+            exist_ok=True,
+        )
+
         handler = logging.FileHandler(
-            filename=os.path.join(
-                self.log_files_dirpath,
-                f'{filename}',
-            ),
+            filename=filepath,
             mode='w',
         )
 

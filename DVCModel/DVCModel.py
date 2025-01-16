@@ -26,22 +26,21 @@ from .configuration import (
     set_model_to_configuration,
     validate_configuration,
     ConfigurationValidations,
+    ConfigurationBuoySubmergedMassMatchStrategy,
+    ConfigurationDeadweightMassMatchStrategy,
 )
 from .dynamics import run_dynamic_heave_up_simulation, DynamicHeaveUpOptions
 from .statics import (
     run_statics,
     run_verticalization_study,
     VerticalizationStudyResult,
-    # verticalize,
+    verticalize,
     VerticalizationResult,
     DEFAULT_VERTICALIZATION_STUDY_LENGTH_STEP,
     DEFAULT_VERTICALIZATION_TIMEOUT,
     DEFAULT_SECONDS_TO_FALLBACK_TO_QUICK,
     DEFAULT_SECONDS_TO_ABORT_QUICK,
 )
-
-# TODO: delete later
-from .statics.vcm_verticalization.test import verticalize
 
 
 class DVCModel:
@@ -99,13 +98,20 @@ class DVCModel:
             model=self._model,
         )
 
-    def SetConfiguration(self, config: Configuration) -> None:
+    def SetConfiguration(
+        self,
+        config: Configuration,
+        buoy_submerged_mass_match_strategy: ConfigurationBuoySubmergedMassMatchStrategy = 'exact',
+        deadweight_mass_match_strategy: ConfigurationDeadweightMassMatchStrategy = 'exact',
+    ) -> None:
         # LLO: we don't validate the config here.
         # If for some reason the caller want to use an invalid config,
         # it's their responsibility to validate it before calling this method.
         set_model_to_configuration(
             model=self._model,
             config=config,
+            buoy_submerged_mass_match_strategy=buoy_submerged_mass_match_strategy,
+            deadweight_mass_match_strategy=deadweight_mass_match_strategy,
         )
 
     def ValidateConfiguration(self) -> ConfigurationValidations:

@@ -1,0 +1,1295 @@
+0s - Running analysis for 0553.
+0s - Running verticalization for base configuration (no buoys or deadweights).
+0s - Creating base model...
+0s - Inputs
+0s - {
+    "project": {
+        "analysis_id": "CA-ANA-CVD1-550T-0553",
+        "project_title": "CVD 1\u00aa, LAN\u00c7AMENTO E CVD 2\u00aa UEH (CVD de 1\u00aa MSP-M2-02) 7-MRL-156HP-RJS FPSO ANNA NERY",
+        "technical_report_tag": null,
+        "technical_report_rev": ""
+    },
+    "analysis": {
+        "analysis_type": "CVD1a",
+        "vessel_buoys": "PLSV 550t",
+        "vessel_to_issue_report": "PLSV 550t",
+        "DPM": 35.0,
+        "water_depth": 945.0,
+        "limiting_Hs": 3.0
+    },
+    "VCM": {
+        "document_tag": "DS700105662",
+        "document_rev": "B",
+        "alpha": 45.0,
+        "seabed_profile_type": "0, 4, 8, 12m from flange",
+        "A0": 3224.0,
+        "A45": 3224.0,
+        "A810": 3224.0,
+        "A12": 3224.0,
+        "B": 983.0,
+        "C": 1018.0,
+        "D": -7.0,
+        "E": 1227.0,
+        "F": 1637.0,
+        "G": 1371.0,
+        "H": null,
+        "weight_in_water": 1664.0,
+        "weight_in_air": 1913.0
+    },
+    "line": {
+        "document_tag": "FD-2173",
+        "document_rev": "A",
+        "type": "UEH",
+        "manufacturer": "MFX do Brasil",
+        "internal_diameter": null,
+        "outside_diameter": 0.1194,
+        "weight_in_air_empty": 24.28,
+        "weight_in_air_full": null,
+        "weight_in_water_empty": 15.12,
+        "weight_in_water_full": null,
+        "bending_stiffness": 3.7,
+        "axial_stiffness": 328000.0,
+        "content_density": null,
+        "installation_condition": "full of hydraulic fluid"
+    },
+    "bending_restrictor": {
+        "document_tag": "002-193-023",
+        "document_rev": "0.0",
+        "outside_diameter": 0.2715,
+        "weight_in_air": 109.0,
+        "weight_in_water": 94.83,
+        "total_free_length": 1.099,
+        "locking_bending_radius": 0.899,
+        "dry_annulus_bending_moment_at_locking_bending_radius": 4.115684093437152,
+        "flooded_annulus_bending_moment_at_locking_bending_radius": 4.115684093437152
+    },
+    "end_fitting": {
+        "document_tag": "002-193-024",
+        "document_rev": "0.0",
+        "weight_in_air": 110.0,
+        "weight_in_water": 95.7,
+        "length": 0.5,
+        "outside_diameter": 0.33
+    },
+    "adapter": null,
+    "bending_stiffness": null,
+    "validation_criteria": {
+        "max_vcm_rotation_2_angle": 0.5,
+        "max_vcm_flange_tension_force": null,
+        "max_vcm_flange_shear_force": null,
+        "max_vcm_flange_bending_moment": null,
+        "line_minimum_bending_radius": 0.72,
+        "min_line_vertical_seabed_clearance": 0.5,
+        "max_bending_restrictor_bending_moment": 12.258312499999999,
+        "max_bending_restrictor_bending_moment_percentage": 0.8,
+        "max_bending_restrictor_shear_force": null,
+        "bending_restrictor_end_position": 1.599,
+        "min_distance_between_buoy_positions": 3,
+        "max_buoys_submerged_mass_per_position": 2000,
+        "min_distance_between_buoys_and_vcm_flange": 3,
+        "min_distance_between_buoys_and_br_end": 0.1,
+        "max_number_of_buoys_per_position": 2,
+        "min_distance_between_deadweight_positions": 0.5,
+        "max_deadweights_mass_per_position": 0.24,
+        "min_distance_between_deadweights_and_vcm_flange": 3,
+        "min_distance_between_deadweights_and_br_end": 0.1,
+        "expected_distance_between_humpback_slings": 3,
+        "min_distance_between_humpback_and_br_end": 0.2
+    },
+    "available_buoys": [
+        {
+            "submerged_mass": 114,
+            "max_per_position": 3
+        },
+        {
+            "submerged_mass": 754,
+            "max_per_position": 2
+        },
+        {
+            "submerged_mass": 1154,
+            "max_per_position": 2
+        }
+    ],
+    "available_deadweights": [
+        {
+            "mass": 0.12,
+            "max_per_position": 3
+        }
+    ]
+}
+0s - Registering license not found handler...
+0s - Starting verticalization search with bounds:
+  length [803.25, 945.00] m,
+  angle [-0.50, 0.50] deg,
+  min clearance 0.50 m
+0s - Starting length (896.4550719227898m) corresponds to 95% of water depth
+0s - 
+0s - Running iteration with length 896.4550719227898m, tolerance=2.5e-05
+0s - Calculating statics with "Quick" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+10s - Could not converge after 10s
+10s - Setting line StaticsStep1 to "Quick", moving the VCM > \/ 
+                        to (200, -200 below seabed)m coordinates
+                        and calculating statics
+                        (will abort after 140s if it does not converge)...
+14s - Iteration converged at length 896.4550719227898m: angle=8.97 deg, clearance=2.73m, seconds_to_run=14.23s
+14s - Elapsed time: 14.24s
+14s - 
+14s - Running iteration with length 897.4550719227898m, tolerance=2.5e-05
+14s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+17s - Iteration converged at length 897.4550719227898m: angle=6.72 deg, clearance=2.47m, seconds_to_run=3.02s
+17s - Elapsed time: 17.27s
+17s - 
+17s - Running iteration with length 898.4550719227898m, tolerance=2.5e-05
+17s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+19s - Iteration converged at length 898.4550719227898m: angle=4.96 deg, clearance=2.18m, seconds_to_run=2.37s
+19s - Elapsed time: 19.64s
+19s - 
+19s - Running iteration with length 898.5550719227898m, tolerance=2.5e-05
+19s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+21s - Iteration converged at length 898.5550719227898m: angle=4.80 deg, clearance=2.15m, seconds_to_run=1.15s
+21s - Elapsed time: 20.80s
+21s - 
+21s - Running iteration with length 898.6550719227898m, tolerance=2.5e-05
+21s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+23s - Iteration converged at length 898.6550719227898m: angle=4.65 deg, clearance=2.12m, seconds_to_run=2.47s
+23s - Elapsed time: 23.28s
+23s - 
+23s - Running iteration with length 898.7550719227899m, tolerance=2.5e-05
+23s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+24s - Iteration converged at length 898.7550719227899m: angle=4.50 deg, clearance=2.08m, seconds_to_run=1.07s
+24s - Elapsed time: 24.35s
+24s - 
+24s - Running iteration with length 898.8550719227899m, tolerance=2.5e-05
+24s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+25s - Iteration converged at length 898.8550719227899m: angle=4.35 deg, clearance=2.05m, seconds_to_run=0.99s
+25s - Elapsed time: 25.34s
+25s - 
+25s - Running iteration with length 898.9550719227899m, tolerance=2.5e-05
+25s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+26s - Iteration converged at length 898.9550719227899m: angle=4.20 deg, clearance=2.02m, seconds_to_run=1.19s
+26s - Elapsed time: 26.53s
+26s - 
+26s - Running iteration with length 899.0550719227899m, tolerance=2.5e-05
+26s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+27s - Iteration converged at length 899.0550719227899m: angle=4.06 deg, clearance=1.99m, seconds_to_run=0.97s
+27s - Elapsed time: 27.51s
+27s - 
+27s - Running iteration with length 899.15507192279m, tolerance=2.5e-05
+27s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+28s - Iteration converged at length 899.15507192279m: angle=3.92 deg, clearance=1.95m, seconds_to_run=1.10s
+28s - Elapsed time: 28.62s
+28s - 
+28s - Running iteration with length 899.25507192279m, tolerance=2.5e-05
+28s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+29s - Iteration converged at length 899.25507192279m: angle=3.78 deg, clearance=1.92m, seconds_to_run=1.01s
+29s - Elapsed time: 29.64s
+29s - 
+29s - Running iteration with length 899.35507192279m, tolerance=2.5e-05
+29s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+30s - Iteration converged at length 899.35507192279m: angle=3.65 deg, clearance=1.89m, seconds_to_run=1.08s
+30s - Elapsed time: 30.73s
+30s - 
+30s - Running iteration with length 899.45507192279m, tolerance=2.5e-05
+30s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+32s - Iteration converged at length 899.45507192279m: angle=3.52 deg, clearance=1.85m, seconds_to_run=1.04s
+32s - Elapsed time: 31.77s
+32s - 
+32s - Running iteration with length 899.55507192279m, tolerance=2.5e-05
+32s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+33s - Iteration converged at length 899.55507192279m: angle=3.39 deg, clearance=1.82m, seconds_to_run=1.04s
+33s - Elapsed time: 32.81s
+33s - 
+33s - Running iteration with length 899.6550719227901m, tolerance=2.5e-05
+33s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+34s - Iteration converged at length 899.6550719227901m: angle=3.26 deg, clearance=1.78m, seconds_to_run=1.21s
+34s - Elapsed time: 34.03s
+34s - 
+34s - Running iteration with length 899.7550719227901m, tolerance=2.5e-05
+34s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+35s - Iteration converged at length 899.7550719227901m: angle=3.14 deg, clearance=1.75m, seconds_to_run=1.46s
+35s - Elapsed time: 35.49s
+35s - 
+35s - Running iteration with length 899.8550719227901m, tolerance=2.5e-05
+35s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+36s - Iteration converged at length 899.8550719227901m: angle=3.01 deg, clearance=1.71m, seconds_to_run=1.16s
+36s - Elapsed time: 36.66s
+36s - 
+36s - Running iteration with length 899.9550719227901m, tolerance=2.5e-05
+36s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+37s - Iteration converged at length 899.9550719227901m: angle=2.89 deg, clearance=1.68m, seconds_to_run=1.06s
+37s - Elapsed time: 37.72s
+37s - 
+37s - Running iteration with length 900.0550719227901m, tolerance=2.5e-05
+37s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+39s - Iteration converged at length 900.0550719227901m: angle=2.77 deg, clearance=1.64m, seconds_to_run=1.10s
+39s - Elapsed time: 38.83s
+39s - 
+39s - Running iteration with length 900.1550719227902m, tolerance=2.5e-05
+39s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+40s - Iteration converged at length 900.1550719227902m: angle=2.65 deg, clearance=1.60m, seconds_to_run=1.15s
+40s - Elapsed time: 39.99s
+40s - 
+40s - Running iteration with length 900.2550719227902m, tolerance=2.5e-05
+40s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+41s - Iteration converged at length 900.2550719227902m: angle=2.54 deg, clearance=1.57m, seconds_to_run=1.20s
+41s - Elapsed time: 41.20s
+41s - 
+41s - Running iteration with length 900.3550719227902m, tolerance=2.5e-05
+41s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+42s - Iteration converged at length 900.3550719227902m: angle=2.42 deg, clearance=1.53m, seconds_to_run=1.14s
+42s - Elapsed time: 42.34s
+42s - 
+42s - Running iteration with length 900.4550719227902m, tolerance=2.5e-05
+42s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+43s - Iteration converged at length 900.4550719227902m: angle=2.31 deg, clearance=1.49m, seconds_to_run=1.40s
+44s - Elapsed time: 43.75s
+44s - 
+44s - Running iteration with length 900.5550719227903m, tolerance=2.5e-05
+44s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+45s - Iteration converged at length 900.5550719227903m: angle=2.20 deg, clearance=1.45m, seconds_to_run=1.09s
+45s - Elapsed time: 44.84s
+45s - 
+45s - Running iteration with length 900.6550719227903m, tolerance=2.5e-05
+45s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+46s - Iteration converged at length 900.6550719227903m: angle=2.09 deg, clearance=1.41m, seconds_to_run=1.05s
+46s - Elapsed time: 45.89s
+46s - 
+46s - Running iteration with length 900.7550719227903m, tolerance=2.5e-05
+46s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+47s - Iteration converged at length 900.7550719227903m: angle=1.98 deg, clearance=1.37m, seconds_to_run=1.15s
+47s - Elapsed time: 47.05s
+47s - 
+47s - Running iteration with length 900.8550719227903m, tolerance=2.5e-05
+47s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+48s - Iteration converged at length 900.8550719227903m: angle=1.88 deg, clearance=1.34m, seconds_to_run=1.04s
+48s - Elapsed time: 48.10s
+48s - 
+48s - Running iteration with length 900.9550719227904m, tolerance=2.5e-05
+48s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+49s - Iteration converged at length 900.9550719227904m: angle=1.77 deg, clearance=1.30m, seconds_to_run=1.04s
+49s - Elapsed time: 49.15s
+49s - 
+49s - Running iteration with length 901.0550719227904m, tolerance=2.5e-05
+49s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+50s - Iteration converged at length 901.0550719227904m: angle=1.67 deg, clearance=1.26m, seconds_to_run=1.01s
+50s - Elapsed time: 50.16s
+50s - 
+50s - Running iteration with length 901.1550719227904m, tolerance=2.5e-05
+50s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+51s - Iteration converged at length 901.1550719227904m: angle=1.57 deg, clearance=1.22m, seconds_to_run=1.01s
+51s - Elapsed time: 51.18s
+51s - 
+51s - Running iteration with length 901.2550719227904m, tolerance=2.5e-05
+51s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+52s - Iteration converged at length 901.2550719227904m: angle=1.47 deg, clearance=1.18m, seconds_to_run=1.12s
+52s - Elapsed time: 52.30s
+52s - 
+52s - Running iteration with length 901.3550719227904m, tolerance=2.5e-05
+52s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+53s - Iteration converged at length 901.3550719227904m: angle=1.37 deg, clearance=1.13m, seconds_to_run=1.23s
+53s - Elapsed time: 53.53s
+53s - 
+53s - Running iteration with length 901.4550719227905m, tolerance=2.5e-05
+53s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+55s - Iteration converged at length 901.4550719227905m: angle=1.27 deg, clearance=1.09m, seconds_to_run=1.58s
+55s - Elapsed time: 55.13s
+55s - 
+55s - Running iteration with length 901.5550719227905m, tolerance=2.5e-05
+55s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+56s - Iteration converged at length 901.5550719227905m: angle=1.18 deg, clearance=1.05m, seconds_to_run=1.21s
+56s - Elapsed time: 56.34s
+56s - 
+56s - Running iteration with length 901.6550719227905m, tolerance=2.5e-05
+56s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+57s - Iteration converged at length 901.6550719227905m: angle=1.08 deg, clearance=1.01m, seconds_to_run=1.10s
+57s - Elapsed time: 57.45s
+57s - 
+57s - Running iteration with length 901.7550719227905m, tolerance=2.5e-05
+57s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+58s - Iteration converged at length 901.7550719227905m: angle=0.99 deg, clearance=0.97m, seconds_to_run=1.17s
+58s - Elapsed time: 58.63s
+58s - 
+58s - Running iteration with length 901.8550719227906m, tolerance=2.5e-05
+58s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+60s - Iteration converged at length 901.8550719227906m: angle=0.90 deg, clearance=0.92m, seconds_to_run=1.34s
+60s - Elapsed time: 59.98s
+60s - 
+60s - Running iteration with length 901.9550719227906m, tolerance=2.5e-05
+60s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+63s - Iteration converged at length 901.9550719227906m: angle=0.80 deg, clearance=0.88m, seconds_to_run=3.31s
+63s - Elapsed time: 63.30s
+63s - 
+63s - Running iteration with length 902.0550719227906m, tolerance=2.5e-05
+63s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+64s - Iteration converged at length 902.0550719227906m: angle=0.71 deg, clearance=0.84m, seconds_to_run=1.34s
+64s - Elapsed time: 64.65s
+64s - 
+64s - Running iteration with length 902.1550719227906m, tolerance=2.5e-05
+64s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+66s - Iteration converged at length 902.1550719227906m: angle=0.63 deg, clearance=0.80m, seconds_to_run=1.39s
+66s - Elapsed time: 66.04s
+66s - 
+66s - Running iteration with length 902.2550719227906m, tolerance=2.5e-05
+66s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+67s - Iteration converged at length 902.2550719227906m: angle=0.54 deg, clearance=0.75m, seconds_to_run=1.23s
+67s - Elapsed time: 67.27s
+67s - 
+67s - Running iteration with length 902.3550719227907m, tolerance=2.5e-05
+67s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+68s - Iteration converged at length 902.3550719227907m: angle=0.45 deg, clearance=0.71m, seconds_to_run=1.07s
+68s - Verticalization search converged at:
+  length=902.36m:
+  angle=0.45 deg,
+  clearance=0.71m
+68s - First phase (without adjusting VCM A0) successful.
+Running second phase - now adjusting VCM A0.
+
+68s - Starting length (902.3550719227907m) corresponds to 95% of water depth
+68s - 
+68s - Running iteration with length 902.3550719227907m, tolerance=2.5e-05
+68s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+78s - Iteration failed at length 902.3550719227907m: 
+Error code: 29
+Operation was cancelled, seconds_to_run=10.08s
+78s - 
+Error code: 29
+Operation was cancelled
+78s - Elapsed time: 10.08s
+78s - 
+78s - Running iteration with length 923.6275359613953m, tolerance=2.5e-05
+78s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+88s - Could not converge after 10s
+88s - Setting line StaticsStep1 to "Quick", moving the VCM > \/ 
+                        to (200, -200 below seabed)m coordinates
+                        and calculating statics
+                        (will abort after 140s if it does not converge)...
+104s - Iteration converged at length 923.6275359613953m: angle=-0.44 deg, clearance=-0.03m, seconds_to_run=25.88s
+104s - Elapsed time: 35.96s
+104s - 
+104s - Running iteration with length 923.5275359613953m, tolerance=2.5e-05
+104s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+106s - Iteration converged at length 923.5275359613953m: angle=-0.44 deg, clearance=-0.03m, seconds_to_run=1.72s
+106s - Elapsed time: 37.69s
+106s - 
+106s - Running iteration with length 923.4275359613953m, tolerance=2.5e-05
+106s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+107s - Iteration converged at length 923.4275359613953m: angle=-0.44 deg, clearance=-0.03m, seconds_to_run=1.56s
+107s - Elapsed time: 39.26s
+107s - 
+107s - Running iteration with length 923.3275359613953m, tolerance=2.5e-05
+107s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+109s - Iteration converged at length 923.3275359613953m: angle=-0.44 deg, clearance=-0.03m, seconds_to_run=1.60s
+109s - Elapsed time: 40.86s
+109s - 
+109s - Running iteration with length 923.2275359613952m, tolerance=2.5e-05
+109s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+111s - Iteration converged at length 923.2275359613952m: angle=-0.43 deg, clearance=-0.03m, seconds_to_run=1.58s
+111s - Elapsed time: 42.44s
+111s - 
+111s - Running iteration with length 923.1275359613952m, tolerance=2.5e-05
+111s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+112s - Iteration converged at length 923.1275359613952m: angle=-0.43 deg, clearance=-0.03m, seconds_to_run=1.52s
+112s - Elapsed time: 43.97s
+112s - 
+112s - Running iteration with length 923.0275359613952m, tolerance=2.5e-05
+112s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+114s - Iteration converged at length 923.0275359613952m: angle=-0.42 deg, clearance=-0.03m, seconds_to_run=1.54s
+114s - Elapsed time: 45.52s
+114s - 
+114s - Running iteration with length 922.9275359613952m, tolerance=2.5e-05
+114s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+115s - Iteration converged at length 922.9275359613952m: angle=-0.42 deg, clearance=-0.03m, seconds_to_run=1.71s
+115s - Elapsed time: 47.23s
+115s - 
+115s - Running iteration with length 922.8275359613951m, tolerance=2.5e-05
+115s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+117s - Iteration converged at length 922.8275359613951m: angle=-0.42 deg, clearance=-0.03m, seconds_to_run=1.58s
+117s - Elapsed time: 48.82s
+117s - 
+117s - Running iteration with length 922.7275359613951m, tolerance=2.5e-05
+117s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+119s - Iteration converged at length 922.7275359613951m: angle=-0.41 deg, clearance=-0.03m, seconds_to_run=1.65s
+119s - Elapsed time: 50.48s
+119s - 
+119s - Running iteration with length 922.6275359613951m, tolerance=2.5e-05
+119s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+120s - Iteration converged at length 922.6275359613951m: angle=-0.41 deg, clearance=-0.03m, seconds_to_run=1.60s
+120s - Elapsed time: 52.09s
+120s - 
+120s - Running iteration with length 922.5275359613951m, tolerance=2.5e-05
+120s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+123s - Iteration converged at length 922.5275359613951m: angle=-0.40 deg, clearance=-0.03m, seconds_to_run=2.92s
+123s - Elapsed time: 55.02s
+123s - 
+123s - Running iteration with length 922.427535961395m, tolerance=2.5e-05
+123s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+125s - Iteration converged at length 922.427535961395m: angle=-0.40 deg, clearance=-0.03m, seconds_to_run=1.59s
+125s - Elapsed time: 56.61s
+125s - 
+125s - Running iteration with length 922.327535961395m, tolerance=2.5e-05
+125s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+126s - Iteration converged at length 922.327535961395m: angle=-0.40 deg, clearance=-0.03m, seconds_to_run=1.61s
+126s - Elapsed time: 58.23s
+126s - 
+126s - Running iteration with length 922.227535961395m, tolerance=2.5e-05
+126s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+128s - Iteration converged at length 922.227535961395m: angle=-0.39 deg, clearance=-0.03m, seconds_to_run=1.64s
+128s - Elapsed time: 59.88s
+128s - 
+128s - Running iteration with length 922.127535961395m, tolerance=2.5e-05
+128s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+130s - Iteration converged at length 922.127535961395m: angle=-0.39 deg, clearance=-0.03m, seconds_to_run=1.54s
+130s - Elapsed time: 61.43s
+130s - 
+130s - Running iteration with length 922.027535961395m, tolerance=2.5e-05
+130s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+131s - Iteration converged at length 922.027535961395m: angle=-0.38 deg, clearance=-0.03m, seconds_to_run=1.53s
+131s - Elapsed time: 62.96s
+131s - 
+131s - Running iteration with length 921.9275359613949m, tolerance=2.5e-05
+131s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+133s - Iteration converged at length 921.9275359613949m: angle=-0.38 deg, clearance=-0.03m, seconds_to_run=1.66s
+133s - Elapsed time: 64.63s
+133s - 
+133s - Running iteration with length 921.8275359613949m, tolerance=2.5e-05
+133s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+134s - Iteration converged at length 921.8275359613949m: angle=-0.38 deg, clearance=-0.03m, seconds_to_run=1.68s
+134s - Elapsed time: 66.32s
+134s - 
+134s - Running iteration with length 921.7275359613949m, tolerance=2.5e-05
+134s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+136s - Iteration converged at length 921.7275359613949m: angle=-0.37 deg, clearance=-0.03m, seconds_to_run=1.79s
+136s - Elapsed time: 68.11s
+136s - 
+136s - Running iteration with length 921.6275359613949m, tolerance=2.5e-05
+136s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+138s - Iteration converged at length 921.6275359613949m: angle=-0.37 deg, clearance=-0.03m, seconds_to_run=1.91s
+138s - Elapsed time: 70.02s
+138s - 
+138s - Running iteration with length 921.5275359613948m, tolerance=2.5e-05
+138s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+140s - Iteration converged at length 921.5275359613948m: angle=-0.37 deg, clearance=-0.03m, seconds_to_run=1.55s
+140s - Elapsed time: 71.58s
+140s - 
+140s - Running iteration with length 921.4275359613948m, tolerance=2.5e-05
+140s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+141s - Iteration converged at length 921.4275359613948m: angle=-0.36 deg, clearance=-0.03m, seconds_to_run=1.61s
+141s - Elapsed time: 73.20s
+141s - 
+141s - Running iteration with length 921.3275359613948m, tolerance=2.5e-05
+141s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+143s - Iteration converged at length 921.3275359613948m: angle=-0.36 deg, clearance=-0.03m, seconds_to_run=1.70s
+143s - Elapsed time: 74.90s
+143s - 
+143s - Running iteration with length 921.2275359613948m, tolerance=2.5e-05
+143s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+145s - Iteration converged at length 921.2275359613948m: angle=-0.35 deg, clearance=-0.03m, seconds_to_run=1.59s
+145s - Elapsed time: 76.49s
+145s - 
+145s - Running iteration with length 921.1275359613948m, tolerance=2.5e-05
+145s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+146s - Iteration converged at length 921.1275359613948m: angle=-0.35 deg, clearance=-0.03m, seconds_to_run=1.86s
+146s - Elapsed time: 78.37s
+146s - 
+146s - Running iteration with length 921.0275359613947m, tolerance=2.5e-05
+146s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+148s - Iteration converged at length 921.0275359613947m: angle=-0.35 deg, clearance=-0.03m, seconds_to_run=1.72s
+148s - Elapsed time: 80.09s
+148s - 
+148s - Running iteration with length 920.9275359613947m, tolerance=2.5e-05
+148s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+150s - Iteration converged at length 920.9275359613947m: angle=-0.34 deg, clearance=-0.03m, seconds_to_run=1.68s
+150s - Elapsed time: 81.78s
+150s - 
+150s - Running iteration with length 920.8275359613947m, tolerance=2.5e-05
+150s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+152s - Iteration converged at length 920.8275359613947m: angle=-0.34 deg, clearance=-0.03m, seconds_to_run=1.68s
+152s - Elapsed time: 83.47s
+152s - 
+152s - Running iteration with length 920.7275359613947m, tolerance=2.5e-05
+152s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+153s - Iteration converged at length 920.7275359613947m: angle=-0.33 deg, clearance=-0.03m, seconds_to_run=1.67s
+153s - Elapsed time: 85.14s
+153s - 
+153s - Running iteration with length 920.6275359613946m, tolerance=2.5e-05
+153s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+155s - Iteration converged at length 920.6275359613946m: angle=-0.33 deg, clearance=-0.03m, seconds_to_run=1.84s
+155s - Elapsed time: 86.99s
+155s - 
+155s - Running iteration with length 920.5275359613946m, tolerance=2.5e-05
+155s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+157s - Iteration converged at length 920.5275359613946m: angle=-0.32 deg, clearance=-0.03m, seconds_to_run=1.75s
+157s - Elapsed time: 88.75s
+157s - 
+157s - Running iteration with length 920.4275359613946m, tolerance=2.5e-05
+157s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+159s - Iteration converged at length 920.4275359613946m: angle=-0.32 deg, clearance=-0.03m, seconds_to_run=2.08s
+159s - Elapsed time: 90.84s
+159s - 
+159s - Running iteration with length 920.3275359613946m, tolerance=2.5e-05
+159s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+161s - Iteration converged at length 920.3275359613946m: angle=-0.32 deg, clearance=-0.03m, seconds_to_run=1.77s
+161s - Elapsed time: 92.62s
+161s - 
+161s - Running iteration with length 920.2275359613946m, tolerance=2.5e-05
+161s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+162s - Iteration converged at length 920.2275359613946m: angle=-0.31 deg, clearance=-0.03m, seconds_to_run=1.66s
+162s - Elapsed time: 94.29s
+162s - 
+162s - Running iteration with length 920.1275359613945m, tolerance=2.5e-05
+162s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+164s - Iteration converged at length 920.1275359613945m: angle=-0.31 deg, clearance=-0.03m, seconds_to_run=1.62s
+164s - Elapsed time: 95.91s
+164s - 
+164s - Running iteration with length 920.0275359613945m, tolerance=2.5e-05
+164s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+166s - Iteration converged at length 920.0275359613945m: angle=-0.30 deg, clearance=-0.03m, seconds_to_run=1.71s
+166s - Elapsed time: 97.62s
+166s - 
+166s - Running iteration with length 919.9275359613945m, tolerance=2.5e-05
+166s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+167s - Iteration converged at length 919.9275359613945m: angle=-0.30 deg, clearance=-0.03m, seconds_to_run=1.74s
+167s - Elapsed time: 99.37s
+167s - 
+167s - Running iteration with length 919.8275359613945m, tolerance=2.5e-05
+167s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+169s - Iteration converged at length 919.8275359613945m: angle=-0.30 deg, clearance=-0.03m, seconds_to_run=1.78s
+169s - Elapsed time: 101.15s
+169s - 
+169s - Running iteration with length 919.7275359613944m, tolerance=2.5e-05
+169s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+171s - Iteration converged at length 919.7275359613944m: angle=-0.29 deg, clearance=-0.03m, seconds_to_run=1.75s
+171s - Elapsed time: 102.90s
+171s - 
+171s - Running iteration with length 919.6275359613944m, tolerance=2.5e-05
+171s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+173s - Iteration converged at length 919.6275359613944m: angle=-0.29 deg, clearance=-0.03m, seconds_to_run=1.66s
+173s - Elapsed time: 104.57s
+173s - 
+173s - Running iteration with length 919.5275359613944m, tolerance=2.5e-05
+173s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+174s - Iteration converged at length 919.5275359613944m: angle=-0.28 deg, clearance=-0.03m, seconds_to_run=1.75s
+174s - Elapsed time: 106.33s
+174s - 
+174s - Running iteration with length 919.4275359613944m, tolerance=2.5e-05
+174s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+176s - Iteration converged at length 919.4275359613944m: angle=-0.28 deg, clearance=-0.03m, seconds_to_run=2.02s
+176s - Elapsed time: 108.35s
+176s - 
+176s - Running iteration with length 919.3275359613943m, tolerance=2.5e-05
+176s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+178s - Iteration converged at length 919.3275359613943m: angle=-0.28 deg, clearance=-0.03m, seconds_to_run=1.67s
+178s - Elapsed time: 110.03s
+178s - 
+178s - Running iteration with length 919.2275359613943m, tolerance=2.5e-05
+178s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+180s - Iteration converged at length 919.2275359613943m: angle=-0.27 deg, clearance=-0.03m, seconds_to_run=1.71s
+180s - Elapsed time: 111.75s
+180s - 
+180s - Running iteration with length 919.1275359613943m, tolerance=2.5e-05
+180s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+182s - Iteration converged at length 919.1275359613943m: angle=-0.27 deg, clearance=-0.03m, seconds_to_run=1.67s
+182s - Elapsed time: 113.43s
+182s - 
+182s - Running iteration with length 919.0275359613943m, tolerance=2.5e-05
+182s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+183s - Iteration converged at length 919.0275359613943m: angle=-0.26 deg, clearance=-0.03m, seconds_to_run=1.62s
+183s - Elapsed time: 115.06s
+183s - 
+183s - Running iteration with length 918.9275359613943m, tolerance=2.5e-05
+183s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+185s - Iteration converged at length 918.9275359613943m: angle=-0.26 deg, clearance=-0.03m, seconds_to_run=1.67s
+185s - Elapsed time: 116.73s
+185s - 
+185s - Running iteration with length 918.8275359613942m, tolerance=2.5e-05
+185s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+186s - Iteration converged at length 918.8275359613942m: angle=-0.26 deg, clearance=-0.03m, seconds_to_run=1.64s
+186s - Elapsed time: 118.37s
+186s - 
+186s - Running iteration with length 918.7275359613942m, tolerance=2.5e-05
+186s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+188s - Iteration converged at length 918.7275359613942m: angle=-0.25 deg, clearance=-0.03m, seconds_to_run=1.66s
+188s - Elapsed time: 120.03s
+188s - 
+188s - Running iteration with length 918.6275359613942m, tolerance=2.5e-05
+188s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+190s - Iteration converged at length 918.6275359613942m: angle=-0.25 deg, clearance=-0.03m, seconds_to_run=1.60s
+190s - Elapsed time: 121.64s
+190s - 
+190s - Running iteration with length 918.5275359613942m, tolerance=2.5e-05
+190s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+191s - Iteration converged at length 918.5275359613942m: angle=-0.24 deg, clearance=-0.03m, seconds_to_run=1.71s
+191s - Elapsed time: 123.36s
+191s - 
+191s - Running iteration with length 918.4275359613941m, tolerance=2.5e-05
+191s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+193s - Iteration converged at length 918.4275359613941m: angle=-0.24 deg, clearance=-0.03m, seconds_to_run=1.63s
+193s - Elapsed time: 124.99s
+193s - 
+193s - Running iteration with length 918.3275359613941m, tolerance=2.5e-05
+193s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+195s - Iteration converged at length 918.3275359613941m: angle=-0.24 deg, clearance=-0.03m, seconds_to_run=1.79s
+195s - Elapsed time: 126.79s
+195s - 
+195s - Running iteration with length 918.2275359613941m, tolerance=2.5e-05
+195s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+197s - Iteration converged at length 918.2275359613941m: angle=-0.23 deg, clearance=-0.03m, seconds_to_run=1.79s
+197s - Elapsed time: 128.59s
+197s - 
+197s - Running iteration with length 918.1275359613941m, tolerance=2.5e-05
+197s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+198s - Iteration converged at length 918.1275359613941m: angle=-0.23 deg, clearance=-0.03m, seconds_to_run=1.64s
+198s - Elapsed time: 130.24s
+198s - 
+198s - Running iteration with length 918.027535961394m, tolerance=2.5e-05
+198s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+200s - Iteration converged at length 918.027535961394m: angle=-0.22 deg, clearance=-0.03m, seconds_to_run=1.58s
+200s - Elapsed time: 131.83s
+200s - 
+200s - Running iteration with length 917.927535961394m, tolerance=2.5e-05
+200s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+201s - Iteration converged at length 917.927535961394m: angle=-0.22 deg, clearance=-0.03m, seconds_to_run=1.58s
+202s - Elapsed time: 133.41s
+202s - 
+202s - Running iteration with length 917.827535961394m, tolerance=2.5e-05
+202s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+203s - Iteration converged at length 917.827535961394m: angle=-0.22 deg, clearance=-0.03m, seconds_to_run=1.58s
+203s - Elapsed time: 135.00s
+203s - 
+203s - Running iteration with length 917.727535961394m, tolerance=2.5e-05
+203s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+205s - Iteration converged at length 917.727535961394m: angle=-0.21 deg, clearance=-0.03m, seconds_to_run=1.69s
+205s - Elapsed time: 136.70s
+205s - 
+205s - Running iteration with length 917.627535961394m, tolerance=2.5e-05
+205s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+206s - Iteration converged at length 917.627535961394m: angle=-0.21 deg, clearance=-0.03m, seconds_to_run=1.70s
+206s - Elapsed time: 138.41s
+206s - 
+206s - Running iteration with length 917.5275359613939m, tolerance=2.5e-05
+207s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+208s - Iteration converged at length 917.5275359613939m: angle=-0.20 deg, clearance=-0.03m, seconds_to_run=1.55s
+208s - Elapsed time: 139.96s
+208s - 
+208s - Running iteration with length 917.4275359613939m, tolerance=2.5e-05
+208s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+210s - Iteration converged at length 917.4275359613939m: angle=-0.20 deg, clearance=-0.03m, seconds_to_run=1.69s
+210s - Elapsed time: 141.66s
+210s - 
+210s - Running iteration with length 917.3275359613939m, tolerance=2.5e-05
+210s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+211s - Iteration converged at length 917.3275359613939m: angle=-0.20 deg, clearance=-0.03m, seconds_to_run=1.68s
+211s - Elapsed time: 143.35s
+211s - 
+211s - Running iteration with length 917.2275359613939m, tolerance=2.5e-05
+211s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+213s - Iteration converged at length 917.2275359613939m: angle=-0.19 deg, clearance=-0.03m, seconds_to_run=1.63s
+213s - Elapsed time: 144.98s
+213s - 
+213s - Running iteration with length 917.1275359613938m, tolerance=2.5e-05
+213s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+215s - Iteration converged at length 917.1275359613938m: angle=-0.19 deg, clearance=-0.03m, seconds_to_run=1.82s
+215s - Elapsed time: 146.81s
+215s - 
+215s - Running iteration with length 917.0275359613938m, tolerance=2.5e-05
+215s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+217s - Iteration converged at length 917.0275359613938m: angle=-0.18 deg, clearance=-0.03m, seconds_to_run=1.69s
+217s - Elapsed time: 148.51s
+217s - 
+217s - Running iteration with length 916.9275359613938m, tolerance=2.5e-05
+217s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+218s - Iteration converged at length 916.9275359613938m: angle=-0.18 deg, clearance=-0.03m, seconds_to_run=1.81s
+218s - Elapsed time: 150.33s
+218s - 
+218s - Running iteration with length 916.8275359613938m, tolerance=2.5e-05
+218s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+220s - Iteration converged at length 916.8275359613938m: angle=-0.18 deg, clearance=-0.03m, seconds_to_run=1.92s
+220s - Elapsed time: 152.27s
+220s - 
+220s - Running iteration with length 916.7275359613938m, tolerance=2.5e-05
+220s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+222s - Iteration converged at length 916.7275359613938m: angle=-0.17 deg, clearance=-0.03m, seconds_to_run=1.67s
+222s - Elapsed time: 153.94s
+222s - 
+222s - Running iteration with length 916.6275359613937m, tolerance=2.5e-05
+222s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+224s - Iteration converged at length 916.6275359613937m: angle=-0.17 deg, clearance=-0.03m, seconds_to_run=1.55s
+224s - Elapsed time: 155.50s
+224s - 
+224s - Running iteration with length 916.5275359613937m, tolerance=2.5e-05
+224s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+225s - Iteration converged at length 916.5275359613937m: angle=-0.16 deg, clearance=-0.03m, seconds_to_run=1.66s
+225s - Elapsed time: 157.17s
+225s - 
+225s - Running iteration with length 916.4275359613937m, tolerance=2.5e-05
+225s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+227s - Iteration converged at length 916.4275359613937m: angle=-0.16 deg, clearance=-0.03m, seconds_to_run=1.74s
+227s - Elapsed time: 158.91s
+227s - 
+227s - Running iteration with length 916.3275359613937m, tolerance=2.5e-05
+227s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+229s - Iteration converged at length 916.3275359613937m: angle=-0.16 deg, clearance=-0.03m, seconds_to_run=1.68s
+229s - Elapsed time: 160.60s
+229s - 
+229s - Running iteration with length 916.2275359613936m, tolerance=2.5e-05
+229s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+230s - Iteration converged at length 916.2275359613936m: angle=-0.15 deg, clearance=-0.03m, seconds_to_run=1.63s
+230s - Elapsed time: 162.24s
+230s - 
+230s - Running iteration with length 916.1275359613936m, tolerance=2.5e-05
+230s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+232s - Iteration converged at length 916.1275359613936m: angle=-0.15 deg, clearance=-0.03m, seconds_to_run=1.65s
+232s - Elapsed time: 163.90s
+232s - 
+232s - Running iteration with length 916.0275359613936m, tolerance=2.5e-05
+232s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+234s - Iteration converged at length 916.0275359613936m: angle=-0.14 deg, clearance=-0.03m, seconds_to_run=1.72s
+234s - Elapsed time: 165.63s
+234s - 
+234s - Running iteration with length 915.9275359613936m, tolerance=2.5e-05
+234s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+236s - Iteration converged at length 915.9275359613936m: angle=-0.14 deg, clearance=-0.03m, seconds_to_run=1.83s
+236s - Elapsed time: 167.47s
+236s - 
+236s - Running iteration with length 915.8275359613936m, tolerance=2.5e-05
+236s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+237s - Iteration converged at length 915.8275359613936m: angle=-0.14 deg, clearance=-0.03m, seconds_to_run=1.65s
+237s - Elapsed time: 169.13s
+237s - 
+237s - Running iteration with length 915.7275359613935m, tolerance=2.5e-05
+237s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+239s - Iteration converged at length 915.7275359613935m: angle=-0.13 deg, clearance=-0.03m, seconds_to_run=1.63s
+239s - Elapsed time: 170.76s
+239s - 
+239s - Running iteration with length 915.6275359613935m, tolerance=2.5e-05
+239s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+240s - Iteration converged at length 915.6275359613935m: angle=-0.13 deg, clearance=-0.03m, seconds_to_run=1.62s
+240s - Elapsed time: 172.39s
+240s - 
+240s - Running iteration with length 915.5275359613935m, tolerance=2.5e-05
+240s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+242s - Iteration converged at length 915.5275359613935m: angle=-0.12 deg, clearance=-0.03m, seconds_to_run=1.64s
+242s - Elapsed time: 174.04s
+242s - 
+242s - Running iteration with length 915.4275359613935m, tolerance=2.5e-05
+242s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+244s - Iteration converged at length 915.4275359613935m: angle=-0.12 deg, clearance=-0.03m, seconds_to_run=1.70s
+244s - Elapsed time: 175.75s
+244s - 
+244s - Running iteration with length 915.3275359613934m, tolerance=2.5e-05
+244s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+245s - Iteration converged at length 915.3275359613934m: angle=-0.12 deg, clearance=-0.03m, seconds_to_run=1.65s
+246s - Elapsed time: 177.41s
+246s - 
+246s - Running iteration with length 915.2275359613934m, tolerance=2.5e-05
+246s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+247s - Iteration converged at length 915.2275359613934m: angle=-0.11 deg, clearance=-0.03m, seconds_to_run=1.63s
+247s - Elapsed time: 179.04s
+247s - 
+247s - Running iteration with length 915.1275359613934m, tolerance=2.5e-05
+247s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+249s - Iteration converged at length 915.1275359613934m: angle=-0.11 deg, clearance=-0.03m, seconds_to_run=1.66s
+249s - Elapsed time: 180.71s
+249s - 
+249s - Running iteration with length 915.0275359613934m, tolerance=2.5e-05
+249s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+250s - Iteration converged at length 915.0275359613934m: angle=-0.10 deg, clearance=-0.03m, seconds_to_run=1.68s
+250s - Elapsed time: 182.40s
+250s - 
+250s - Running iteration with length 914.9275359613933m, tolerance=2.5e-05
+250s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+252s - Iteration converged at length 914.9275359613933m: angle=-0.10 deg, clearance=-0.03m, seconds_to_run=1.65s
+252s - Elapsed time: 184.05s
+252s - 
+252s - Running iteration with length 914.8275359613933m, tolerance=2.5e-05
+252s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+254s - Iteration converged at length 914.8275359613933m: angle=-0.10 deg, clearance=-0.03m, seconds_to_run=1.66s
+254s - Elapsed time: 185.72s
+254s - 
+254s - Running iteration with length 914.7275359613933m, tolerance=2.5e-05
+254s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+256s - Iteration converged at length 914.7275359613933m: angle=-0.09 deg, clearance=-0.03m, seconds_to_run=1.86s
+256s - Elapsed time: 187.58s
+256s - 
+256s - Running iteration with length 914.6275359613933m, tolerance=2.5e-05
+256s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+257s - Iteration converged at length 914.6275359613933m: angle=-0.09 deg, clearance=-0.03m, seconds_to_run=1.75s
+257s - Elapsed time: 189.34s
+257s - 
+257s - Running iteration with length 914.5275359613933m, tolerance=2.5e-05
+257s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+260s - Iteration converged at length 914.5275359613933m: angle=-0.08 deg, clearance=-0.03m, seconds_to_run=3.00s
+260s - Elapsed time: 192.34s
+260s - 
+260s - Running iteration with length 914.4275359613932m, tolerance=2.5e-05
+260s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+262s - Iteration converged at length 914.4275359613932m: angle=-0.08 deg, clearance=-0.03m, seconds_to_run=1.62s
+262s - Elapsed time: 193.97s
+262s - 
+262s - Running iteration with length 914.3275359613932m, tolerance=2.5e-05
+262s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+264s - Iteration converged at length 914.3275359613932m: angle=-0.08 deg, clearance=-0.03m, seconds_to_run=1.66s
+264s - Elapsed time: 195.64s
+264s - 
+264s - Running iteration with length 914.2275359613932m, tolerance=2.5e-05
+264s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+265s - Iteration converged at length 914.2275359613932m: angle=-0.07 deg, clearance=-0.03m, seconds_to_run=1.69s
+265s - Elapsed time: 197.33s
+265s - 
+265s - Running iteration with length 914.1275359613932m, tolerance=2.5e-05
+265s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+267s - Iteration converged at length 914.1275359613932m: angle=-0.07 deg, clearance=-0.03m, seconds_to_run=1.62s
+267s - Elapsed time: 198.96s
+267s - 
+267s - Running iteration with length 914.0275359613931m, tolerance=2.5e-05
+267s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+269s - Iteration converged at length 914.0275359613931m: angle=-0.06 deg, clearance=-0.03m, seconds_to_run=1.76s
+269s - Elapsed time: 200.73s
+269s - 
+269s - Running iteration with length 913.9275359613931m, tolerance=2.5e-05
+269s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+270s - Iteration converged at length 913.9275359613931m: angle=-0.06 deg, clearance=-0.03m, seconds_to_run=1.67s
+270s - Elapsed time: 202.40s
+270s - 
+270s - Running iteration with length 913.8275359613931m, tolerance=2.5e-05
+271s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+272s - Iteration converged at length 913.8275359613931m: angle=-0.06 deg, clearance=-0.03m, seconds_to_run=1.68s
+272s - Elapsed time: 204.09s
+272s - 
+272s - Running iteration with length 913.7275359613931m, tolerance=2.5e-05
+272s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+274s - Iteration converged at length 913.7275359613931m: angle=-0.05 deg, clearance=-0.03m, seconds_to_run=1.76s
+274s - Elapsed time: 205.85s
+274s - 
+274s - Running iteration with length 913.627535961393m, tolerance=2.5e-05
+274s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+276s - Iteration converged at length 913.627535961393m: angle=-0.05 deg, clearance=-0.03m, seconds_to_run=1.75s
+276s - Elapsed time: 207.61s
+276s - 
+276s - Running iteration with length 913.527535961393m, tolerance=2.5e-05
+276s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+277s - Iteration converged at length 913.527535961393m: angle=-0.04 deg, clearance=-0.03m, seconds_to_run=1.59s
+277s - Elapsed time: 209.20s
+277s - 
+277s - Running iteration with length 913.427535961393m, tolerance=2.5e-05
+277s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+279s - Iteration converged at length 913.427535961393m: angle=-0.04 deg, clearance=-0.03m, seconds_to_run=1.65s
+279s - Elapsed time: 210.86s
+279s - 
+279s - Running iteration with length 913.327535961393m, tolerance=2.5e-05
+279s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+281s - Iteration converged at length 913.327535961393m: angle=-0.04 deg, clearance=-0.03m, seconds_to_run=2.12s
+281s - Elapsed time: 212.99s
+281s - 
+281s - Running iteration with length 913.227535961393m, tolerance=2.5e-05
+281s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+283s - Iteration converged at length 913.227535961393m: angle=-0.03 deg, clearance=-0.03m, seconds_to_run=1.68s
+283s - Elapsed time: 214.68s
+283s - 
+283s - Running iteration with length 913.1275359613929m, tolerance=2.5e-05
+283s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+284s - Iteration converged at length 913.1275359613929m: angle=-0.03 deg, clearance=-0.03m, seconds_to_run=1.65s
+284s - Elapsed time: 216.33s
+284s - 
+284s - Running iteration with length 913.0275359613929m, tolerance=2.5e-05
+284s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+286s - Iteration converged at length 913.0275359613929m: angle=-0.02 deg, clearance=-0.03m, seconds_to_run=1.69s
+286s - Elapsed time: 218.03s
+286s - 
+286s - Running iteration with length 912.9275359613929m, tolerance=2.5e-05
+286s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+288s - Iteration converged at length 912.9275359613929m: angle=-0.02 deg, clearance=-0.03m, seconds_to_run=1.70s
+288s - Elapsed time: 219.74s
+288s - 
+288s - Running iteration with length 912.8275359613929m, tolerance=2.5e-05
+288s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+290s - Iteration converged at length 912.8275359613929m: angle=-0.02 deg, clearance=-0.03m, seconds_to_run=1.71s
+290s - Elapsed time: 221.46s
+290s - 
+290s - Running iteration with length 912.7275359613928m, tolerance=2.5e-05
+290s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+291s - Iteration converged at length 912.7275359613928m: angle=-0.01 deg, clearance=-0.03m, seconds_to_run=1.65s
+291s - Elapsed time: 223.12s
+291s - 
+291s - Running iteration with length 912.6275359613928m, tolerance=2.5e-05
+291s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+293s - Iteration converged at length 912.6275359613928m: angle=-0.01 deg, clearance=-0.03m, seconds_to_run=1.68s
+293s - Elapsed time: 224.80s
+293s - 
+293s - Running iteration with length 912.5275359613928m, tolerance=2.5e-05
+293s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+295s - Iteration converged at length 912.5275359613928m: angle=-0.00 deg, clearance=-0.03m, seconds_to_run=1.81s
+295s - Elapsed time: 226.62s
+295s - 
+295s - Running iteration with length 912.4275359613928m, tolerance=2.5e-05
+295s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+296s - Iteration converged at length 912.4275359613928m: angle=0.00 deg, clearance=-0.03m, seconds_to_run=1.76s
+296s - Elapsed time: 228.38s
+296s - 
+296s - Running iteration with length 923.8275359613954m, tolerance=2.5e-05
+296s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+306s - Iteration failed at length 923.8275359613954m: 
+Error code: 29
+Operation was cancelled, seconds_to_run=10.02s
+306s - 
+Error code: 29
+Operation was cancelled
+307s - Elapsed time: 238.41s
+307s - 
+307s - Running iteration with length 923.7275359613953m, tolerance=2.5e-05
+307s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+308s - Iteration converged at length 923.7275359613953m: angle=-0.45 deg, clearance=-0.03m, seconds_to_run=1.74s
+308s - Elapsed time: 240.15s
+308s - 
+308s - Running iteration with length 912.2275359613927m, tolerance=2.5e-05
+308s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+318s - Could not converge after 10s
+318s - Setting line StaticsStep1 to "Quick", moving the VCM > \/ 
+                        to (200, -200 below seabed)m coordinates
+                        and calculating statics
+                        (will abort after 140s if it does not converge)...
+341s - Iteration converged at length 912.2275359613927m: angle=0.00 deg, clearance=-0.03m, seconds_to_run=32.50s
+341s - Elapsed time: 272.66s
+341s - 
+341s - Running iteration with length 912.3275359613928m, tolerance=2.5e-05
+341s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+343s - Iteration converged at length 912.3275359613928m: angle=0.00 deg, clearance=-0.03m, seconds_to_run=2.08s
+343s - Elapsed time: 274.74s
+343s - 
+343s - Running iteration with length 924.0275359613954m, tolerance=2.5e-05
+343s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+353s - Could not converge after 10s
+353s - Setting line StaticsStep1 to "Quick", moving the VCM > \/ 
+                        to (200, -200 below seabed)m coordinates
+                        and calculating statics
+                        (will abort after 140s if it does not converge)...
+371s - Iteration converged at length 924.0275359613954m: angle=-0.46 deg, clearance=-0.03m, seconds_to_run=27.94s
+371s - Elapsed time: 302.69s
+371s - 
+371s - Running iteration with length 923.9275359613954m, tolerance=2.5e-05
+371s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+373s - Iteration converged at length 923.9275359613954m: angle=-0.46 deg, clearance=-0.03m, seconds_to_run=1.71s
+373s - Elapsed time: 304.42s
+373s - 
+373s - Running iteration with length 912.0275359613927m, tolerance=2.5e-05
+373s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+383s - Could not converge after 10s
+383s - Setting line StaticsStep1 to "Quick", moving the VCM > \/ 
+                        to (200, -200 below seabed)m coordinates
+                        and calculating statics
+                        (will abort after 140s if it does not converge)...
+405s - Iteration converged at length 912.0275359613927m: angle=0.01 deg, clearance=-0.03m, seconds_to_run=32.11s
+405s - Elapsed time: 336.54s
+405s - 
+405s - Running iteration with length 912.1275359613927m, tolerance=2.5e-05
+405s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+406s - Iteration converged at length 912.1275359613927m: angle=0.01 deg, clearance=-0.03m, seconds_to_run=1.72s
+406s - Elapsed time: 338.26s
+406s - 
+406s - Running iteration with length 924.2275359613955m, tolerance=2.5e-05
+406s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+416s - Could not converge after 10s
+416s - Setting line StaticsStep1 to "Quick", moving the VCM > \/ 
+                        to (200, -200 below seabed)m coordinates
+                        and calculating statics
+                        (will abort after 140s if it does not converge)...
+434s - Iteration converged at length 924.2275359613955m: angle=-0.47 deg, clearance=-0.03m, seconds_to_run=27.79s
+434s - Elapsed time: 366.07s
+434s - 
+434s - Running iteration with length 924.1275359613954m, tolerance=2.5e-05
+434s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+437s - Iteration converged at length 924.1275359613954m: angle=-0.47 deg, clearance=-0.03m, seconds_to_run=2.36s
+437s - Elapsed time: 368.44s
+437s - 
+437s - Running iteration with length 911.8275359613926m, tolerance=2.5e-05
+437s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+447s - Iteration failed at length 911.8275359613926m: 
+Error code: 29
+Operation was cancelled, seconds_to_run=10.06s
+447s - 
+Error code: 29
+Operation was cancelled
+447s - Elapsed time: 378.50s
+447s - 
+447s - Running iteration with length 911.9275359613927m, tolerance=2.5e-05
+447s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+457s - Could not converge after 10s
+457s - Setting line StaticsStep1 to "Quick", moving the VCM > \/ 
+                        to (200, -200 below seabed)m coordinates
+                        and calculating statics
+                        (will abort after 140s if it does not converge)...
+472s - Iteration converged at length 911.9275359613927m: angle=0.02 deg, clearance=-0.03m, seconds_to_run=24.98s
+472s - Elapsed time: 403.49s
+472s - 
+472s - Running iteration with length 924.4275359613955m, tolerance=2.5e-05
+472s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+482s - Could not converge after 10s
+482s - Setting line StaticsStep1 to "Quick", moving the VCM > \/ 
+                        to (200, -200 below seabed)m coordinates
+                        and calculating statics
+                        (will abort after 140s if it does not converge)...
+500s - Iteration converged at length 924.4275359613955m: angle=-0.47 deg, clearance=-0.03m, seconds_to_run=27.99s
+500s - Elapsed time: 431.49s
+500s - 
+500s - Running iteration with length 924.3275359613955m, tolerance=2.5e-05
+500s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+501s - Iteration converged at length 924.3275359613955m: angle=-0.47 deg, clearance=-0.03m, seconds_to_run=1.71s
+501s - Elapsed time: 433.21s
+501s - 
+501s - Running iteration with length 911.6275359613926m, tolerance=2.5e-05
+501s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+511s - Iteration failed at length 911.6275359613926m: 
+Error code: 29
+Operation was cancelled, seconds_to_run=10.05s
+511s - 
+Error code: 29
+Operation was cancelled
+511s - Elapsed time: 443.26s
+511s - 
+511s - Running iteration with length 911.7275359613926m, tolerance=2.5e-05
+511s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+521s - Iteration failed at length 911.7275359613926m: 
+Error code: 29
+Operation was cancelled, seconds_to_run=10.02s
+521s - 
+Error code: 29
+Operation was cancelled
+521s - Elapsed time: 453.29s
+521s - 
+521s - Running iteration with length 924.6275359613956m, tolerance=2.5e-05
+521s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+531s - Could not converge after 10s
+531s - Setting line StaticsStep1 to "Quick", moving the VCM > \/ 
+                        to (200, -200 below seabed)m coordinates
+                        and calculating statics
+                        (will abort after 140s if it does not converge)...
+551s - Iteration converged at length 924.6275359613956m: angle=-0.48 deg, clearance=-0.03m, seconds_to_run=30.09s
+551s - Elapsed time: 483.39s
+551s - 
+551s - Running iteration with length 924.5275359613955m, tolerance=2.5e-05
+551s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+553s - Iteration converged at length 924.5275359613955m: angle=-0.48 deg, clearance=-0.03m, seconds_to_run=1.68s
+553s - Elapsed time: 485.08s
+553s - 
+553s - Running iteration with length 911.4275359613926m, tolerance=2.5e-05
+553s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+563s - Could not converge after 10s
+563s - Setting line StaticsStep1 to "Quick", moving the VCM > \/ 
+                        to (200, -200 below seabed)m coordinates
+                        and calculating statics
+                        (will abort after 140s if it does not converge)...
+583s - Iteration converged at length 911.4275359613926m: angle=0.04 deg, clearance=-0.03m, seconds_to_run=29.71s
+583s - Elapsed time: 514.80s
+583s - 
+583s - Running iteration with length 911.5275359613926m, tolerance=2.5e-05
+583s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+585s - Iteration converged at length 911.5275359613926m: angle=0.04 deg, clearance=-0.03m, seconds_to_run=1.69s
+585s - Elapsed time: 516.49s
+585s - 
+585s - Running iteration with length 924.8275359613956m, tolerance=2.5e-05
+585s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+595s - Could not converge after 10s
+595s - Setting line StaticsStep1 to "Quick", moving the VCM > \/ 
+                        to (200, -200 below seabed)m coordinates
+                        and calculating statics
+                        (will abort after 140s if it does not converge)...
+617s - Iteration converged at length 924.8275359613956m: angle=-0.49 deg, clearance=-0.03m, seconds_to_run=32.79s
+617s - Elapsed time: 549.30s
+617s - 
+617s - Running iteration with length 924.7275359613956m, tolerance=2.5e-05
+617s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+619s - Iteration converged at length 924.7275359613956m: angle=-0.49 deg, clearance=-0.03m, seconds_to_run=1.82s
+619s - Elapsed time: 551.13s
+619s - 
+619s - Running iteration with length 911.2275359613925m, tolerance=2.5e-05
+619s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+629s - Could not converge after 10s
+629s - Setting line StaticsStep1 to "Quick", moving the VCM > \/ 
+                        to (200, -200 below seabed)m coordinates
+                        and calculating statics
+                        (will abort after 140s if it does not converge)...
+651s - Iteration converged at length 911.2275359613925m: angle=0.04 deg, clearance=-0.03m, seconds_to_run=31.75s
+651s - Elapsed time: 582.89s
+651s - Verticalization search did not converge after 551.6583979129791 seconds
+651s - 
+Error code: 39
+Invalid model state (Results are only available after a calculation has been performed; the model is currently in Reset state)

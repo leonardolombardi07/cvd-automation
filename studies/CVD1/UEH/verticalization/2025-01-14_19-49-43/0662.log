@@ -1,0 +1,715 @@
+0s - Running analysis for 0662.
+0s - Running verticalization for base configuration (no buoys or deadweights).
+0s - Creating base model...
+0s - Inputs
+0s - {
+    "project": {
+        "analysis_id": "CA-ANA-CVD1-550T-0662",
+        "project_title": "CVD 1\u00aa, LAN\u00c7AMENTO E CVD 2\u00aa UEH (MSI-M2-03 - SubBase UTA) 8-MRL-96D-RJS FPSO ANNA NERY",
+        "technical_report_tag": "-",
+        "technical_report_rev": ""
+    },
+    "analysis": {
+        "analysis_type": "CVD1a",
+        "vessel_buoys": "PLSV 550t",
+        "vessel_to_issue_report": "PLSV 550t",
+        "DPM": 35.0,
+        "water_depth": 920.0,
+        "limiting_Hs": 3.0
+    },
+    "VCM": {
+        "document_tag": "DU700402779",
+        "document_rev": "C",
+        "alpha": 70.0,
+        "seabed_profile_type": "0, 4, 8, 12m from flange",
+        "A0": 2685.0,
+        "A45": 2685.0,
+        "A810": 2685.0,
+        "A12": 2685.0,
+        "B": 639.0,
+        "C": 1779.0,
+        "D": 40.0,
+        "E": 1558.0,
+        "F": 1138.0,
+        "G": 1805.0,
+        "H": null,
+        "weight_in_water": 1712.0,
+        "weight_in_air": 1968.0
+    },
+    "line": {
+        "document_tag": "A00055",
+        "document_rev": "AD",
+        "type": "UEH",
+        "manufacturer": "Oceaneering",
+        "internal_diameter": null,
+        "outside_diameter": 0.1016,
+        "weight_in_air_empty": 19.3,
+        "weight_in_air_full": null,
+        "weight_in_water_empty": 12.7,
+        "weight_in_water_full": null,
+        "bending_stiffness": 2.3,
+        "axial_stiffness": 146700.0,
+        "content_density": null,
+        "installation_condition": "full of hydraulic fluid"
+    },
+    "bending_restrictor": {
+        "document_tag": "214118-11920",
+        "document_rev": "2.0",
+        "outside_diameter": 0.504,
+        "weight_in_air": 433.0,
+        "weight_in_water": 115.0,
+        "total_free_length": 2.48,
+        "locking_bending_radius": 2.6,
+        "dry_annulus_bending_moment_at_locking_bending_radius": 0.8846153846153845,
+        "flooded_annulus_bending_moment_at_locking_bending_radius": 0.8846153846153845
+    },
+    "end_fitting": {
+        "document_tag": "527645",
+        "document_rev": "A",
+        "weight_in_air": 179.0,
+        "weight_in_water": 155.73,
+        "length": 0.75,
+        "outside_diameter": 0.33
+    },
+    "adapter": null,
+    "bending_stiffness": null,
+    "validation_criteria": {
+        "max_vcm_rotation_2_angle": 0.5,
+        "max_vcm_flange_tension_force": null,
+        "max_vcm_flange_shear_force": null,
+        "max_vcm_flange_bending_moment": null,
+        "line_minimum_bending_radius": 0.8333333333333334,
+        "min_line_vertical_seabed_clearance": 0.5,
+        "max_bending_restrictor_bending_moment": 30.0,
+        "max_bending_restrictor_bending_moment_percentage": 0.8,
+        "max_bending_restrictor_shear_force": null,
+        "bending_restrictor_end_position": 3.23,
+        "min_distance_between_buoy_positions": 3,
+        "max_buoys_submerged_mass_per_position": 2000,
+        "min_distance_between_buoys_and_vcm_flange": 3,
+        "min_distance_between_buoys_and_br_end": 0.1,
+        "max_number_of_buoys_per_position": 2,
+        "min_distance_between_deadweight_positions": 0.5,
+        "max_deadweights_mass_per_position": 0.24,
+        "min_distance_between_deadweights_and_vcm_flange": 3,
+        "min_distance_between_deadweights_and_br_end": 0.1,
+        "expected_distance_between_humpback_slings": 3,
+        "min_distance_between_humpback_and_br_end": 0.2
+    },
+    "available_buoys": [
+        {
+            "submerged_mass": 114,
+            "max_per_position": 3
+        },
+        {
+            "submerged_mass": 754,
+            "max_per_position": 2
+        },
+        {
+            "submerged_mass": 1154,
+            "max_per_position": 2
+        }
+    ],
+    "available_deadweights": [
+        {
+            "mass": 0.12,
+            "max_per_position": 3
+        }
+    ]
+}
+0s - Registering license not found handler...
+4s - Starting verticalization search with bounds:
+  length [782.00, 920.00] m,
+  angle [-0.50, 0.50] deg,
+  min clearance 0.50 m
+4s - Starting length (873.08987954388m) corresponds to 95% of water depth
+4s - 
+4s - Running iteration with length 873.08987954388m, tolerance=2.5e-05
+4s - Calculating statics with "Quick" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+14s - Could not converge after 10s
+14s - Setting line StaticsStep1 to "Quick", moving the VCM > \/ 
+                        to (200, -200 below seabed)m coordinates
+                        and calculating statics
+                        (will abort after 140s if it does not converge)...
+71s - Iteration converged at length 873.08987954388m: angle=-21.76 deg, clearance=0.84m, seconds_to_run=67.86s
+71s - Elapsed time: 67.87s
+71s - 
+71s - Running iteration with length 871.08987954388m, tolerance=1e-06
+71s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+81s - Could not converge after 10s
+81s - Setting line StaticsStep1 to "Quick", moving the VCM > \/ 
+                        to (200, -200 below seabed)m coordinates
+                        and calculating statics
+                        (will abort after 140s if it does not converge)...
+99s - Iteration converged at length 871.08987954388m: angle=-4.85 deg, clearance=1.94m, seconds_to_run=27.51s
+99s - Elapsed time: 95.39s
+99s - 
+99s - Running iteration with length 870.98987954388m, tolerance=2.5e-05
+99s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+107s - Iteration converged at length 870.98987954388m: angle=-3.92 deg, clearance=1.99m, seconds_to_run=8.31s
+107s - Elapsed time: 103.71s
+107s - 
+107s - Running iteration with length 870.8898795438799m, tolerance=2.5e-05
+107s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+116s - Iteration converged at length 870.8898795438799m: angle=-2.98 deg, clearance=2.05m, seconds_to_run=8.62s
+116s - Elapsed time: 112.33s
+116s - 
+116s - Running iteration with length 870.7898795438799m, tolerance=2.5e-05
+116s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+125s - Iteration converged at length 870.7898795438799m: angle=-2.04 deg, clearance=2.11m, seconds_to_run=9.13s
+125s - Elapsed time: 121.48s
+125s - 
+125s - Running iteration with length 870.6898795438799m, tolerance=2.5e-05
+125s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+134s - Iteration converged at length 870.6898795438799m: angle=-1.09 deg, clearance=2.17m, seconds_to_run=8.74s
+134s - Elapsed time: 130.23s
+134s - 
+134s - Running iteration with length 870.5898795438799m, tolerance=2.5e-05
+134s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+143s - Iteration converged at length 870.5898795438799m: angle=-0.14 deg, clearance=2.23m, seconds_to_run=9.20s
+143s - Verticalization search converged at:
+  length=870.59m:
+  angle=-0.14 deg,
+  clearance=2.23m
+143s - First phase (without adjusting VCM A0) successful.
+Running second phase - now adjusting VCM A0.
+
+143s - Starting length (870.5898795438799m) corresponds to 95% of water depth
+143s - 
+143s - Running iteration with length 870.5898795438799m, tolerance=2.5e-05
+143s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+146s - Iteration converged at length 870.5898795438799m: angle=-0.14 deg, clearance=2.07m, seconds_to_run=2.76s
+146s - Verticalization search converged at:
+  length=870.59m:
+  angle=-0.14 deg,
+  clearance=2.07m
+146s - Verticalization completed for base configuration.
+
+146s - Running verticalization for configuration {'buoys': [(3, 114)], 'deadweights': []}.
+146s - Initial length for configuration {'buoys': [(3, 114)], 'deadweights': []}: 872.2696360340976.
+146s - Base configuration length: 870.7496360340976.
+146s - Initial length adjustment: 1.52.
+
+146s - Starting verticalization search with bounds:
+  length [782.00, 920.00] m,
+  angle [-0.50, 0.50] deg,
+  min clearance 0.50 m
+146s - Starting length (872.2696360340976m) corresponds to 95% of water depth
+146s - 
+146s - Running iteration with length 872.2696360340976m, tolerance=2.5e-05
+146s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+150s - Iteration converged at length 872.2696360340976m: angle=-10.04 deg, clearance=1.43m, seconds_to_run=3.82s
+150s - Elapsed time: 3.83s
+150s - 
+150s - Running iteration with length 870.2696360340976m, tolerance=1e-06
+150s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+160s - Could not converge after 10s
+160s - Setting line StaticsStep1 to "Quick", moving the VCM > \/ 
+                        to (200, -200 below seabed)m coordinates
+                        and calculating statics
+                        (will abort after 140s if it does not converge)...
+173s - Iteration converged at length 870.2696360340976m: angle=6.27 deg, clearance=2.42m, seconds_to_run=23.05s
+173s - Elapsed time: 26.89s
+173s - 
+173s - Running iteration with length 871.2696360340976m, tolerance=2.5e-05
+173s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+178s - Iteration converged at length 871.2696360340976m: angle=-2.40 deg, clearance=1.91m, seconds_to_run=5.05s
+178s - Elapsed time: 31.94s
+178s - 
+178s - Running iteration with length 871.1696360340976m, tolerance=2.5e-05
+178s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+180s - Iteration converged at length 871.1696360340976m: angle=-1.57 deg, clearance=1.96m, seconds_to_run=2.43s
+180s - Elapsed time: 34.38s
+180s - 
+180s - Running iteration with length 871.0696360340976m, tolerance=2.5e-05
+180s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+182s - Iteration converged at length 871.0696360340976m: angle=-0.74 deg, clearance=2.01m, seconds_to_run=2.01s
+182s - Elapsed time: 36.39s
+182s - 
+182s - Running iteration with length 870.9696360340976m, tolerance=2.5e-05
+182s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+184s - Iteration converged at length 870.9696360340976m: angle=0.11 deg, clearance=2.06m, seconds_to_run=2.04s
+184s - Verticalization search converged at:
+  length=870.97m:
+  angle=0.11 deg,
+  clearance=2.06m
+184s - First phase (without adjusting VCM A0) successful.
+Running second phase - now adjusting VCM A0.
+
+184s - Starting length (870.9696360340976m) corresponds to 95% of water depth
+184s - 
+184s - Running iteration with length 870.9696360340976m, tolerance=2.5e-05
+184s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+187s - Iteration converged at length 870.9696360340976m: angle=0.11 deg, clearance=2.07m, seconds_to_run=2.99s
+187s - Verticalization search converged at:
+  length=870.97m:
+  angle=0.11 deg,
+  clearance=2.07m
+187s - Verticalization completed for configuration {'buoys': [(3, 114)], 'deadweights': []}.
+
+187s - Running verticalization for configuration {'buoys': [(3, 114), (3, 114)], 'deadweights': []}.
+187s - Initial length for configuration {'buoys': [(3, 114), (3, 114)], 'deadweights': []}: 873.7896360340976.
+187s - Base configuration length: 870.7496360340976.
+187s - Initial length adjustment: 3.04.
+
+187s - Starting verticalization search with bounds:
+  length [782.00, 920.00] m,
+  angle [-0.50, 0.50] deg,
+  min clearance 0.50 m
+187s - Starting length (873.7896360340976m) corresponds to 95% of water depth
+187s - 
+187s - Running iteration with length 873.7896360340976m, tolerance=2.5e-05
+187s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+193s - Iteration converged at length 873.7896360340976m: angle=-8.40 deg, clearance=1.50m, seconds_to_run=5.14s
+193s - Elapsed time: 5.14s
+193s - 
+193s - Running iteration with length 872.7896360340976m, tolerance=2.5e-05
+193s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+195s - Iteration converged at length 872.7896360340976m: angle=-4.83 deg, clearance=1.74m, seconds_to_run=2.67s
+195s - Elapsed time: 7.82s
+195s - 
+195s - Running iteration with length 872.6896360340976m, tolerance=2.5e-05
+195s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+197s - Iteration converged at length 872.6896360340976m: angle=-4.42 deg, clearance=1.76m, seconds_to_run=2.22s
+197s - Elapsed time: 10.04s
+197s - 
+197s - Running iteration with length 872.5896360340976m, tolerance=2.5e-05
+197s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+199s - Iteration converged at length 872.5896360340976m: angle=-3.99 deg, clearance=1.79m, seconds_to_run=1.87s
+199s - Elapsed time: 11.92s
+199s - 
+199s - Running iteration with length 872.4896360340975m, tolerance=2.5e-05
+199s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+201s - Iteration converged at length 872.4896360340975m: angle=-3.56 deg, clearance=1.81m, seconds_to_run=1.96s
+201s - Elapsed time: 13.89s
+201s - 
+201s - Running iteration with length 872.3896360340975m, tolerance=2.5e-05
+201s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+203s - Iteration converged at length 872.3896360340975m: angle=-3.11 deg, clearance=1.84m, seconds_to_run=2.01s
+203s - Elapsed time: 15.91s
+203s - 
+203s - Running iteration with length 872.2896360340975m, tolerance=2.5e-05
+203s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+205s - Iteration converged at length 872.2896360340975m: angle=-2.65 deg, clearance=1.87m, seconds_to_run=1.97s
+205s - Elapsed time: 17.88s
+205s - 
+205s - Running iteration with length 872.1896360340975m, tolerance=2.5e-05
+205s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+207s - Iteration converged at length 872.1896360340975m: angle=-2.18 deg, clearance=1.90m, seconds_to_run=2.00s
+207s - Elapsed time: 19.89s
+207s - 
+207s - Running iteration with length 872.0896360340975m, tolerance=2.5e-05
+207s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+209s - Iteration converged at length 872.0896360340975m: angle=-1.70 deg, clearance=1.93m, seconds_to_run=1.93s
+209s - Elapsed time: 21.83s
+209s - 
+209s - Running iteration with length 871.9896360340974m, tolerance=2.5e-05
+209s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+211s - Iteration converged at length 871.9896360340974m: angle=-1.20 deg, clearance=1.96m, seconds_to_run=1.98s
+211s - Elapsed time: 23.82s
+211s - 
+211s - Running iteration with length 871.8896360340974m, tolerance=2.5e-05
+211s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+213s - Iteration converged at length 871.8896360340974m: angle=-0.70 deg, clearance=1.99m, seconds_to_run=2.11s
+213s - Elapsed time: 25.92s
+213s - 
+213s - Running iteration with length 871.7896360340974m, tolerance=2.5e-05
+213s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+215s - Iteration converged at length 871.7896360340974m: angle=-0.18 deg, clearance=2.03m, seconds_to_run=2.06s
+215s - Verticalization search converged at:
+  length=871.79m:
+  angle=-0.18 deg,
+  clearance=2.03m
+215s - First phase (without adjusting VCM A0) successful.
+Running second phase - now adjusting VCM A0.
+
+215s - Starting length (871.7896360340974m) corresponds to 95% of water depth
+215s - 
+215s - Running iteration with length 871.7896360340974m, tolerance=2.5e-05
+215s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+219s - Iteration converged at length 871.7896360340974m: angle=-0.18 deg, clearance=2.06m, seconds_to_run=3.27s
+219s - Verticalization search converged at:
+  length=871.79m:
+  angle=-0.18 deg,
+  clearance=2.06m
+219s - Verticalization completed for configuration {'buoys': [(3, 114), (3, 114)], 'deadweights': []}.
+
+219s - Running verticalization for configuration {'buoys': [(6, 114)], 'deadweights': []}.
+219s - Initial length for configuration {'buoys': [(6, 114)], 'deadweights': []}: 871.5096360340976.
+219s - Base configuration length: 870.7496360340976.
+219s - Initial length adjustment: 0.76.
+
+219s - Starting verticalization search with bounds:
+  length [782.00, 920.00] m,
+  angle [-0.50, 0.50] deg,
+  min clearance 0.50 m
+219s - Starting length (871.5096360340976m) corresponds to 95% of water depth
+219s - 
+219s - Running iteration with length 871.5096360340976m, tolerance=2.5e-05
+219s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+221s - Iteration converged at length 871.5096360340976m: angle=-5.83 deg, clearance=1.74m, seconds_to_run=2.72s
+221s - Elapsed time: 2.72s
+221s - 
+221s - Running iteration with length 870.5096360340976m, tolerance=2.5e-05
+221s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+225s - Iteration converged at length 870.5096360340976m: angle=2.96 deg, clearance=2.28m, seconds_to_run=3.54s
+225s - Elapsed time: 6.27s
+225s - 
+225s - Running iteration with length 870.6096360340977m, tolerance=2.5e-05
+225s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+227s - Iteration converged at length 870.6096360340977m: angle=2.04 deg, clearance=2.22m, seconds_to_run=1.97s
+227s - Elapsed time: 8.25s
+227s - 
+227s - Running iteration with length 870.7096360340977m, tolerance=2.5e-05
+227s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+229s - Iteration converged at length 870.7096360340977m: angle=1.13 deg, clearance=2.17m, seconds_to_run=2.00s
+229s - Elapsed time: 10.26s
+229s - 
+229s - Running iteration with length 870.8096360340977m, tolerance=2.5e-05
+229s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+231s - Iteration converged at length 870.8096360340977m: angle=0.23 deg, clearance=2.12m, seconds_to_run=1.99s
+231s - Verticalization search converged at:
+  length=870.81m:
+  angle=0.23 deg,
+  clearance=2.12m
+231s - First phase (without adjusting VCM A0) successful.
+Running second phase - now adjusting VCM A0.
+
+231s - Starting length (870.8096360340977m) corresponds to 95% of water depth
+231s - 
+231s - Running iteration with length 870.8096360340977m, tolerance=2.5e-05
+231s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+235s - Iteration converged at length 870.8096360340977m: angle=0.23 deg, clearance=2.08m, seconds_to_run=4.45s
+235s - Verticalization search converged at:
+  length=870.81m:
+  angle=0.23 deg,
+  clearance=2.08m
+236s - Verticalization completed for configuration {'buoys': [(6, 114)], 'deadweights': []}.
+
+236s - Running verticalization for configuration {'buoys': [(6, 114), (6, 114)], 'deadweights': []}.
+236s - Initial length for configuration {'buoys': [(6, 114), (6, 114)], 'deadweights': []}: 872.2696360340976.
+236s - Base configuration length: 870.7496360340976.
+236s - Initial length adjustment: 1.52.
+
+236s - Starting verticalization search with bounds:
+  length [782.00, 920.00] m,
+  angle [-0.50, 0.50] deg,
+  min clearance 0.50 m
+236s - Starting length (872.2696360340976m) corresponds to 95% of water depth
+236s - 
+236s - Running iteration with length 872.2696360340976m, tolerance=2.5e-05
+236s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+243s - Iteration converged at length 872.2696360340976m: angle=-4.63 deg, clearance=1.74m, seconds_to_run=7.48s
+243s - Elapsed time: 7.48s
+243s - 
+243s - Running iteration with length 872.1696360340976m, tolerance=2.5e-05
+243s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+245s - Iteration converged at length 872.1696360340976m: angle=-4.17 deg, clearance=1.77m, seconds_to_run=2.05s
+245s - Elapsed time: 9.54s
+245s - 
+245s - Running iteration with length 872.0696360340976m, tolerance=2.5e-05
+245s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+247s - Iteration converged at length 872.0696360340976m: angle=-3.70 deg, clearance=1.80m, seconds_to_run=1.98s
+247s - Elapsed time: 11.52s
+247s - 
+247s - Running iteration with length 871.9696360340976m, tolerance=2.5e-05
+247s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+249s - Iteration converged at length 871.9696360340976m: angle=-3.20 deg, clearance=1.83m, seconds_to_run=2.02s
+249s - Elapsed time: 13.54s
+249s - 
+249s - Running iteration with length 871.8696360340975m, tolerance=2.5e-05
+249s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+251s - Iteration converged at length 871.8696360340975m: angle=-2.69 deg, clearance=1.86m, seconds_to_run=2.05s
+251s - Elapsed time: 15.60s
+251s - 
+251s - Running iteration with length 871.7696360340975m, tolerance=2.5e-05
+251s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+253s - Iteration converged at length 871.7696360340975m: angle=-2.15 deg, clearance=1.89m, seconds_to_run=1.99s
+253s - Elapsed time: 17.59s
+253s - 
+253s - Running iteration with length 871.6696360340975m, tolerance=2.5e-05
+253s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+255s - Iteration converged at length 871.6696360340975m: angle=-1.60 deg, clearance=1.93m, seconds_to_run=2.04s
+255s - Elapsed time: 19.64s
+255s - 
+255s - Running iteration with length 871.5696360340975m, tolerance=2.5e-05
+255s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+257s - Iteration converged at length 871.5696360340975m: angle=-1.02 deg, clearance=1.97m, seconds_to_run=2.18s
+257s - Elapsed time: 21.83s
+257s - 
+257s - Running iteration with length 871.4696360340974m, tolerance=2.5e-05
+257s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+259s - Iteration converged at length 871.4696360340974m: angle=-0.43 deg, clearance=2.00m, seconds_to_run=1.95s
+259s - Verticalization search converged at:
+  length=871.47m:
+  angle=-0.43 deg,
+  clearance=2.00m
+259s - First phase (without adjusting VCM A0) successful.
+Running second phase - now adjusting VCM A0.
+
+259s - Starting length (871.4696360340974m) corresponds to 95% of water depth
+259s - 
+259s - Running iteration with length 871.4696360340974m, tolerance=2.5e-05
+259s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+262s - Iteration converged at length 871.4696360340974m: angle=-0.43 deg, clearance=2.06m, seconds_to_run=3.14s
+262s - Verticalization search converged at:
+  length=871.47m:
+  angle=-0.43 deg,
+  clearance=2.06m
+263s - Verticalization completed for configuration {'buoys': [(6, 114), (6, 114)], 'deadweights': []}.
+
+263s - Running verticalization for configuration {'buoys': [(3, 754)], 'deadweights': []}.
+263s - Initial length for configuration {'buoys': [(3, 754)], 'deadweights': []}: 880.8029693674309.
+263s - Base configuration length: 870.7496360340976.
+263s - Initial length adjustment: 10.053333333333335.
+
+263s - Starting verticalization search with bounds:
+  length [782.00, 920.00] m,
+  angle [-0.50, 0.50] deg,
+  min clearance 0.50 m
+263s - Starting length (880.8029693674309m) corresponds to 96% of water depth
+263s - 
+263s - Running iteration with length 880.8029693674309m, tolerance=2.5e-05
+263s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+263s - Could not converge after 10s
+263s - Setting line StaticsStep1 to "Quick", moving the VCM > \/ 
+                        to (200, -200 below seabed)m coordinates
+                        and calculating statics
+                        (will abort after 140s if it does not converge)...
+389s - Iteration converged at length 880.8029693674309m: angle=56.41 deg, clearance=3.10m, seconds_to_run=126.55s
+389s - Elapsed time: 126.56s
+389s - 
+389s - Running iteration with length 884.8029693674309m, tolerance=0.001
+389s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+399s - Could not converge after 10s
+399s - Setting line StaticsStep1 to "Quick", moving the VCM > \/ 
+                        to (200, -200 below seabed)m coordinates
+                        and calculating statics
+                        (will abort after 140s if it does not converge)...
+406s - Iteration converged at length 884.8029693674309m: angle=53.82 deg, clearance=0.78m, seconds_to_run=16.98s
+406s - Elapsed time: 143.55s
+406s - 
+406s - Running iteration with length 888.8029693674309m, tolerance=0.001
+406s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+410s - Iteration converged at length 888.8029693674309m: angle=54.59 deg, clearance=-0.05m, seconds_to_run=3.54s
+410s - Verticalization search indicates dredging is needed.
+410s - Verticalization completed for configuration {'buoys': [(3, 754)], 'deadweights': []}.
+
+410s - Running verticalization for configuration {'buoys': [], 'deadweights': [(3, 0.12)]}.
+410s - Initial length for configuration {'buoys': [], 'deadweights': [(3, 0.12)]}: 869.1496360340976.
+410s - Base configuration length: 870.7496360340976.
+410s - Initial length adjustment: -1.6.
+
+410s - Starting verticalization search with bounds:
+  length [782.00, 920.00] m,
+  angle [-0.50, 0.50] deg,
+  min clearance 0.50 m
+410s - Starting length (869.1496360340976m) corresponds to 94% of water depth
+410s - 
+410s - Running iteration with length 869.1496360340976m, tolerance=0.001
+410s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+420s - Could not converge after 10s
+420s - Setting line StaticsStep1 to "Quick", moving the VCM > \/ 
+                        to (200, -200 below seabed)m coordinates
+                        and calculating statics
+                        (will abort after 140s if it does not converge)...
+513s - Iteration converged at length 869.1496360340976m: angle=14.47 deg, clearance=2.96m, seconds_to_run=103.27s
+513s - Elapsed time: 103.27s
+513s - 
+513s - Running iteration with length 871.1496360340976m, tolerance=1e-06
+513s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+523s - Could not converge after 10s
+523s - Setting line StaticsStep1 to "Quick", moving the VCM > \/ 
+                        to (200, -200 below seabed)m coordinates
+                        and calculating statics
+                        (will abort after 140s if it does not converge)...
+579s - Iteration converged at length 871.1496360340976m: angle=-5.95 deg, clearance=1.78m, seconds_to_run=66.41s
+579s - Elapsed time: 169.68s
+579s - 
+579s - Running iteration with length 870.1496360340976m, tolerance=2.5e-05
+580s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+590s - Could not converge after 10s
+590s - Setting line StaticsStep1 to "Quick", moving the VCM > \/ 
+                        to (200, -200 below seabed)m coordinates
+                        and calculating statics
+                        (will abort after 140s if it does not converge)...
+602s - Iteration converged at length 870.1496360340976m: angle=4.09 deg, clearance=2.39m, seconds_to_run=22.71s
+602s - Elapsed time: 192.40s
+602s - 
+602s - Running iteration with length 870.2496360340976m, tolerance=2.5e-05
+602s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+606s - Iteration converged at length 870.2496360340976m: angle=3.08 deg, clearance=2.33m, seconds_to_run=3.97s
+606s - Elapsed time: 196.38s
+606s - 
+606s - Running iteration with length 870.3496360340977m, tolerance=2.5e-05
+606s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+611s - Iteration converged at length 870.3496360340977m: angle=2.06 deg, clearance=2.27m, seconds_to_run=4.41s
+611s - Elapsed time: 200.79s
+611s - 
+611s - Running iteration with length 870.4496360340977m, tolerance=2.5e-05
+611s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+619s - Iteration converged at length 870.4496360340977m: angle=1.05 deg, clearance=2.21m, seconds_to_run=8.45s
+619s - Elapsed time: 209.24s
+619s - 
+619s - Running iteration with length 870.5496360340977m, tolerance=2.5e-05
+619s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+627s - Iteration converged at length 870.5496360340977m: angle=0.04 deg, clearance=2.15m, seconds_to_run=7.88s
+627s - Verticalization search converged at:
+  length=870.55m:
+  angle=0.04 deg,
+  clearance=2.15m
+627s - First phase (without adjusting VCM A0) successful.
+Running second phase - now adjusting VCM A0.
+
+627s - Starting length (870.5496360340977m) corresponds to 95% of water depth
+627s - 
+627s - Running iteration with length 870.5496360340977m, tolerance=2.5e-05
+627s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+630s - Iteration converged at length 870.5496360340977m: angle=0.04 deg, clearance=2.07m, seconds_to_run=2.58s
+630s - Verticalization search converged at:
+  length=870.55m:
+  angle=0.04 deg,
+  clearance=2.07m
+630s - Verticalization completed for configuration {'buoys': [], 'deadweights': [(3, 0.12)]}.
+
+630s - Running verticalization for configuration {'buoys': [], 'deadweights': [(3, 0.12), (3, 0.12)]}.
+630s - Initial length for configuration {'buoys': [], 'deadweights': [(3, 0.12), (3, 0.12)]}: 867.5496360340976.
+630s - Base configuration length: 870.7496360340976.
+630s - Initial length adjustment: -3.2.
+
+630s - Starting verticalization search with bounds:
+  length [782.00, 920.00] m,
+  angle [-0.50, 0.50] deg,
+  min clearance 0.50 m
+630s - Starting length (867.5496360340976m) corresponds to 94% of water depth
+630s - 
+630s - Running iteration with length 867.5496360340976m, tolerance=2.5e-05
+630s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+634s - Iteration converged at length 867.5496360340976m: angle=32.88 deg, clearance=3.71m, seconds_to_run=4.29s
+634s - Elapsed time: 4.29s
+634s - 
+634s - Running iteration with length 871.5496360340976m, tolerance=0.001
+634s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+644s - Could not converge after 10s
+644s - Setting line StaticsStep1 to "Quick", moving the VCM > \/ 
+                        to (200, -200 below seabed)m coordinates
+                        and calculating statics
+                        (will abort after 140s if it does not converge)...
+764s - Iteration converged at length 871.5496360340976m: angle=-10.25 deg, clearance=1.44m, seconds_to_run=130.54s
+764s - Elapsed time: 134.84s
+764s - 
+764s - Running iteration with length 869.5496360340976m, tolerance=1e-06
+764s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+774s - Could not converge after 10s
+774s - Setting line StaticsStep1 to "Quick", moving the VCM > \/ 
+                        to (200, -200 below seabed)m coordinates
+                        and calculating statics
+                        (will abort after 140s if it does not converge)...
+781s - Iteration converged at length 869.5496360340976m: angle=10.50 deg, clearance=2.68m, seconds_to_run=16.57s
+781s - Elapsed time: 151.41s
+781s - 
+781s - Running iteration with length 870.9370465657315m, tolerance=1e-06
+781s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+790s - Iteration converged at length 870.9370465657315m: angle=-3.96 deg, clearance=1.84m, seconds_to_run=9.35s
+790s - Elapsed time: 160.77s
+790s - 
+790s - Running iteration with length 870.8370465657315m, tolerance=2.5e-05
+790s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+800s - Iteration converged at length 870.8370465657315m: angle=-2.93 deg, clearance=1.90m, seconds_to_run=9.84s
+800s - Elapsed time: 170.61s
+800s - 
+800s - Running iteration with length 870.7370465657315m, tolerance=2.5e-05
+800s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+810s - Iteration converged at length 870.7370465657315m: angle=-1.90 deg, clearance=1.96m, seconds_to_run=9.78s
+810s - Elapsed time: 180.40s
+810s - 
+810s - Running iteration with length 870.6370465657315m, tolerance=2.5e-05
+810s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+820s - Iteration converged at length 870.6370465657315m: angle=-0.87 deg, clearance=2.03m, seconds_to_run=9.93s
+820s - Elapsed time: 190.33s
+820s - 
+820s - Running iteration with length 870.5370465657314m, tolerance=2.5e-05
+820s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+830s - Iteration converged at length 870.5370465657314m: angle=0.17 deg, clearance=2.09m, seconds_to_run=9.73s
+830s - Verticalization search converged at:
+  length=870.54m:
+  angle=0.17 deg,
+  clearance=2.09m
+830s - First phase (without adjusting VCM A0) successful.
+Running second phase - now adjusting VCM A0.
+
+830s - Starting length (870.5370465657314m) corresponds to 95% of water depth
+830s - 
+830s - Running iteration with length 870.5370465657314m, tolerance=2.5e-05
+830s - Calculating statics with "User specified" StaticsStep1 
+                    (will fallback to "Quick" after 10s if it does not converge)...
+831s - Iteration converged at length 870.5370465657314m: angle=0.17 deg, clearance=2.07m, seconds_to_run=1.19s
+831s - Verticalization search converged at:
+  length=870.54m:
+  angle=0.17 deg,
+  clearance=2.07m
+831s - Verticalization completed for configuration {'buoys': [], 'deadweights': [(3, 0.12), (3, 0.12)]}.
+

@@ -1,0 +1,587 @@
+{
+    "inputs": {
+        "analysis_ids": [
+            "0361",
+            "0393",
+            "0425",
+            "0432",
+            "0512",
+            "0523",
+            "0529",
+            "0553",
+            "0563",
+            "0567",
+            "0575",
+            "0606",
+            "0614",
+            "0662",
+            "0679",
+            "0692",
+            "0694",
+            "0713",
+            "0748",
+            "0752",
+            "0770"
+        ],
+        "configurations": [
+            {
+                "buoys": [
+                    [
+                        3,
+                        114
+                    ]
+                ],
+                "deadweights": []
+            },
+            {
+                "buoys": [
+                    [
+                        3,
+                        114
+                    ],
+                    [
+                        3,
+                        114
+                    ]
+                ],
+                "deadweights": []
+            },
+            {
+                "buoys": [
+                    [
+                        6,
+                        114
+                    ]
+                ],
+                "deadweights": []
+            },
+            {
+                "buoys": [
+                    [
+                        6,
+                        114
+                    ],
+                    [
+                        6,
+                        114
+                    ]
+                ],
+                "deadweights": []
+            },
+            {
+                "buoys": [
+                    [
+                        3,
+                        754
+                    ]
+                ],
+                "deadweights": []
+            },
+            {
+                "buoys": [],
+                "deadweights": [
+                    [
+                        3,
+                        0.12
+                    ]
+                ]
+            },
+            {
+                "buoys": [],
+                "deadweights": [
+                    [
+                        3,
+                        0.12
+                    ],
+                    [
+                        3,
+                        0.12
+                    ]
+                ]
+            }
+        ]
+    },
+    "outputs": {
+        "0361": [
+            {
+                "configuration": {
+                    "buoys": [],
+                    "deadweights": []
+                },
+                "verticalization_result": {
+                    "status": "success",
+                    "seconds_to_run": 41.02446389198303,
+                    "iterations": [
+                        {
+                            "converged": true,
+                            "length": 1741.185626634784,
+                            "angle": -2.489697676439401,
+                            "clearance": 2.5274470955050674,
+                            "seconds_to_run": 21.507694244384766
+                        },
+                        {
+                            "converged": true,
+                            "length": 1741.0856266347841,
+                            "angle": -2.1982301594725704,
+                            "clearance": 2.5625950518610807,
+                            "seconds_to_run": 2.0808401107788086
+                        },
+                        {
+                            "converged": true,
+                            "length": 1740.9856266347842,
+                            "angle": -1.899453330814567,
+                            "clearance": 2.598541986159262,
+                            "seconds_to_run": 1.8096418380737305
+                        },
+                        {
+                            "converged": true,
+                            "length": 1740.8856266347843,
+                            "angle": -1.593489954110291,
+                            "clearance": 2.6337017156279217,
+                            "seconds_to_run": 2.1580827236175537
+                        },
+                        {
+                            "converged": true,
+                            "length": 1740.7856266347844,
+                            "angle": -1.2800710545189624,
+                            "clearance": 2.667657860055897,
+                            "seconds_to_run": 1.5270047187805176
+                        },
+                        {
+                            "converged": true,
+                            "length": 1740.6856266347845,
+                            "angle": -0.9589157276710049,
+                            "clearance": 2.702397037700166,
+                            "seconds_to_run": 2.581897258758545
+                        },
+                        {
+                            "converged": true,
+                            "length": 1740.5856266347846,
+                            "angle": -0.6297307564919332,
+                            "clearance": 2.7379393757441903,
+                            "seconds_to_run": 3.97666597366333
+                        },
+                        {
+                            "converged": true,
+                            "length": 1740.4856266347847,
+                            "angle": -0.29221017692219065,
+                            "clearance": 2.7676913210627845,
+                            "seconds_to_run": 1.483048677444458
+                        },
+                        {
+                            "converged": true,
+                            "length": 1740.4856266347847,
+                            "angle": -0.292678494088786,
+                            "clearance": 2.670647647796386,
+                            "seconds_to_run": 3.8083574771881104
+                        }
+                    ]
+                }
+            },
+            {
+                "configuration": {
+                    "buoys": [
+                        [
+                            3,
+                            114
+                        ]
+                    ],
+                    "deadweights": []
+                },
+                "verticalization_result": {
+                    "status": "success",
+                    "seconds_to_run": 26.854121208190918,
+                    "iterations": [
+                        {
+                            "converged": true,
+                            "length": 1742.1026404337326,
+                            "angle": -0.24424097850370532,
+                            "clearance": 2.461209240167136,
+                            "seconds_to_run": 21.45680022239685
+                        },
+                        {
+                            "converged": true,
+                            "length": 1742.1026404337326,
+                            "angle": -0.24468942788331685,
+                            "clearance": 2.4758606253003563,
+                            "seconds_to_run": 5.395453691482544
+                        }
+                    ]
+                }
+            },
+            {
+                "configuration": {
+                    "buoys": [
+                        [
+                            3,
+                            114
+                        ],
+                        [
+                            3,
+                            114
+                        ]
+                    ],
+                    "deadweights": []
+                },
+                "verticalization_result": {
+                    "status": "success",
+                    "seconds_to_run": 57.61269235610962,
+                    "iterations": [
+                        {
+                            "converged": true,
+                            "length": 1743.6226404337326,
+                            "angle": 2.1195689435018674,
+                            "clearance": 2.344634651485876,
+                            "seconds_to_run": 17.450129985809326
+                        },
+                        {
+                            "converged": true,
+                            "length": 1743.7226404337325,
+                            "angle": 1.9436024082073555,
+                            "clearance": 2.3033650495108304,
+                            "seconds_to_run": 2.923729658126831
+                        },
+                        {
+                            "converged": true,
+                            "length": 1743.8226404337324,
+                            "angle": 1.7703266961448076,
+                            "clearance": 2.2615032392975536,
+                            "seconds_to_run": 3.0534701347351074
+                        },
+                        {
+                            "converged": true,
+                            "length": 1743.9226404337323,
+                            "angle": 1.5988310281597142,
+                            "clearance": 2.220061709666652,
+                            "seconds_to_run": 4.1871337890625
+                        },
+                        {
+                            "converged": true,
+                            "length": 1744.0226404337322,
+                            "angle": 1.4290703408922176,
+                            "clearance": 2.176890041170509,
+                            "seconds_to_run": 5.213050603866577
+                        },
+                        {
+                            "converged": true,
+                            "length": 1744.1226404337322,
+                            "angle": 1.2610014664795801,
+                            "clearance": 2.1336005868856773,
+                            "seconds_to_run": 3.3390774726867676
+                        },
+                        {
+                            "converged": true,
+                            "length": 1744.222640433732,
+                            "angle": 1.0945830424423617,
+                            "clearance": 2.0907378895315105,
+                            "seconds_to_run": 3.122737407684326
+                        },
+                        {
+                            "converged": true,
+                            "length": 1744.322640433732,
+                            "angle": 0.9297754266053115,
+                            "clearance": 2.0458270019919382,
+                            "seconds_to_run": 3.1228079795837402
+                        },
+                        {
+                            "converged": true,
+                            "length": 1744.4226404337319,
+                            "angle": 0.7665406166732598,
+                            "clearance": 2.001145500951907,
+                            "seconds_to_run": 3.3736023902893066
+                        },
+                        {
+                            "converged": true,
+                            "length": 1744.5226404337318,
+                            "angle": 0.604842171764142,
+                            "clearance": 1.9568978323786723,
+                            "seconds_to_run": 3.0098602771759033
+                        },
+                        {
+                            "converged": true,
+                            "length": 1744.6226404337317,
+                            "angle": 0.4446451533979738,
+                            "clearance": 1.910563738571227,
+                            "seconds_to_run": 3.1899619102478027
+                        },
+                        {
+                            "converged": true,
+                            "length": 1744.6226404337317,
+                            "angle": 0.44465000865806914,
+                            "clearance": 1.913452522051557,
+                            "seconds_to_run": 5.522617816925049
+                        }
+                    ]
+                }
+            },
+            {
+                "configuration": {
+                    "buoys": [
+                        [
+                            6,
+                            114
+                        ]
+                    ],
+                    "deadweights": []
+                },
+                "verticalization_result": {
+                    "status": "success",
+                    "seconds_to_run": 11.761057615280151,
+                    "iterations": [
+                        {
+                            "converged": true,
+                            "length": 1741.3426404337326,
+                            "angle": -0.7320862534310872,
+                            "clearance": 2.605900215889278,
+                            "seconds_to_run": 4.72290563583374
+                        },
+                        {
+                            "converged": true,
+                            "length": 1741.2426404337327,
+                            "angle": -0.4882217160113543,
+                            "clearance": 2.6332244199577417,
+                            "seconds_to_run": 3.24446964263916
+                        },
+                        {
+                            "converged": true,
+                            "length": 1741.2426404337327,
+                            "angle": -0.4882188465946719,
+                            "clearance": 2.6344736987234683,
+                            "seconds_to_run": 3.781522274017334
+                        }
+                    ]
+                }
+            },
+            {
+                "configuration": {
+                    "buoys": [
+                        [
+                            6,
+                            114
+                        ],
+                        [
+                            6,
+                            114
+                        ]
+                    ],
+                    "deadweights": []
+                },
+                "verticalization_result": {
+                    "status": "success",
+                    "seconds_to_run": 33.31542468070984,
+                    "iterations": [
+                        {
+                            "converged": true,
+                            "length": 1742.1026404337326,
+                            "angle": 1.3493137977036629,
+                            "clearance": 2.7529060187687264,
+                            "seconds_to_run": 4.507741928100586
+                        },
+                        {
+                            "converged": true,
+                            "length": 1742.2026404337325,
+                            "angle": 1.1942082958798081,
+                            "clearance": 2.7382542214277237,
+                            "seconds_to_run": 5.3213958740234375
+                        },
+                        {
+                            "converged": true,
+                            "length": 1742.3026404337324,
+                            "angle": 1.0422877223710891,
+                            "clearance": 2.723889888527083,
+                            "seconds_to_run": 3.284203290939331
+                        },
+                        {
+                            "converged": true,
+                            "length": 1742.4026404337324,
+                            "angle": 0.8934378923802475,
+                            "clearance": 2.7098035584961053,
+                            "seconds_to_run": 3.7878165245056152
+                        },
+                        {
+                            "converged": true,
+                            "length": 1742.5026404337323,
+                            "angle": 0.7475225617396831,
+                            "clearance": 2.6951121327108467,
+                            "seconds_to_run": 2.9899823665618896
+                        },
+                        {
+                            "converged": true,
+                            "length": 1742.6026404337322,
+                            "angle": 0.6044128566175373,
+                            "clearance": 2.6781208784091177,
+                            "seconds_to_run": 3.6282787322998047
+                        },
+                        {
+                            "converged": true,
+                            "length": 1742.702640433732,
+                            "angle": 0.4639868172184693,
+                            "clearance": 2.661417687841549,
+                            "seconds_to_run": 3.4630613327026367
+                        },
+                        {
+                            "converged": true,
+                            "length": 1742.702640433732,
+                            "angle": 0.46399578733986546,
+                            "clearance": 2.666582375144799,
+                            "seconds_to_run": 6.26479172706604
+                        }
+                    ]
+                }
+            },
+            {
+                "configuration": {
+                    "buoys": [
+                        [
+                            3,
+                            754
+                        ]
+                    ],
+                    "deadweights": []
+                },
+                "verticalization_result": {
+                    "status": "needs_dredging",
+                    "seconds_to_run": 43.55162858963013,
+                    "iterations": [
+                        {
+                            "converged": true,
+                            "length": 1750.635973767066,
+                            "angle": 34.32302287966286,
+                            "clearance": 1.2119049586171968,
+                            "seconds_to_run": 37.313496112823486
+                        },
+                        {
+                            "converged": true,
+                            "length": 1754.635973767066,
+                            "angle": 34.472105965390085,
+                            "clearance": -0.06268535430058364,
+                            "seconds_to_run": 6.224175691604614
+                        }
+                    ]
+                }
+            },
+            {
+                "configuration": {
+                    "buoys": [],
+                    "deadweights": [
+                        [
+                            3,
+                            0.12
+                        ]
+                    ]
+                },
+                "verticalization_result": {
+                    "status": "success",
+                    "seconds_to_run": 64.20749020576477,
+                    "iterations": [
+                        {
+                            "converged": true,
+                            "length": 1738.9826404337327,
+                            "angle": 4.006757933116762,
+                            "clearance": 3.106401887449465,
+                            "seconds_to_run": 46.26855134963989
+                        },
+                        {
+                            "converged": true,
+                            "length": 1739.0826404337326,
+                            "angle": 3.421990074429523,
+                            "clearance": 3.0661818194876105,
+                            "seconds_to_run": 1.7193005084991455
+                        },
+                        {
+                            "converged": true,
+                            "length": 1739.1826404337326,
+                            "angle": 2.8630669111715217,
+                            "clearance": 3.0240364227170176,
+                            "seconds_to_run": 1.5467891693115234
+                        },
+                        {
+                            "converged": true,
+                            "length": 1739.2826404337325,
+                            "angle": 2.320189318544989,
+                            "clearance": 2.9830792188338364,
+                            "seconds_to_run": 1.5800890922546387
+                        },
+                        {
+                            "converged": true,
+                            "length": 1739.3826404337324,
+                            "angle": 1.7928975044398534,
+                            "clearance": 2.9432859236449076,
+                            "seconds_to_run": 1.524118185043335
+                        },
+                        {
+                            "converged": true,
+                            "length": 1739.4826404337323,
+                            "angle": 1.2805945893946282,
+                            "clearance": 2.904597261126355,
+                            "seconds_to_run": 5.128251075744629
+                        },
+                        {
+                            "converged": true,
+                            "length": 1739.5826404337322,
+                            "angle": 0.7831181426311106,
+                            "clearance": 2.8639884986191646,
+                            "seconds_to_run": 1.7783386707305908
+                        },
+                        {
+                            "converged": true,
+                            "length": 1739.682640433732,
+                            "angle": 0.29980158577427024,
+                            "clearance": 2.823458851612031,
+                            "seconds_to_run": 1.620560884475708
+                        },
+                        {
+                            "converged": true,
+                            "length": 1739.682640433732,
+                            "angle": 0.29928143826347,
+                            "clearance": 2.775646782069998,
+                            "seconds_to_run": 2.97580885887146
+                        }
+                    ]
+                }
+            },
+            {
+                "configuration": {
+                    "buoys": [],
+                    "deadweights": [
+                        [
+                            3,
+                            0.12
+                        ],
+                        [
+                            3,
+                            0.12
+                        ]
+                    ]
+                },
+                "verticalization_result": {
+                    "status": "success",
+                    "seconds_to_run": 37.443705320358276,
+                    "iterations": [
+                        {
+                            "converged": true,
+                            "length": 1737.3826404337326,
+                            "angle": 15.143688086290082,
+                            "clearance": 3.7343178661062666,
+                            "seconds_to_run": 7.4625725746154785
+                        },
+                        {
+                            "converged": true,
+                            "length": 1739.3826404337326,
+                            "angle": -0.12228830206893591,
+                            "clearance": 2.798000977696347,
+                            "seconds_to_run": 28.36144518852234
+                        },
+                        {
+                            "converged": true,
+                            "length": 1739.3826404337326,
+                            "angle": -0.12229536782689773,
+                            "clearance": 2.7988231294998513,
+                            "seconds_to_run": 1.6072704792022705
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}

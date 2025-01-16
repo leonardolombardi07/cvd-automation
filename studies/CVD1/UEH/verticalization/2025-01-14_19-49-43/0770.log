@@ -1,0 +1,15 @@
+0s - Running analysis for 0770.
+0s - Running verticalization for base configuration (no buoys or deadweights).
+0s - 4 validation errors for typed-dict
+validation_criteria.max_vcm_flange_shear_force.int
+  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='-', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.10/v/int_parsing
+validation_criteria.max_vcm_flange_shear_force.float
+  Input should be a valid number, unable to parse string as a number [type=float_parsing, input_value='-', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.10/v/float_parsing
+validation_criteria.max_vcm_flange_bending_moment.int
+  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='-', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.10/v/int_parsing
+validation_criteria.max_vcm_flange_bending_moment.float
+  Input should be a valid number, unable to parse string as a number [type=float_parsing, input_value='-', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.10/v/float_parsing

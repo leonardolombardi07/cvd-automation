@@ -1,5 +1,5 @@
 # External imports
-from typing import List, Tuple, Union
+from typing import List, Tuple, Union, Literal
 from typing_extensions import TypedDict, NotRequired
 
 # Internal imports
@@ -16,9 +16,20 @@ ConfigurationBuoy = Tuple[
     Number,  # submerged_mass
 ]
 
+ConfigurationBuoySubmergedMassMatchStrategy = Literal[
+    'exact',
+    'nearest',
+]
+
+
 ConfigurationDeadweight = Tuple[
     int,  # position
     Number,  # mass
+]
+
+ConfigurationDeadweightMassMatchStrategy = Literal[
+    'exact',
+    'nearest',
 ]
 
 

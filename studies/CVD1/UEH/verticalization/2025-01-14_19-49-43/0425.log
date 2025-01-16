@@ -1,0 +1,24 @@
+0s - Running analysis for 0425.
+0s - Running verticalization for base configuration (no buoys or deadweights).
+0s - 7 validation errors for typed-dict
+end_fitting.document_tag
+  Input should be a valid string [type=string_type, input_value=88236900.0, input_type=float]
+    For further information visit https://errors.pydantic.dev/2.10/v/string_type
+validation_criteria.max_vcm_flange_tension_force.int
+  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='N/A', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.10/v/int_parsing
+validation_criteria.max_vcm_flange_tension_force.float
+  Input should be a valid number, unable to parse string as a number [type=float_parsing, input_value='N/A', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.10/v/float_parsing
+validation_criteria.max_vcm_flange_shear_force.int
+  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='N/A', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.10/v/int_parsing
+validation_criteria.max_vcm_flange_shear_force.float
+  Input should be a valid number, unable to parse string as a number [type=float_parsing, input_value='N/A', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.10/v/float_parsing
+validation_criteria.max_vcm_flange_bending_moment.int
+  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='N/A', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.10/v/int_parsing
+validation_criteria.max_vcm_flange_bending_moment.float
+  Input should be a valid number, unable to parse string as a number [type=float_parsing, input_value='N/A', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.10/v/float_parsing

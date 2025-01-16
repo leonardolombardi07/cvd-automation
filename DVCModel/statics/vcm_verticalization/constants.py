@@ -21,15 +21,8 @@ to seabed is at most this percentage of the water depth.
 was 98% of the water depth.
 """
 
-MIN_LENGTH_ADJUSTMENT = 0.1  # m
-"""From experience, adjustments to the length lower than this might not have
-a significant effect on the results."""
-
 DEFAULT_VERTICALIZATION_TIMEOUT = 10 * 60
 """Maximum number of seconds to run the verticalization algorithm before giving up"""
-
-INCREASED_STATICS_TOLERANCE = 2
-"""We increase the statics tolerance to make the statics calculations faster"""
 
 DEFAULT_VERTICALIZATION_STUDY_LENGTH_STEP = 1  # meters
 """Step to use in the verticalization study"""

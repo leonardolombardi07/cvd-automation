@@ -11,6 +11,8 @@ from ..shared_types import (
     Configuration,
     ConfigurationBuoy,
     ConfigurationDeadweight,
+    ConfigurationBuoySubmergedMassMatchStrategy,
+    ConfigurationDeadweightMassMatchStrategy,
 )
 from ..utils import (
     get_line,
@@ -56,6 +58,8 @@ def get_model_configuration(
 def set_model_to_configuration(
     model: OrcFxAPI.Model,
     config: Configuration,
+    buoy_submerged_mass_match_strategy: ConfigurationBuoySubmergedMassMatchStrategy = 'exact',
+    deadweight_mass_match_strategy: ConfigurationDeadweightMassMatchStrategy = 'exact',
 ) -> OrcFxAPI.Model:
     _reset_model(
         model=model,
@@ -65,6 +69,7 @@ def set_model_to_configuration(
         _add_buoy(
             model=model,
             buoy=buoy,
+            submerged_mass_match_strategy=buoy_submerged_mass_match_strategy,
         )
 
     line = get_line(model=model)
@@ -74,6 +79,7 @@ def set_model_to_configuration(
             model=model,
             deadweight=deadweight,
             index=index,
+            mass_match_strategy=deadweight_mass_match_strategy,
         )
 
     analysis_type = get_analysis_type(model=model)
@@ -87,7 +93,7 @@ def set_model_to_configuration(
         humpback_start = config.get('humpback_start', None)
         if humpback_start is None:
             raise ValueError(
-                'Humpback start position is required for a CVD2a analysis variation config'
+                'Humpback start position is required for a CVD2a analysis configuration'
             )
 
         humpback_sling_A = safe_get_humpback_sling(
@@ -101,7 +107,7 @@ def set_model_to_configuration(
 
         if humpback_sling_A is None or humpback_sling_B is None:
             raise ValueError(
-                'Humpback slings are not present in the model. They are required for a CVD2a analysis variation config'
+                'Humpback slings are not present in the model. They are required for a CVD2a analysis configuration'
             )
 
         humpback_sling_A.EndBZ = humpback_start
@@ -161,6 +167,7 @@ def _reset_model_deadweights(
 def _add_buoy(
     model: OrcFxAPI.Model,
     buoy: ConfigurationBuoy,
+    submerged_mass_match_strategy: ConfigurationBuoySubmergedMassMatchStrategy,
 ) -> None:
     line = get_line(model=model)
     analysis_type = get_analysis_type(model=model)
@@ -168,18 +175,41 @@ def _add_buoy(
     position = buoy[0]
     submerged_mass = buoy[1]
 
-    avaliable_buoy = [
-        avaliable_buoy
-        for avaliable_buoy in get_model_avaliable_buoys(model=model)
-        if math.isclose(
-            # Buoy values can become
-            # 0.11400000000000007,  0.7539999999999931, etc...
-            # when converted to float, so we need to use math.isclose
-            submerged_mass,
-            avaliable_buoy['submerged_mass'],
-            abs_tol=ABS_TOL_TO_COMPARE_BUOY_AND_DEADWEIGHT,
+    if submerged_mass_match_strategy == 'exact':
+        try:
+            avaliable_buoy = [
+                avaliable_buoy
+                for avaliable_buoy in get_model_avaliable_buoys(model=model)
+                if math.isclose(
+                    # Buoy values can become
+                    # 0.11400000000000007,  0.7539999999999931, etc...
+                    # when converted to float, so we need to use math.isclose
+                    submerged_mass,
+                    avaliable_buoy['submerged_mass'],
+                    abs_tol=ABS_TOL_TO_COMPARE_BUOY_AND_DEADWEIGHT,
+                )
+            ][0]  # This will raise an exception if the buoy is not found
+
+        except Exception as exception:
+            logger.error(f'Buoy not found in model: {exception}')
+            logger.error(f'Submerged mass: {submerged_mass}')
+            raise exception
+
+    elif submerged_mass_match_strategy == 'nearest':
+        # Find the closest buoy to the given submerged mass
+        avaliable_buoys = get_model_avaliable_buoys(model=model)
+        closest_buoy = min(
+            avaliable_buoys,
+            key=lambda avaliable_buoy: abs(
+                submerged_mass - avaliable_buoy['submerged_mass']
+            ),
         )
-    ][0]  # This will raise an exception if the buoy is not found
+        avaliable_buoy = closest_buoy
+
+    else:
+        raise ValueError(
+            f'Unknown buoy submerged mass match strategy: {submerged_mass_match_strategy}'
+        )
 
     avaliable_buoy_obj = avaliable_buoy['buoy_3D_object']
     avaliable_buoy_link_obj = avaliable_buoy['link_objects'][0]
@@ -204,7 +234,10 @@ def _add_buoy(
 
 
 def _add_deadweight(
-    model: OrcFxAPI.Model, deadweight: ConfigurationDeadweight, index: int
+    model: OrcFxAPI.Model,
+    deadweight: ConfigurationDeadweight,
+    index: int,
+    mass_match_strategy: ConfigurationDeadweightMassMatchStrategy,
 ) -> None:
     analysis_type = get_analysis_type(model=model)
 
@@ -213,23 +246,40 @@ def _add_deadweight(
 
     line = get_line(model=model)
 
-    try:
+    if mass_match_strategy == 'exact':
+        try:
+            avaliable_deadweights = get_model_avaliable_deadweights(model=model)
+
+            avaliable_deadweight = [
+                avaliable_deadweight
+                for avaliable_deadweight in avaliable_deadweights
+                if math.isclose(
+                    mass,
+                    avaliable_deadweight['mass'],
+                    abs_tol=ABS_TOL_TO_COMPARE_BUOY_AND_DEADWEIGHT,
+                )
+            ][0]  # This will raise an exception if the deadweight is not found
+
+        except Exception as exception:
+            logger.error(f'Deadweight not found in model: {exception}')
+            logger.error(f'Mass: {mass}')
+            raise exception
+
+    elif mass_match_strategy == 'nearest':
+        # Find the closest deadweight to the given mass
         avaliable_deadweights = get_model_avaliable_deadweights(model=model)
+        closest_deadweight = min(
+            avaliable_deadweights,
+            key=lambda avaliable_deadweight: abs(
+                mass - avaliable_deadweight['mass']
+            ),
+        )
+        avaliable_deadweight = closest_deadweight
 
-        avaliable_deadweight = [
-            avaliable_deadweight
-            for avaliable_deadweight in avaliable_deadweights
-            if math.isclose(
-                mass,
-                avaliable_deadweight['mass'],
-                abs_tol=ABS_TOL_TO_COMPARE_BUOY_AND_DEADWEIGHT,
-            )
-        ][0]  # This will raise an exception if the deadweight is not found
-
-    except Exception as exception:
-        logger.error(f'Deadweight not found in model: {exception}')
-        logger.error(f'Mass: {mass}')
-        raise exception
+    else:
+        raise ValueError(
+            f'Unknown deadweight mass match strategy: {mass_match_strategy}'
+        )
 
     clump_type_obj = avaliable_deadweight['clump_type_object']
     line.AttachmentType[index] = clump_type_obj.Name

@@ -2,6 +2,7 @@
 from typing import (
     Literal,
     Dict,
+    Final,
 )
 
 # Internal imports
@@ -27,7 +28,7 @@ ResultType = Literal[
     'vcm_tension_force',
 ]
 
-RESULT_WEIGHTS: Dict[ResultType, Number] = {
+RESULT_WEIGHTS: Final[Dict[ResultType, Number]] = {
     'line_curvature': 2.0,
     'bending_restrictor_max_bending_moment': 1.0,
     'bending_restrictor_max_shear_force': 1.0,
@@ -40,7 +41,7 @@ in the fitness calculation.
 The higher the weight, the more important the result type is in 
 the fitness calculation."""
 
-PENALTY_MULTIPLIERS: Dict[ResultType, Number] = {
+PENALTY_MULTIPLIERS: Final[Dict[ResultType, Number]] = {
     'line_curvature': 3.0,
     'bending_restrictor_max_bending_moment': 1.5,
     'bending_restrictor_max_shear_force': 1.5,
@@ -51,7 +52,7 @@ PENALTY_MULTIPLIERS: Dict[ResultType, Number] = {
 """Penalty multipliers are used to penalize the fitness score 
 when a result type exceeds its limits."""
 
-REWARD_MULTIPLIERS: Dict[ResultType, Number] = {
+REWARD_MULTIPLIERS: Final[Dict[ResultType, Number]] = {
     'line_curvature': 2.0,
     'bending_restrictor_max_bending_moment': 1.0,
     'bending_restrictor_max_shear_force': 1.0,
@@ -62,10 +63,11 @@ REWARD_MULTIPLIERS: Dict[ResultType, Number] = {
 """Reward multipliers are used to reward the fitness score
 when a result type is within its limits."""
 
-FITNESS_THRESHOLDS: Dict[str, Number] = {
+FITNESS_THRESHOLDS: Final[Dict[str, Number]] = {
     'FAILED_VERTICALIZATION': -1000,
+    'INVALID_MODEL': -100,
+    'VALID_MODEL': 0,
     'UNEXPECTED_ERROR': -500,
-    'VALID_MODEL_BASE': 250,
     'MAX_REWARD': 1000,
 }
 """Fitness thresholds are used to set the base fitness score
@@ -84,38 +86,6 @@ def calculate_results_fitness(
     hashed_configuration = str(configuration)
     if hashed_configuration in MEMOIZED_FITNESSES:
         return MEMOIZED_FITNESSES[hashed_configuration]
-
-    def _calculate_load_contribution(
-        result_type: ResultType,
-        value: float,
-        limit: float,
-    ) -> float:
-        # Calculate how far the value is from the limit as a percentage
-        percentage_from_limit = (value - limit) / limit
-        weight = RESULT_WEIGHTS[result_type]
-
-        if percentage_from_limit > 0:  # Value exceeds limit
-            # Apply penalty multiplier for exceeding limits
-            return (
-                -1
-                * weight
-                * percentage_from_limit
-                * PENALTY_MULTIPLIERS[result_type]
-            )
-
-        else:  # Value is within limits
-            # Apply reward multiplier for being within limits
-            reward = (
-                weight
-                * abs(percentage_from_limit)
-                * REWARD_MULTIPLIERS[result_type]
-            )
-
-            # Cap the reward to avoid excessive values
-            return min(
-                reward,
-                FITNESS_THRESHOLDS['MAX_REWARD'] / len(RESULT_WEIGHTS),
-            )
 
     try:
         vert_result = dvc_model.Verticalize()
@@ -137,9 +107,6 @@ def calculate_results_fitness(
 
         dynamic_results = dvc_model.GetResults()
         dynamic_validations = dvc_model.ValidateResults(results=dynamic_results)
-
-        if dynamic_validations['is_valid_model'] is True:
-            fitness_sum = FITNESS_THRESHOLDS['VALID_MODEL_BASE']
 
         # Line
         line_mbr_val = dynamic_validations['line_minimum_bending_radius']
@@ -194,7 +161,17 @@ def calculate_results_fitness(
                 limit=vcm_tf_val['upper_limit'],
             )
 
-        return fitness_sum
+        if dynamic_validations['is_valid_model']:
+            return max(
+                fitness_sum,
+                FITNESS_THRESHOLDS['VALID_MODEL'],
+            )
+
+        else:
+            return min(
+                fitness_sum,
+                FITNESS_THRESHOLDS['INVALID_MODEL'],
+            )
 
     except Exception:
         # TODO: log and analyse the exception here to make a
@@ -204,3 +181,41 @@ def calculate_results_fitness(
 
     finally:
         MEMOIZED_FITNESSES[hashed_configuration] = fitness_sum
+
+
+def _calculate_load_contribution(
+    result_type: ResultType,
+    value: float,
+    limit: float,
+) -> float:
+    # Calculate how far the value is from the limit as a percentage
+    percentage_from_limit = (value - limit) / limit
+    weight = RESULT_WEIGHTS[result_type]
+
+    if percentage_from_limit > 0:  # Value exceeds limit
+        # Apply penalty multiplier for exceeding limits
+        penalty = (
+            -1
+            * weight
+            * percentage_from_limit
+            * PENALTY_MULTIPLIERS[result_type]
+        )
+
+        return max(
+            penalty,
+            -FITNESS_THRESHOLDS['MAX_REWARD'] / len(RESULT_WEIGHTS),
+        )
+
+    else:  # Value is within limits
+        # Apply reward multiplier for being within limits
+        reward = (
+            weight
+            * abs(percentage_from_limit)
+            * REWARD_MULTIPLIERS[result_type]
+        )
+
+        # Cap the reward to avoid excessive values
+        return min(
+            reward,
+            FITNESS_THRESHOLDS['MAX_REWARD'] / len(RESULT_WEIGHTS),
+        )

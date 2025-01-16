@@ -1,0 +1,6 @@
+0s - Running analysis for 0567.
+0s - Running verticalization for base configuration (no buoys or deadweights).
+0s - 1 validation error for typed-dict
+end_fitting.document_tag
+  Input should be a valid string [type=string_type, input_value=526502.0, input_type=float]
+    For further information visit https://errors.pydantic.dev/2.10/v/string_type

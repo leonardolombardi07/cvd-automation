@@ -10,17 +10,16 @@ from DVCModel import DVCModel
 from .calculate_config_fitness import calculate_config_fitness
 from .calculate_results_fitness import calculate_results_fitness
 from ..shared_types import Population, Fitness, Number, Individual
-from logger import ParallelLoggerManager
+from ..utils.logger import get_model_logger
 
 
-logger_manager = ParallelLoggerManager(
-    log_files_dirpath='logs',
-)
+model_logger = get_model_logger()
 
 
-def calculate_fitness(
+def fitness(
     dvc_model: DVCModel,
     population: Population,
+    generation_number: int,
     is_testing: bool = False,
 ) -> List[Fitness]:
     if is_testing:
@@ -48,6 +47,7 @@ def calculate_fitness(
             executor.submit(
                 fn=_calculate_results_fitness_with_logging,
                 model_path=model_path,
+                generation_number=generation_number,
             ): model_path
             for model_path in model_paths
         }
@@ -64,11 +64,14 @@ def calculate_fitness(
     ]
 
 
-def _calculate_results_fitness_with_logging(model_path: str) -> Number:
+def _calculate_results_fitness_with_logging(
+    model_path: str,
+    generation_number: int,
+) -> Number:
     model_name = os.path.basename(model_path)
 
-    cleanup_logging = logger_manager.start_logging(
-        filename=f'{model_name}.log',
+    cleanup_logging = model_logger.start_logging(
+        filename=f'generation_{generation_number}\\{model_name}.log',
     )
 
     try:
